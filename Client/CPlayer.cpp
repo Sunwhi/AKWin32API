@@ -3,25 +3,34 @@
 #include "CTimeMgr.h"
 #include "CKeyMgr.h"
 
+
 void CPlayer::update()
 {
 	Vec2 curPos = GetPos();
-	if (CKeyMgr::GetInstance()->GetKeyState(KEY::W) == KEY_STATE::HOLD)
+	if (KEY_HOLD(KEY::W))
 	{
 		curPos.y -= 200 * fDT;
 	}
-	if (CKeyMgr::GetInstance()->GetKeyState(KEY::S) == KEY_STATE::HOLD)
+	if (KEY_HOLD(KEY::S))
 	{
 		curPos.y += 200 * fDT;
 	}
-	if (CKeyMgr::GetInstance()->GetKeyState(KEY::A) == KEY_STATE::HOLD)
+	if (KEY_HOLD(KEY::A))
 	{
 		curPos.x -= 200 * fDT;
 	}
-	if (CKeyMgr::GetInstance()->GetKeyState(KEY::D) == KEY_STATE::HOLD)
+	if (KEY_HOLD(KEY::D))
 	{
 		curPos.x += 200 * fDT;
+	}
+	if (KEY_TAP(KEY::SPACE))
+	{
+		CreateMissile();
 	}
 	SetPos(curPos);
 }
 
+void CPlayer::CreateMissile()
+{
+
+}
