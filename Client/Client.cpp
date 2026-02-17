@@ -1,8 +1,9 @@
 ﻿// Client.cpp : 애플리케이션에 대한 진입점을 정의합니다.
 //
-
+#include "pch.h"
 #include "framework.h"
 #include "Client.h"
+#include "CCore.h"
 
 #define MAX_LOADSTRING 100
 
@@ -10,6 +11,7 @@
 HINSTANCE hInst;                                // 현재 인스턴스입니다.
 WCHAR szTitle[MAX_LOADSTRING];                  // 제목 표시줄 텍스트입니다.
 WCHAR szWindowClass[MAX_LOADSTRING];            // 기본 창 클래스 이름입니다.
+HWND g_hWnd;
 
 // 이 코드 모듈에 포함된 함수의 선언을 전달합니다:
 ATOM                MyRegisterClass(HINSTANCE hInstance);
@@ -46,19 +48,46 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, // 실행된 프로세스의 시
 
     MSG msg;
 
-    // 기본 메시지 루프입니다:
-    // 발생한 message를 queue에서 &msg로 꺼내온다
-    // 메세지 큐에서 메세지 확인 될 때까지 대기
-    // msg.message == WM_QUIT인 경우 false를 반환 -> 프로그램 종료 (윈도우부터 해제하고 종료시켜야 함)
-    while (GetMessage(&msg, nullptr, 0, 0))
+    if (FAILED(CCore::GetInstance()->Init(g_hWnd, POINT{1280,720})))
     {
-        if (!TranslateAccelerator(msg.hwnd, hAccelTable, &msg))
-        {
-            TranslateMessage(&msg);
-            DispatchMessage(&msg);
-        }
+        MessageBox(nullptr, L"core init 실패!", L"확인", MB_OK);
+
+        return FALSE;
     }
 
+    // 기본 메시지 루프입니다:
+    
+    // 발생한 message를 queue에서 &msg로 꺼내온다
+    // GetMessage
+    // 메세지 큐에서 메세지 확인 될 때까지 대기
+    // msg.message == WM_QUIT인 경우 false를 반환 -> 프로그램 종료 (윈도우부터 해제하고 종료시켜야 함)
+
+    // PeekMessage
+    // 메시지 유무와 관계없이 반환
+    // 메세지 큐에서 메세지를 확인한 경우 true, 메세지가 없는 경우 false를 반환한다.
+    while (true)
+    {
+        if (PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE))
+        {
+            if (WM_QUIT == msg.message)
+                break;
+
+            if (!TranslateAccelerator(msg.hwnd, hAccelTable, &msg))
+            {
+                TranslateMessage(&msg);
+                DispatchMessage(&msg);
+            }
+            
+        }
+        // 메세지가 발생하지 않는 대부분의 시간
+        else
+        {
+            // 메세지가 없는동안 호출
+            // Game 코드 수행
+            // 디자인 패턴(설계 유형)
+            CCore::GetInstance()->progress();
+        }
+    }
     return (int) msg.wParam;
 }
 
@@ -119,16 +148,16 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
    hInst = hInstance; // 인스턴스 핸들을 전역 변수에 저장합니다.
 
    // hWnd = kernel object의 ID 값
-   HWND hWnd = CreateWindowW(szWindowClass, szTitle, WS_OVERLAPPEDWINDOW,
+   g_hWnd = CreateWindowW(szWindowClass, szTitle, WS_OVERLAPPEDWINDOW,
       CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, hInstance, nullptr);
 
-   if (!hWnd)
+   if (!g_hWnd)
    {
       return FALSE;
    }
 
-   ShowWindow(hWnd, nCmdShow);
-   UpdateWindow(hWnd);
+   ShowWindow(g_hWnd, nCmdShow);
+   UpdateWindow(g_hWnd);
 
    return TRUE;
 }
@@ -144,11 +173,6 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 //
 //
 
-POINT g_ptObjPos = { 500, 300 };
-POINT g_ptObjScale = { 100,100 };
-
-unsigned short g_x;
-unsigned short g_y;
 LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 {
     switch (message)
@@ -180,28 +204,11 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             // DC의 목적지는 hWnd
             // DC의 펜은 기본펜(Black)
             // DC의 브러쉬는 기본 브러쉬(White)
-
             //hdc->unused = 10; 실제로 존재하지 않는 주소 hdc
             
-            // 직접 펜과 브러쉬를 만들어서 DC에 지급
-            HPEN hBluePen = CreatePen(PS_DASHDOT, 1, RGB(0, 0, 255));
-            HBRUSH hRedBrush = CreateSolidBrush(RGB(255, 0, 0));
 
-            // 기본 펜과 브러쉬 ID 값을 받아 둠
-            HPEN hDefaultPen = (HPEN)SelectObject(hdc, hBluePen);
-            HBRUSH hDefaultBrush = (HBRUSH)SelectObject(hdc, hRedBrush);
+            //Rectangle(hdc, 1180, 620, 1280, 720);
 
-            // 변경된 펜과 브러쉬로 사각형 그림
-            Rectangle(hdc, g_ptObjPos.x - g_ptObjScale.x / 2, g_ptObjPos.y - g_ptObjScale.y / 2, 
-                        g_ptObjPos.x + g_ptObjScale.x / 2, g_ptObjPos.y + g_ptObjScale.y / 2);
-
-            // DC의 펜과 브러쉬를 원래의 것으로 되돌림
-            SelectObject(hdc, hDefaultPen);
-            SelectObject(hdc, hDefaultBrush);
-
-            // 다 쓴 펜과 브러쉬 삭제 요청
-            DeleteObject(hBluePen);
-            DeleteObject(hRedBrush);
 
             // 그리기 종료
             EndPaint(hWnd, &ps);
@@ -209,41 +216,23 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         break;
 
     case WM_KEYDOWN:
-    {
-        switch (wParam)
-        {
-        case VK_UP:
-            g_ptObjPos.y -= 10;
-            InvalidateRect(hWnd, nullptr, true);
-            break;
-        case VK_LEFT:
-            g_ptObjPos.x -= 10;
-            InvalidateRect(hWnd, nullptr, true);
-            break;
-        case VK_RIGHT:
-            g_ptObjPos.x += 10;
-            InvalidateRect(hWnd, nullptr, true);
-            break;
-        case VK_DOWN:
-            g_ptObjPos.y += 10;
-            InvalidateRect(hWnd, nullptr, true);
-            break;
 
-        case 'Z':
-        {
-            int a = 0;
-        }
-            break;
-        }
-    }
         break;
 
     case WM_LBUTTONDOWN:
-    {
-        g_x = LOWORD(lParam);
-        g_y = HIWORD(lParam);
-    }
+
+       
         break;
+        
+    case WM_LBUTTONUP:
+
+        break;
+
+    case WM_MOUSEMOVE:
+   
+        break;
+
+
     case WM_DESTROY:
         PostQuitMessage(0);
         break;
