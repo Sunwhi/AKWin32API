@@ -32,6 +32,11 @@ void CTimeMgr::update()
 	// 이전 카운트 값을 현재 카운트 값으로 갱신(다음 번에 계산을 위해서)
 	m_llPrevCount = m_llCurCount;
 
+
+}
+
+void CTimeMgr::render(HDC _dc)
+{
 	// 1초 카운트
 	m_dAcc += m_dDT; // DT 누적
 	// 프레임 세기

@@ -1,12 +1,14 @@
 #include "pch.h"
 #include "CMonster.h"
 #include "CTimeMgr.h"
+#include "CMissile.h"
+#include "CSceneMgr.h"
+#include "CScene.h"
+#include "CMonMissile.h"
 
 CMonster::CMonster()
 	: m_vCenterPos{ Vec2(640.f , .0f)},
-	  m_fSpeed{ 100.f },
-	  m_fMaxDistance{200.f},
-	  m_iDir{1}
+	  m_fSpeed{ 100.f }
 {
 }
 
@@ -14,22 +16,18 @@ CMonster::~CMonster()
 {
 }
 
-void CMonster::update()
+void CMonster::CreateMissile()
 {
 	Vec2 vCurPos = GetPos();
+	Vec2 vCurScale = GetScale();
 
-	float fDiff = abs(m_vCenterPos.x - vCurPos.x) - m_fMaxDistance;
-	// 최대 이동거리 넘어섰는지 확인
-	if (fDiff >= 0.f)
-	{
-		// 방향 변경
-		m_iDir *= -1;
+	CMissile* missile = new CMonMissile;
+	missile->SetPos(Vec2(vCurPos.x, vCurPos.y + vCurScale.y / 2));
+	missile->SetScale(Vec2(15.f, 15.f));
+	missile->SetSpeed(400.f);
+	missile->SetDir(Vec2(1,-2));
 
-		vCurPos.x += fDiff * m_iDir;
-	}
+	CScene* curScene = CSceneMgr::GetInstance()->GetCurScene();
+	curScene->AddObject(missile, GROUP_TYPE::MISSILE);
 
-	// 진행 방향으로 1초당 m_fSpeed만큼 이동
-	vCurPos.x += m_fSpeed * m_iDir * fDT;
-
-	SetPos(vCurPos);
 }

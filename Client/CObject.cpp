@@ -12,6 +12,11 @@ CObject::~CObject()
 {
 }
 
+void CObject::init()
+{
+
+}
+
 void CObject::update()
 {
 }

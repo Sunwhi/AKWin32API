@@ -4,21 +4,27 @@ class CMissile :
     public CObject
 {
 private:
-    float   m_fDir; // 위 아래 방향
+    const double PI = 3.1415926f;
+    float   m_fTheta;
+    Vec2    m_vDir;
+    float   m_fSpeed;
 
 public:
-    void SetDir(bool _bUp)
+    void SetTheta(float _fTheta) { m_fTheta = _fTheta; }
+
+    void SetDir(Vec2 _vDir)
     {
-        if (_bUp)
-            m_fDir = -1.f;
-        else
-            m_fDir = 1.f;
-        
+        _vDir.SetNormalized();
+        m_vDir = _vDir;
     }
+    Vec2 GetDir() { return m_vDir; }
+
+    void SetSpeed(float _fSpeed) { m_fSpeed = _fSpeed; }
+    float GetSpeed() { return m_fSpeed; }
 
 public:
     virtual void update() override;
-
+    virtual void render(HDC _dc) override;
 public:
     CMissile();
     ~CMissile();

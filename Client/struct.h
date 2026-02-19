@@ -1,10 +1,24 @@
 #pragma once
+#include <assert.h>
 
 struct Vec2
 {
 	float x;
 	float y;
 
+	float GetLength()
+	{
+		return sqrt(x * x + y * y);
+	}
+	Vec2& SetNormalized()
+	{
+		assert(GetLength() != 0);
+
+		x = x / GetLength();
+		y = y / GetLength();
+
+		return *this;
+	}
 	Vec2() 
 		: x(0.f), y(0.f)
 	{}

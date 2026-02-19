@@ -5,19 +5,21 @@ class CMonster :
 {
 private:
     Vec2        m_vCenterPos;
-    float       m_fMaxDistance;
     float       m_fSpeed;
-    int         m_iDir;
+
 
 public:
     float GetSpeed() { return m_fSpeed; }
+    Vec2  GetCenterPos() { return m_vCenterPos; }
 
     void SetSpeed(float _speed) { m_fSpeed = _speed; }
-    void SetCenterPos(Vec2 _vCenterPos) { m_vCenterPos = _vCenterPos; }
-    void SetMaxDistance(float _fMaxDistance) { m_fMaxDistance = _fMaxDistance; }
+    void SetCenterPos(Vec2 _vCenterPos) { m_vCenterPos = _vCenterPos; };
 
 public:
-    virtual void update() override;
+    virtual void CreateMissile();
+
+public:
+    virtual void update() = 0;
 
 public:
     CMonster();

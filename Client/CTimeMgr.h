@@ -17,6 +17,7 @@ private:
 public:
 	void Init();
 	void update();
+	void render(HDC _dc);
 
 public:
 	double GetDT()	{ return m_dDT; }

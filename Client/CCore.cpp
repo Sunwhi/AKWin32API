@@ -4,6 +4,7 @@
 #include "CTimeMgr.h"
 #include "CKeyMgr.h"
 #include "CSceneMgr.h"
+#include "CPathMgr.h"
 //CCore* CCore::g_pInst = nullptr;
 
 CCore::CCore()
@@ -32,6 +33,7 @@ HRESULT CCore::Init(HWND _hWnd, POINT _ptResolution)
 	SetWindowPos(m_hWnd, nullptr, 300, 300, rt.right - rt.left, rt.bottom - rt.top, 0);
 
 	// Manager ÃÊ±âÈ­
+	CPathMgr::GetInstance()->init();
 	CTimeMgr::GetInstance()->Init();
 	CKeyMgr::GetInstance()->Init();
 	CSceneMgr::GetInstance()->Init();
@@ -62,6 +64,7 @@ void CCore::progress()
 	Rectangle(m_memhDC, -1, -1, m_ptResolution.x + 1, m_ptResolution.y + 1);
 
 	CSceneMgr::GetInstance()->render(m_memhDC);
+	//CTimeMgr::GetInstance()->render(m_memhDC);
 
 	BitBlt(m_hDC, 0, 0, m_ptResolution.x, m_ptResolution.y,
 		m_memhDC, 0, 0, SRCCOPY);

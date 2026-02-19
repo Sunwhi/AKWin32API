@@ -11,5 +11,14 @@ using std::wstring;
 #include <vector>
 using std::vector;
 
+#include <map>
+using std::map;
+using std::make_pair;
 #include "define.h"
 #include "struct.h"
+
+#include <assert.h>
+
+#include <cmath>
+
+#pragma comment(lib, "Msimg32.lib")

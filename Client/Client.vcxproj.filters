@@ -50,6 +50,36 @@
     <Filter Include="Engine\04. Object\Missile">
       <UniqueIdentifier>{c2395600-451d-4590-b2c5-ed45ae4b7ba3}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Engine\04. Object\Monster\MonsterLR">
+      <UniqueIdentifier>{54d23038-33b8-4fc5-8601-1d8e144ee79c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\04. Object\Monster\MonsterCircle">
+      <UniqueIdentifier>{b41251e4-f937-4058-bb88-3934c13c631d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\04. Object\Monster\MonsterWave">
+      <UniqueIdentifier>{982347f6-bbc8-4d2e-b96f-6e5247399877}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\03. Manager\RandomMgr">
+      <UniqueIdentifier>{0bbbaba7-2acf-4c16-8d8e-967d5989e532}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\04. Object\Missile\MonsterMissile">
+      <UniqueIdentifier>{46b1b735-5e52-4a34-bbdb-70a3bfffbd39}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\04. Object\Missile\PlayerMissile">
+      <UniqueIdentifier>{5353da2c-f526-44a4-88d5-c8a8bbcac27f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\06. Resource">
+      <UniqueIdentifier>{fe11922b-a2f2-4f7d-92b8-3b18836a944d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\06. Resource\Texture">
+      <UniqueIdentifier>{333f53f4-f948-44c2-b6a3-f60003b35110}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\03. Manager\PathMgr">
+      <UniqueIdentifier>{753f5f8f-9a5e-48f5-b96a-bf3bdced8370}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\03. Manager\ResMgr">
+      <UniqueIdentifier>{5fda08d7-5c8d-4082-9229-53f1069850cb}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CCore.h">
@@ -101,6 +131,34 @@
     <ClInclude Include="CMissile.h">
       <Filter>Engine\04. Object\Missile</Filter>
     </ClInclude>
+    <ClInclude Include="CMonsterLR.h">
+      <Filter>Engine\04. Object\Monster\MonsterLR</Filter>
+    </ClInclude>
+    <ClInclude Include="CRandomMgr.h">
+      <Filter>Engine\03. Manager\RandomMgr</Filter>
+    </ClInclude>
+    <ClInclude Include="CMonMissile.h">
+      <Filter>Engine\04. Object\Missile\MonsterMissile</Filter>
+    </ClInclude>
+    <ClInclude Include="CPlayerMissile.h">
+      <Filter>Engine\04. Object\Missile\PlayerMissile</Filter>
+    </ClInclude>
+    <ClInclude Include="CMonsterWave.h">
+      <Filter>Engine\04. Object\Monster\MonsterWave</Filter>
+    </ClInclude>
+    <ClInclude Include="CMonsterCircle.h">
+      <Filter>Engine\04. Object\Monster\MonsterCircle</Filter>
+    </ClInclude>
+    <ClInclude Include="CRes.h">
+      <Filter>Engine\06. Resource</Filter>
+    </ClInclude>
+    <ClInclude Include="CTexture.h">
+      <Filter>Engine\06. Resource\Texture</Filter>
+    </ClInclude>
+    <ClInclude Include="CPathMgr.h">
+      <Filter>Engine\03. Manager\PathMgr</Filter>
+    </ClInclude>
+    <ClInclude Include="CResMgr.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CCore.cpp">
@@ -134,6 +192,34 @@
     <ClCompile Include="CMissile.cpp">
       <Filter>Engine\04. Object\Missile</Filter>
     </ClCompile>
+    <ClCompile Include="CMonsterLR.cpp">
+      <Filter>Engine\04. Object\Monster\MonsterLR</Filter>
+    </ClCompile>
+    <ClCompile Include="CRandomMgr.cpp">
+      <Filter>Engine\03. Manager\RandomMgr</Filter>
+    </ClCompile>
+    <ClCompile Include="CMonMissile.cpp">
+      <Filter>Engine\04. Object\Missile\MonsterMissile</Filter>
+    </ClCompile>
+    <ClCompile Include="CPlayerMissile.cpp">
+      <Filter>Engine\04. Object\Missile\PlayerMissile</Filter>
+    </ClCompile>
+    <ClCompile Include="CMonsterWave.cpp">
+      <Filter>Engine\04. Object\Monster\MonsterWave</Filter>
+    </ClCompile>
+    <ClCompile Include="CMonsterCircle.cpp">
+      <Filter>Engine\04. Object\Monster\MonsterCircle</Filter>
+    </ClCompile>
+    <ClCompile Include="CRes.cpp">
+      <Filter>Engine\06. Resource</Filter>
+    </ClCompile>
+    <ClCompile Include="CTexture.cpp">
+      <Filter>Engine\06. Resource\Texture</Filter>
+    </ClCompile>
+    <ClCompile Include="CPathMgr.cpp">
+      <Filter>Engine\03. Manager\PathMgr</Filter>
+    </ClCompile>
+    <ClCompile Include="CResMgr.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">

@@ -11,6 +11,8 @@ private:
 	CScene* m_pCurScene;
 
 public:
+	CScene* GetCurScene() { return m_pCurScene; }
+public:
 	void Init();
 	void update();
 	void render(HDC _dc);
