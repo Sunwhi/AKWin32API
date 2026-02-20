@@ -9,22 +9,18 @@
 #include "CTexture.h"
 #include "CPathMgr.h"
 #include "CCore.h"
+#include "CResMgr.h"
 CPlayer::CPlayer()
 	: m_pTex{nullptr}
 {
 	// Texture ·Îµù
-	m_pTex = new CTexture;
-	
-	wstring wstrPath = CPathMgr::GetInstance()->GetContentPath();
-	wstrPath += L"texture\\Naruto.bmp";
-	m_pTex->Load(wstrPath);
+	m_pTex = CResMgr::GetInstance()->LoadTexture(L"PlayerTex", L"texture\\Naruto.bmp");
 
 }
 
 CPlayer::~CPlayer()
 {
-	if(m_pTex != nullptr)
-		delete m_pTex;
+
 }
 
 void CPlayer::update()

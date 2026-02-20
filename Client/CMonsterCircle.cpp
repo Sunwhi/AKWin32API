@@ -10,7 +10,7 @@ CMonsterCircle::CMonsterCircle()
 	m_fOverAngle{ 0 }
 {
 }
-
+//32, 168, 48
 CMonsterCircle::~CMonsterCircle()
 {
 }

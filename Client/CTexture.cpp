@@ -15,6 +15,7 @@ CTexture::~CTexture()
 	DeleteObject(m_hBit);
 }
 
+// 파일로부터 이미지를 불러와 비트맵에 저장하고 개인 dc를 생성 후 둘을 연결한다.
 void CTexture::Load(const wstring& _wstrFilePath)
 {
 	// 파일로부터 불러온 데이터를 비트맵으로 생성
