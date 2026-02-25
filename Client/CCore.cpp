@@ -64,7 +64,7 @@ void CCore::progress()
 	Rectangle(m_memhDC, -1, -1, m_ptResolution.x + 1, m_ptResolution.y + 1);
 
 	CSceneMgr::GetInstance()->render(m_memhDC);
-	//CTimeMgr::GetInstance()->render(m_memhDC);
+	CTimeMgr::GetInstance()->render(m_memhDC);
 
 	BitBlt(m_hDC, 0, 0, m_ptResolution.x, m_ptResolution.y,
 		m_memhDC, 0, 0, SRCCOPY);

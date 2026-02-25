@@ -3,11 +3,16 @@
 #include "CTimeMgr.h"
 #include "CMissile.h"
 #include "CSceneMgr.h"
+#include "CTexture.h"
+#include "CResMgr.h"
 
 CMonsterLR::CMonsterLR()
 	: m_fMaxDistance{ 200.f },
-	  m_iDir{ 1 }
+	  m_iDir{ 1 },
+	  m_pTex{ nullptr },
+	  CMonster::CMonster(Vec2(), Vec2(), Vec2(640.f, 200.f), 100.f)
 {
+	m_pTex = CResMgr::GetInstance()->LoadTexture(L"LRMonster", L"texture\\sasuke.bmp");
 }
 
 CMonsterLR::~CMonsterLR()
@@ -54,3 +59,18 @@ void CMonsterLR::update()
 	}
 }
 
+void CMonsterLR::render(HDC _dc)
+{
+	int iHeight = m_pTex->Height();
+	int iWidth = m_pTex->Width();
+
+	Vec2 vPos = GetPos();
+
+	TransparentBlt(_dc
+		, (int)(vPos.x - (float)iWidth / 2), (int)(vPos.y - (float)iHeight / 2)
+		, iWidth, iHeight
+		, m_pTex->GetDC()
+		, 0, 0
+		, iWidth, iHeight
+		, RGB(144, 176, 216));
+}

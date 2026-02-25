@@ -131,27 +131,35 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="CCircleComponent.h" />
     <ClInclude Include="CCore.h" />
     <ClInclude Include="CKeyMgr.h" />
     <ClInclude Include="Client.h" />
+    <ClInclude Include="CLRComponent.h" />
     <ClInclude Include="CMissile.h" />
+    <ClInclude Include="CMissileComponent.h" />
     <ClInclude Include="CMonMissile.h" />
     <ClInclude Include="CMonster.h" />
     <ClInclude Include="CMonsterCircle.h" />
+    <ClInclude Include="CMonsterFactory.h" />
     <ClInclude Include="CMonsterLR.h" />
     <ClInclude Include="CMonsterWave.h" />
+    <ClInclude Include="CMovementComponent.h" />
     <ClInclude Include="CObject.h" />
     <ClInclude Include="CPathMgr.h" />
     <ClInclude Include="CPlayer.h" />
     <ClInclude Include="CPlayerMissile.h" />
     <ClInclude Include="CRandomMgr.h" />
+    <ClInclude Include="CRenderComponent.h" />
     <ClInclude Include="CRes.h" />
     <ClInclude Include="CResMgr.h" />
     <ClInclude Include="CScene.h" />
     <ClInclude Include="CSceneMgr.h" />
     <ClInclude Include="CScene_Start.h" />
+    <ClInclude Include="CTexComponent.h" />
     <ClInclude Include="CTexture.h" />
     <ClInclude Include="CTimeMgr.h" />
+    <ClInclude Include="CWaveComponent.h" />
     <ClInclude Include="define.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="pch.h" />
@@ -160,27 +168,35 @@
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="CCircleComponent.cpp" />
     <ClCompile Include="CCore.cpp" />
     <ClCompile Include="CKeyMgr.cpp" />
     <ClCompile Include="Client.cpp" />
+    <ClCompile Include="CLRComponent.cpp" />
     <ClCompile Include="CMissile.cpp" />
+    <ClCompile Include="CMissileComponent.cpp" />
     <ClCompile Include="CMonMissile.cpp" />
     <ClCompile Include="CMonster.cpp" />
     <ClCompile Include="CMonsterCircle.cpp" />
+    <ClCompile Include="CMonsterFactory.cpp" />
     <ClCompile Include="CMonsterLR.cpp" />
     <ClCompile Include="CMonsterWave.cpp" />
+    <ClCompile Include="CMovementComponent.cpp" />
     <ClCompile Include="CObject.cpp" />
     <ClCompile Include="CPathMgr.cpp" />
     <ClCompile Include="CPlayer.cpp" />
     <ClCompile Include="CPlayerMissile.cpp" />
     <ClCompile Include="CRandomMgr.cpp" />
+    <ClCompile Include="CRenderComponent.cpp" />
     <ClCompile Include="CRes.cpp" />
     <ClCompile Include="CResMgr.cpp" />
     <ClCompile Include="CScene.cpp" />
     <ClCompile Include="CSceneMgr.cpp" />
     <ClCompile Include="CScene_Start.cpp" />
+    <ClCompile Include="CTexComponent.cpp" />
     <ClCompile Include="CTexture.cpp" />
     <ClCompile Include="CTimeMgr.cpp" />
+    <ClCompile Include="CWaveComponent.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc" />

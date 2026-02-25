@@ -5,15 +5,24 @@
 #include "CSceneMgr.h"
 #include "CScene.h"
 #include "CMonMissile.h"
+#include "CMovementComponent.h"
+#include "CRenderComponent.h"
+#include "CMissileComponent.h"
 
-CMonster::CMonster()
-	: m_vCenterPos{ Vec2(640.f , .0f)},
-	  m_fSpeed{ 100.f }
+CMonster::CMonster(Vec2 _vPos, Vec2 _vScale, Vec2 _vCenterPos, float _fSpeed)
+	: m_vCenterPos{_vCenterPos},
+	  m_fSpeed{_fSpeed},
+	  m_pMoveComponent{ nullptr },
+	  m_pRenderComponent{ nullptr }
 {
+	SetPos(_vPos);
+	SetScale(_vScale);
 }
 
 CMonster::~CMonster()
 {
+	if (m_pMoveComponent != nullptr) delete m_pMoveComponent;
+	if (m_pRenderComponent != nullptr) delete m_pRenderComponent;
 }
 
 void CMonster::CreateMissile()
@@ -25,9 +34,20 @@ void CMonster::CreateMissile()
 	missile->SetPos(Vec2(vCurPos.x, vCurPos.y + vCurScale.y / 2));
 	missile->SetScale(Vec2(15.f, 15.f));
 	missile->SetSpeed(400.f);
-	missile->SetDir(Vec2(1,-2));
+	missile->SetDir(Vec2(0.f, -1.f));
 
 	CScene* curScene = CSceneMgr::GetInstance()->GetCurScene();
 	curScene->AddObject(missile, GROUP_TYPE::MISSILE);
 
+}
+
+void CMonster::update()
+{
+	m_pMoveComponent->update(this);
+	m_pMissileComponent->update();
+}
+
+void CMonster::render(HDC _dc)
+{
+	m_pRenderComponent->render(this, _dc);
 }

@@ -25,5 +25,5 @@ void CPathMgr::init()
 	}
 	wcscat_s(m_szContentPath, 255, L"\\bin\\content\\");
 
-	SetWindowText(CCore::GetInstance()->GetMainHwnd(), m_szContentPath);
+	//SetWindowText(CCore::GetInstance()->GetMainHwnd(), m_szContentPath);
 }

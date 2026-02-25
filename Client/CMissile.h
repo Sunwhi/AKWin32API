@@ -1,10 +1,10 @@
 #pragma once
 #include "CObject.h"
+
 class CMissile :
     public CObject
 {
 private:
-    const double PI = 3.1415926f;
     float   m_fTheta;
     Vec2    m_vDir;
     float   m_fSpeed;

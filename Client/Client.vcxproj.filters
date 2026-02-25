@@ -80,6 +80,30 @@
     <Filter Include="Engine\03. Manager\ResMgr">
       <UniqueIdentifier>{5fda08d7-5c8d-4082-9229-53f1069850cb}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Engine\04. Object\Monster\MonsterFactory">
+      <UniqueIdentifier>{90300332-ce57-4a77-865f-ccc8bb714340}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component">
+      <UniqueIdentifier>{1f61c223-acfc-43a4-acc2-9194513f75a2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component\Monster">
+      <UniqueIdentifier>{4c08d84d-a30d-4b0b-b209-92fb573610d3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component\Monster\Interface">
+      <UniqueIdentifier>{69729ed4-95a1-4a96-88ee-29b1edd5c2a3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component\Render">
+      <UniqueIdentifier>{2584b8de-ebb4-4358-bbe7-ac75380ec675}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component\Render\Interface">
+      <UniqueIdentifier>{b69479d0-e65b-40ad-82f6-7be4ca9c27f7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component\Missile">
+      <UniqueIdentifier>{7c63616b-b954-405d-ac8d-93fab6cc0392}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component\Missile\Interface">
+      <UniqueIdentifier>{b204f87b-5e08-4451-ba0a-e17be8f9c1f7}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CCore.h">
@@ -161,6 +185,30 @@
     <ClInclude Include="CResMgr.h">
       <Filter>Engine\03. Manager\ResMgr</Filter>
     </ClInclude>
+    <ClInclude Include="CMonsterFactory.h">
+      <Filter>Engine\04. Object\Monster\MonsterFactory</Filter>
+    </ClInclude>
+    <ClInclude Include="CLRComponent.h">
+      <Filter>Engine\07. Component\Monster</Filter>
+    </ClInclude>
+    <ClInclude Include="CMovementComponent.h">
+      <Filter>Engine\07. Component\Monster\Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="CCircleComponent.h">
+      <Filter>Engine\07. Component\Monster</Filter>
+    </ClInclude>
+    <ClInclude Include="CTexComponent.h">
+      <Filter>Engine\07. Component\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="CRenderComponent.h">
+      <Filter>Engine\07. Component\Render\Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="CWaveComponent.h">
+      <Filter>Engine\07. Component\Monster</Filter>
+    </ClInclude>
+    <ClInclude Include="CMissileComponent.h">
+      <Filter>Engine\07. Component\Missile\Interface</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CCore.cpp">
@@ -223,6 +271,30 @@
     </ClCompile>
     <ClCompile Include="CResMgr.cpp">
       <Filter>Engine\03. Manager\ResMgr</Filter>
+    </ClCompile>
+    <ClCompile Include="CMonsterFactory.cpp">
+      <Filter>Engine\04. Object\Monster\MonsterFactory</Filter>
+    </ClCompile>
+    <ClCompile Include="CLRComponent.cpp">
+      <Filter>Engine\07. Component\Monster</Filter>
+    </ClCompile>
+    <ClCompile Include="CMovementComponent.cpp">
+      <Filter>Engine\07. Component\Monster\Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="CCircleComponent.cpp">
+      <Filter>Engine\07. Component\Monster</Filter>
+    </ClCompile>
+    <ClCompile Include="CTexComponent.cpp">
+      <Filter>Engine\07. Component\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="CRenderComponent.cpp">
+      <Filter>Engine\07. Component\Render\Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="CWaveComponent.cpp">
+      <Filter>Engine\07. Component\Monster</Filter>
+    </ClCompile>
+    <ClCompile Include="CMissileComponent.cpp">
+      <Filter>Engine\07. Component\Missile\Interface</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -14,7 +14,7 @@ CPlayer::CPlayer()
 	: m_pTex{nullptr}
 {
 	// Texture ·Îµù
-	m_pTex = CResMgr::GetInstance()->LoadTexture(L"PlayerTex", L"texture\\Naruto.bmp");
+	m_pTex = CResMgr::GetInstance()->LoadTexture(L"PlayerTex", L"texture\\naruto.bmp");
 
 }
 
