@@ -7,7 +7,7 @@
 #include "CMonMissile.h"
 #include "CMovementComponent.h"
 #include "CRenderComponent.h"
-#include "CMissileComponent.h"
+#include "CShootComponent.h"
 
 CMonster::CMonster(Vec2 _vPos, Vec2 _vScale, Vec2 _vCenterPos, float _fSpeed)
 	: m_vCenterPos{_vCenterPos},
@@ -44,7 +44,8 @@ void CMonster::CreateMissile()
 void CMonster::update()
 {
 	m_pMoveComponent->update(this);
-	m_pMissileComponent->update();
+	if(m_pShootComponent != nullptr)
+		m_pShootComponent->update();
 }
 
 void CMonster::render(HDC _dc)

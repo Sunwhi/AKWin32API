@@ -11,6 +11,9 @@ using std::wstring;
 #include <vector>
 using std::vector;
 
+#include <queue>
+using std::queue;
+
 #include <map>
 using std::map;
 using std::make_pair;

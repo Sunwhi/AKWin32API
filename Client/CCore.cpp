@@ -5,6 +5,7 @@
 #include "CKeyMgr.h"
 #include "CSceneMgr.h"
 #include "CPathMgr.h"
+#include "CMissileMgr.h"
 //CCore* CCore::g_pInst = nullptr;
 
 CCore::CCore()
@@ -37,6 +38,7 @@ HRESULT CCore::Init(HWND _hWnd, POINT _ptResolution)
 	CTimeMgr::GetInstance()->Init();
 	CKeyMgr::GetInstance()->Init();
 	CSceneMgr::GetInstance()->Init();
+	CMissileMgr::GetInstance()->init();
 
 	m_hDC = GetDC(m_hWnd);	// 윈도우의 비트맵을 hDC에 지정
 

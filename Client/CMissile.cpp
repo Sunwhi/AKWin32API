@@ -4,8 +4,17 @@
 
 CMissile::CMissile()
 	: m_fTheta{0},
-	  m_vDir{ 1.f, 1.f },
-	  m_fSpeed{ 500.f }
+	  m_vDir{ 0.f, 1.f },
+	  m_fSpeed{ 500.f },
+	  m_iID{ -1 }
+{
+}
+
+CMissile::CMissile(float _fTheta, Vec2 _vDir, float _fSpeed, int _mID)
+	: m_fTheta{ _fTheta },
+	  m_vDir{ _vDir },
+	  m_fSpeed{ _fSpeed },
+	  m_iID{ _mID }
 {
 }
 
@@ -13,15 +22,21 @@ CMissile::~CMissile()
 {
 }
 
+void CMissile::init(float _fTheta, Vec2 _vDir, float _fSpeed)
+{
+	m_fTheta = _fTheta;
+	m_vDir = _vDir;
+	m_fSpeed = _fSpeed;
+}
 void CMissile::update()
 {
 	Vec2 vPos = GetPos();
-	/*SetTheta(120.f);
-	vPos.x += m_fSpeed * cos(m_fTheta * PI / 180) * fDT;
-	vPos.y -= m_fSpeed * sin(m_fTheta * PI / 180) * fDT;*/
+	//SetTheta(120.f);
+	vPos.x += m_fSpeed * (float)cos(m_fTheta * PI / 180) * fDT;
+	vPos.y -= m_fSpeed * (float)sin(m_fTheta * PI / 180) * fDT;
 	
-	vPos.x += m_fSpeed * m_vDir.x * fDT;
-	vPos.y -= m_fSpeed * m_vDir.y * fDT;
+	//vPos.x += m_fSpeed * m_vDir.x * fDT;
+	//vPos.y -= m_fSpeed * m_vDir.y * fDT;
 
 	SetPos(vPos);
 }

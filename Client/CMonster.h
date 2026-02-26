@@ -1,9 +1,9 @@
 #pragma once
 #include "CObject.h"
 
+class CShootComponent;
 class CMovementComponent;
 class CRenderComponent;
-class CMissileComponent;
 class CMonster :
     public CObject
 {
@@ -14,7 +14,7 @@ private:
 private:
     CRenderComponent*        m_pRenderComponent;
     CMovementComponent*      m_pMoveComponent;
-    CMissileComponent*       m_pMissileComponent;
+    CShootComponent*         m_pShootComponent;
 
 public:
     float GetSpeed() { return m_fSpeed; }
@@ -23,9 +23,11 @@ public:
     void SetSpeed(float _speed) { m_fSpeed = _speed; }
     void SetCenterPos(Vec2 _vCenterPos) { m_vCenterPos = _vCenterPos; };
 
+public:
+
     void SetRenderComponent(CRenderComponent* _pRenderComp) { m_pRenderComponent = _pRenderComp; };
     void SetMoveComponent(CMovementComponent* _pMoveComp) { m_pMoveComponent = _pMoveComp; };
-    void SetMissileComponent(CMissileComponent* _pMissileComp) { m_pMissileComponent = _pMissileComp; };
+    void SetShootComponent(CShootComponent* _pShootComp) { m_pShootComponent = _pShootComp; };
 
 public:
     virtual void CreateMissile();

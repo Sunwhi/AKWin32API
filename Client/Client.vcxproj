@@ -137,7 +137,8 @@
     <ClInclude Include="Client.h" />
     <ClInclude Include="CLRComponent.h" />
     <ClInclude Include="CMissile.h" />
-    <ClInclude Include="CMissileComponent.h" />
+    <ClInclude Include="CMissileMgr.h" />
+    <ClInclude Include="CShootComponent.h" />
     <ClInclude Include="CMonMissile.h" />
     <ClInclude Include="CMonster.h" />
     <ClInclude Include="CMonsterCircle.h" />
@@ -156,6 +157,7 @@
     <ClInclude Include="CScene.h" />
     <ClInclude Include="CSceneMgr.h" />
     <ClInclude Include="CScene_Start.h" />
+    <ClInclude Include="CSpreadShoot.h" />
     <ClInclude Include="CTexComponent.h" />
     <ClInclude Include="CTexture.h" />
     <ClInclude Include="CTimeMgr.h" />
@@ -174,7 +176,8 @@
     <ClCompile Include="Client.cpp" />
     <ClCompile Include="CLRComponent.cpp" />
     <ClCompile Include="CMissile.cpp" />
-    <ClCompile Include="CMissileComponent.cpp" />
+    <ClCompile Include="CMissileMgr.cpp" />
+    <ClCompile Include="CShootComponent.cpp" />
     <ClCompile Include="CMonMissile.cpp" />
     <ClCompile Include="CMonster.cpp" />
     <ClCompile Include="CMonsterCircle.cpp" />
@@ -193,6 +196,7 @@
     <ClCompile Include="CScene.cpp" />
     <ClCompile Include="CSceneMgr.cpp" />
     <ClCompile Include="CScene_Start.cpp" />
+    <ClCompile Include="CSpreadShoot.cpp" />
     <ClCompile Include="CTexComponent.cpp" />
     <ClCompile Include="CTexture.cpp" />
     <ClCompile Include="CTimeMgr.cpp" />
