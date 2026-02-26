@@ -4,7 +4,7 @@
 #include "framework.h"
 #include "Client.h"
 #include "CCore.h"
-
+//test
 #define MAX_LOADSTRING 100
 
 // 전역 변수:
