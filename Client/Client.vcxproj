@@ -140,10 +140,7 @@
     <ClInclude Include="CMissileMgr.h" />
     <ClInclude Include="CShootComponent.h" />
     <ClInclude Include="CMonster.h" />
-    <ClInclude Include="CMonsterCircle.h" />
     <ClInclude Include="CMonsterFactory.h" />
-    <ClInclude Include="CMonsterLR.h" />
-    <ClInclude Include="CMonsterWave.h" />
     <ClInclude Include="CMovementComponent.h" />
     <ClInclude Include="CObject.h" />
     <ClInclude Include="CPathMgr.h" />
@@ -177,10 +174,7 @@
     <ClCompile Include="CMissileMgr.cpp" />
     <ClCompile Include="CShootComponent.cpp" />
     <ClCompile Include="CMonster.cpp" />
-    <ClCompile Include="CMonsterCircle.cpp" />
     <ClCompile Include="CMonsterFactory.cpp" />
-    <ClCompile Include="CMonsterLR.cpp" />
-    <ClCompile Include="CMonsterWave.cpp" />
     <ClCompile Include="CMovementComponent.cpp" />
     <ClCompile Include="CObject.cpp" />
     <ClCompile Include="CPathMgr.cpp" />

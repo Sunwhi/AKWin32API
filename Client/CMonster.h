@@ -30,9 +30,6 @@ public:
     void SetShootComponent(CShootComponent* _pShootComp) { m_pShootComponent = _pShootComp; };
 
 public:
-    virtual void CreateMissile();
-
-public:
     virtual void update();
     virtual void render(HDC _dc);
 

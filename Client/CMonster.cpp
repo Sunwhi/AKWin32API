@@ -26,22 +26,6 @@ CMonster::~CMonster()
 	if (m_pRenderComponent != nullptr) delete m_pRenderComponent;
 }
 
-//void CMonster::CreateMissile()
-//{
-//	Vec2 vCurPos = GetPos();
-//	Vec2 vCurScale = GetScale();
-//
-//	CMissile* missile = new CMonMissile;
-//	missile->SetPos(Vec2(vCurPos.x, vCurPos.y + vCurScale.y / 2));
-//	missile->SetScale(Vec2(15.f, 15.f));
-//	missile->SetSpeed(400.f);
-//	missile->SetDir(Vec2(0.f, -1.f));
-//
-//	CScene* curScene = CSceneMgr::GetInstance()->GetCurScene();
-//	curScene->AddObject(missile, GROUP_TYPE::MISSILE);
-//
-//}
-
 void CMonster::update()
 {
 	m_pMoveComponent->update(this);

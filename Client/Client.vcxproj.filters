@@ -92,18 +92,6 @@
     <Filter Include="Engine\03. Manager\MissileMgr">
       <UniqueIdentifier>{86cb9225-8d4a-4ec0-8ce4-e695c0d0015a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Engine\04. Object\Monster\NotUsed">
-      <UniqueIdentifier>{7e5d5767-fdaf-46e8-8f34-b4d21927113a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\04. Object\Monster\NotUsed\MonsterCircle">
-      <UniqueIdentifier>{b41251e4-f937-4058-bb88-3934c13c631d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\04. Object\Monster\NotUsed\MonsterLR">
-      <UniqueIdentifier>{54d23038-33b8-4fc5-8601-1d8e144ee79c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\04. Object\Monster\NotUsed\MonsterWave">
-      <UniqueIdentifier>{982347f6-bbc8-4d2e-b96f-6e5247399877}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CCore.h">
@@ -155,17 +143,8 @@
     <ClInclude Include="CMissile.h">
       <Filter>Engine\04. Object\Missile</Filter>
     </ClInclude>
-    <ClInclude Include="CMonsterLR.h">
-      <Filter>Engine\04. Object\Monster\NotUsed\MonsterLR</Filter>
-    </ClInclude>
     <ClInclude Include="CRandomMgr.h">
       <Filter>Engine\03. Manager\RandomMgr</Filter>
-    </ClInclude>
-    <ClInclude Include="CMonsterWave.h">
-      <Filter>Engine\04. Object\Monster\NotUsed\MonsterWave</Filter>
-    </ClInclude>
-    <ClInclude Include="CMonsterCircle.h">
-      <Filter>Engine\04. Object\Monster\NotUsed\MonsterCircle</Filter>
     </ClInclude>
     <ClInclude Include="CRes.h">
       <Filter>Engine\06. Resource</Filter>
@@ -240,17 +219,8 @@
     <ClCompile Include="CMissile.cpp">
       <Filter>Engine\04. Object\Missile</Filter>
     </ClCompile>
-    <ClCompile Include="CMonsterLR.cpp">
-      <Filter>Engine\04. Object\Monster\NotUsed\MonsterLR</Filter>
-    </ClCompile>
     <ClCompile Include="CRandomMgr.cpp">
       <Filter>Engine\03. Manager\RandomMgr</Filter>
-    </ClCompile>
-    <ClCompile Include="CMonsterWave.cpp">
-      <Filter>Engine\04. Object\Monster\NotUsed\MonsterWave</Filter>
-    </ClCompile>
-    <ClCompile Include="CMonsterCircle.cpp">
-      <Filter>Engine\04. Object\Monster\NotUsed\MonsterCircle</Filter>
     </ClCompile>
     <ClCompile Include="CRes.cpp">
       <Filter>Engine\06. Resource</Filter>
