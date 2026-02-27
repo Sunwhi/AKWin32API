@@ -40,7 +40,7 @@ void CScene_Start::Enter()
 	CMonster* pLRMonster = new CMonster(vPos, vScale, vCenterPos, 200.f);
 	pLRMonster->SetMoveComponent(new CLRComponent(100.f, 1.f));
 	pLRMonster->SetRenderComponent(new CTexComponent(L"LRMonster",L"texture\\sasuke.bmp", RGB(144, 176, 216)));
-	pLRMonster->SetShootComponent(new CSpreadShoot(3, 15.f, 400.f));
+	pLRMonster->SetShootComponent(new CSpreadShoot(pLRMonster, GROUP_TYPE::M_MISSILE, 3, 15.f, 400.f));
 	AddObject(pLRMonster, GROUP_TYPE::MONSTER);
 
 

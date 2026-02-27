@@ -65,7 +65,7 @@ void CMonsterCircle::update()
 
 	if (m_dAcc > 0.5f)
 	{
-		CreateMissile();
+		//CreateMissile();
 		m_dAcc = 0;
 	}
 }

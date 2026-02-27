@@ -4,7 +4,7 @@
 #include "framework.h"
 #include "Client.h"
 #include "CCore.h"
-//test
+
 #define MAX_LOADSTRING 100
 
 // 전역 변수:
@@ -244,6 +244,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         return DefWindowProc(hWnd, message, wParam, lParam);
     }
     return 0;
+
 }
 
 // 정보 대화 상자의 메시지 처리기입니다.

@@ -12,7 +12,7 @@ private:
     int     m_iID;
     
 public:
-    void init(float _fTheta, Vec2 _vDir, float _fSpeed);
+    void init(Vec2 _vPos, Vec2 _vScale, float _fTheta, Vec2 _vDir, float _fSpeed);
 
 public:
     void SetTheta(float _fTheta) { m_fTheta = _fTheta; }

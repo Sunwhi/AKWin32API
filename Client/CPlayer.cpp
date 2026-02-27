@@ -71,13 +71,13 @@ void CPlayer::render(HDC _dc)
 		,RGB(144,176,216));
 }
 
-void CPlayer::CreateMissile()
-{
-	CMissile* pMissile = new CPlayerMissile;
-	pMissile->SetPos(Vec2(GetPos().x, GetPos().y - GetScale().y / 2));
-	pMissile->SetScale(Vec2(15.f, 15.f));
-	pMissile->SetSpeed(500.f);
-	pMissile->SetDir(Vec2(5,3));
-	CScene* curScene = CSceneMgr::GetInstance()->GetCurScene();
-	curScene->AddObject(pMissile, GROUP_TYPE::MISSILE);
-}
+//void CPlayer::CreateMissile()
+//{
+//	CMissile* pMissile = new CPlayerMissile;
+//	pMissile->SetPos(Vec2(GetPos().x, GetPos().y - GetScale().y / 2));
+//	pMissile->SetScale(Vec2(15.f, 15.f));
+//	pMissile->SetSpeed(500.f);
+//	pMissile->SetDir(Vec2(5,3));
+//	CScene* curScene = CSceneMgr::GetInstance()->GetCurScene();
+//	curScene->AddObject(pMissile, GROUP_TYPE::MISSILE);
+//}

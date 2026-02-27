@@ -41,6 +41,16 @@ struct Vec2
 		y = (float)_point.y;
 	}
 
+	Vec2 operator/(float _fDivide) const
+	{
+		return Vec2(x / _fDivide, y / _fDivide);
+	}
+
+	Vec2 operator+(const Vec2& _v) const
+	{
+		return Vec2(x + _v.x, y + _v.y);
+	}
+
 	~Vec2()
 	{}
 };

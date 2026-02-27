@@ -15,8 +15,6 @@ void CMissileMgr::init()
 	m_vPool.reserve(POOL_SIZE);
 	m_vFreeID.reserve(POOL_SIZE);
 
-
-	int i = 0;
 	for (int i =0; i<POOL_SIZE; i++)
 	{
 		CMissile pMissile;
@@ -40,7 +38,7 @@ int CMissileMgr::pop_stack()
 	return iLast;
 }
 
-CMissile CMissileMgr::GetMissile()
+CMissile& CMissileMgr::GetMissile()
 {
 	int ID = pop_stack();
 	return m_vPool[ID];

@@ -54,7 +54,7 @@ void CMonsterLR::update()
 
 	if (dAcc > .5f)
 	{
-		CreateMissile();
+		//CreateMissile();
 		dAcc = 0;
 	}
 }

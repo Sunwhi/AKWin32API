@@ -19,7 +19,7 @@ public:
 	void init();
 
 public:
-	CMissile GetMissile();
+	CMissile& GetMissile();
 	void ReturnMissile(int _ID);
 };
 

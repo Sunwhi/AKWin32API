@@ -3,6 +3,7 @@
 #include "CCore.h"
 
 CPathMgr::CPathMgr()
+	: m_szContentPath{}
 {
 }
 

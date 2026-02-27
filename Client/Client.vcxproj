@@ -71,7 +71,7 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <OutDir>$(SolutionDir)\Output\bin_Debug\</OutDir>
+    <OutDir>$(SolutionDir)Output\bin_Debug\</OutDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(SolutionDir)Output\bin\</OutDir>
@@ -139,7 +139,6 @@
     <ClInclude Include="CMissile.h" />
     <ClInclude Include="CMissileMgr.h" />
     <ClInclude Include="CShootComponent.h" />
-    <ClInclude Include="CMonMissile.h" />
     <ClInclude Include="CMonster.h" />
     <ClInclude Include="CMonsterCircle.h" />
     <ClInclude Include="CMonsterFactory.h" />
@@ -149,7 +148,6 @@
     <ClInclude Include="CObject.h" />
     <ClInclude Include="CPathMgr.h" />
     <ClInclude Include="CPlayer.h" />
-    <ClInclude Include="CPlayerMissile.h" />
     <ClInclude Include="CRandomMgr.h" />
     <ClInclude Include="CRenderComponent.h" />
     <ClInclude Include="CRes.h" />
@@ -178,7 +176,6 @@
     <ClCompile Include="CMissile.cpp" />
     <ClCompile Include="CMissileMgr.cpp" />
     <ClCompile Include="CShootComponent.cpp" />
-    <ClCompile Include="CMonMissile.cpp" />
     <ClCompile Include="CMonster.cpp" />
     <ClCompile Include="CMonsterCircle.cpp" />
     <ClCompile Include="CMonsterFactory.cpp" />
@@ -188,7 +185,6 @@
     <ClCompile Include="CObject.cpp" />
     <ClCompile Include="CPathMgr.cpp" />
     <ClCompile Include="CPlayer.cpp" />
-    <ClCompile Include="CPlayerMissile.cpp" />
     <ClCompile Include="CRandomMgr.cpp" />
     <ClCompile Include="CRenderComponent.cpp" />
     <ClCompile Include="CRes.cpp" />

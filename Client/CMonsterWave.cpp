@@ -34,7 +34,7 @@ void CMonsterWave::update()
 	dAcc += DT;
 	if (dAcc >= 0.6f)
 	{
-		CreateMissile();
+		//CreateMissile();
 		dAcc = 0;
 	}
 }

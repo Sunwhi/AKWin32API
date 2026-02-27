@@ -23,6 +23,7 @@ void CScene::update()
 	{
 		for (size_t j = 0; j < m_arrObj[i].size(); j++)
 		{
+			if (m_arrObj[i][j] == nullptr) continue;
 			m_arrObj[i][j]->update();
 		}
 	}
