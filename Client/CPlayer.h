@@ -2,19 +2,15 @@
 #include "CObject.h"
 
 class CTexture;
+class CShootComponent;
 
 class CPlayer :
     public CObject
 {
-private:
-    CTexture* m_pTex;
 
 public:
-    virtual void update() override;
-    virtual void render(HDC _dc) override;
-
-public:
-    CPlayer();
+    CPlayer() {}
+    CPlayer(Vec2 _vPos, Vec2 _vScale);
     ~CPlayer();
 };
 

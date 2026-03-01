@@ -1,19 +1,20 @@
 #pragma once
 #include "CMovementComponent.h"
 
-class CMonster;
+class CObject;
 
 class CWaveComponent :
     public CMovementComponent
 {
 private:
-    float m_fAmplitude;
+    float   m_fAmplitude;
+    Vec2    m_vCenterPos;
 
 public:
-    virtual void update(CMonster* _pMon) override;
+    virtual void update() override;
 
 public:
-    CWaveComponent(float _fAmplitude);
+    CWaveComponent(CObject* _pOwner, Vec2 _vCenterPos, float _fAmplitude, float _fSpeed, float _fDir);
     ~CWaveComponent();
 };
 

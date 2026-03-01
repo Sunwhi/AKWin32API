@@ -1,23 +1,23 @@
 #pragma once
 #include "CMovementComponent.h"
 
-class CMonster;
-
+class CObject;
 class CCircleComponent :
     public CMovementComponent
 {
 private:
-    float m_fTime;
-    float m_fRadius;
-    double m_dAcc;
-    bool m_bClockWise;
-    float m_fOverAngle;
+    float   m_fTime;
+    double  m_dAcc;
+    float   m_fOverAngle;
+
+    float   m_fRadius;
+    Vec2    m_vCenterPos;
 
 public:
-    virtual void update(CMonster* _pMon);
+    virtual void update();
 
 public:
-    CCircleComponent(float _Radius);
+    CCircleComponent(CObject* _pOwner, Vec2 _vCenterPos, float _Radius, float _fSpeed, float _fDir);
     ~CCircleComponent();
 };
 

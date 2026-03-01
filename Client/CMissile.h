@@ -10,9 +10,10 @@ private:
     Vec2    m_vDir;
     float   m_fSpeed;
     int     m_iID;
-    
+    GROUP_TYPE m_eMissileGroup;
+
 public:
-    void init(Vec2 _vPos, Vec2 _vScale, float _fTheta, Vec2 _vDir, float _fSpeed);
+    void init(GROUP_TYPE _eMissileGroup, Vec2 _vPos, Vec2 _vScale, float _fTheta, Vec2 _vDir, float _fSpeed);
 
 public:
     void SetTheta(float _fTheta) { m_fTheta = _fTheta; }
@@ -38,7 +39,7 @@ public:
 
 public:
     CMissile();
-    CMissile(float _fTheta, Vec2 _vDir, float _fSpeed, int _mID);
+    CMissile(GROUP_TYPE _eMissileGroup, float _fTheta, Vec2 _vDir, float _fSpeed, int _mID);
     ~CMissile();
 };
 

@@ -2,9 +2,11 @@
 #include "CLRComponent.h"
 #include "CMonster.h"
 #include "CTimeMgr.h"
+#include "CObject.h"
+#include "CMovementComponent.h"
 
-CLRComponent::CLRComponent(float _fMaxDist, float _fDir)
-	: m_fMaxDistance{ _fMaxDist }, m_fDir{ _fDir }
+CLRComponent::CLRComponent(CObject* _pOwner, Vec2 _vCenterPos, float _fMaxDist, float _fSpeed, float _fDir)
+	: CMovementComponent(_pOwner, _fSpeed, _fDir), m_fMaxDistance{ _fMaxDist }, m_vCenterPos{_vCenterPos}
 {
 }
 
@@ -12,13 +14,11 @@ CLRComponent::~CLRComponent()
 {
 }
 
-void CLRComponent::update(CMonster* _pMon)
+void CLRComponent::update()
 {
-	Vec2 vCurPos = _pMon->GetPos();
-	Vec2 vCenterPos = _pMon->GetCenterPos();
-	float fSpeed = _pMon->GetSpeed();
+	Vec2 vCurPos = m_pOwner->GetPos();
 
-	float fDiff = abs(vCenterPos.x - vCurPos.x) - m_fMaxDistance;
+	float fDiff = abs(m_vCenterPos.x - vCurPos.x) - m_fMaxDistance;
 	// 최대 이동거리 넘어섰는지 확인
 	if (fDiff >= 0.f)
 	{
@@ -29,20 +29,7 @@ void CLRComponent::update(CMonster* _pMon)
 	}
 
 	// 진행 방향으로 1초당 m_fSpeed만큼 이동
-	vCurPos.x += fSpeed * m_fDir * fDT;
+	vCurPos.x += m_fSpeed * m_fDir * fDT;
 
-	_pMon->SetPos(vCurPos);
-
-	////////////////////////////////////////
-
-	//// 0.5초에 한번씩 발사
-
-	//static double dAcc = 0;
-	//dAcc += DT;
-
-	//if (dAcc > .5f)
-	//{
-	//	CreateMissile();
-	//	dAcc = 0;
-	//}
+	m_pOwner->SetPos(vCurPos);
 }

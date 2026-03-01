@@ -3,8 +3,10 @@
 #include "CTimeMgr.h"
 #include "CMonster.h"
 
-CWaveComponent::CWaveComponent(float _fAmplitude)
-	: m_fAmplitude{ _fAmplitude }
+CWaveComponent::CWaveComponent(CObject* _pOwner, Vec2 _vCenterPos, float _fAmplitude, float _fSpeed, float _fDir)
+	: CMovementComponent(_pOwner, _fSpeed, _fDir),
+	  m_fAmplitude{ _fAmplitude },
+	  m_vCenterPos{ _vCenterPos }
 {
 }
 
@@ -12,23 +14,15 @@ CWaveComponent::~CWaveComponent()
 {
 }
 
-void CWaveComponent::update(CMonster* _pMon)
+void CWaveComponent::update()
 {
 	static double dTime = 0;
 	dTime += fDT;
-	float fXpos = (float)dTime * _pMon->GetSpeed();
+	float fXpos = (float)dTime * m_fSpeed;
 
 	Vec2 vPos;
 	vPos.x = fXpos;
-	vPos.y = _pMon->GetCenterPos().y - m_fAmplitude * (float)sin(fXpos * PI / 180);
-	_pMon->SetPos(vPos);
+	vPos.y = m_vCenterPos.y - m_fAmplitude * (float)sin(fXpos * PI / 180);
+	m_pOwner->SetPos(vPos);
 
-
-	/*static double dAcc = 0;
-	dAcc += DT;
-	if (dAcc >= 0.6f)
-	{
-		CreateMissile();
-		dAcc = 0;
-	}*/
 }

@@ -1,12 +1,32 @@
 #pragma once
 
-
+class CComponent;
 class CObject
 {
+
+private:
+	vector<CComponent*> m_vComponent;
+
 private:
 	Vec2	 m_vPos;
 	Vec2	 m_vScale;
 	
+public:
+	void AddComponent(CComponent* _pComponent);
+
+	template<typename T>
+	T* GetComponent()
+	{
+		for (size_t i = 0; i < m_vComponent.size(); i++)
+		{
+			T* pComponent = dynamic_cast<T*>(m_vComponent[i]);
+
+			if (pComponent != nullptr)
+				return pComponent;
+		}
+		return nullptr;
+	}
+
 public:
 	void SetPos(Vec2 _vPos) { m_vPos = _vPos; }
 	void SetScale(Vec2 _vScale) { m_vScale = _vScale; }
@@ -14,12 +34,12 @@ public:
 	Vec2 GetPos() { return m_vPos; }
 	Vec2 GetScale() { return m_vScale; }
 
-	virtual void init();
-	virtual void update() = 0;  
+	virtual void update();
 	virtual void render(HDC _dc);
 
 public:
 	CObject();
+	CObject(Vec2 _vPos, Vec2 _vScale);
 	virtual ~CObject();
 };
 

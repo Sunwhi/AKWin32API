@@ -13,7 +13,7 @@ CSpreadShoot::CSpreadShoot(CObject* _pObj, GROUP_TYPE _eGroup, int _iMissileCoun
 	  m_fTheta{ _fTheta },
 	  m_fSpeed{ _fSpeed },
 	  m_pShooter{ _pObj },
-	  m_eGroup{ _eGroup }
+	  m_eMissileGroup{ _eGroup }
 {
 	m_pCurScene = CSceneMgr::GetInstance()->GetCurScene();
 }
@@ -24,25 +24,34 @@ CSpreadShoot::~CSpreadShoot()
 
 void CSpreadShoot::CreateMissile()
 {
+	if (m_eMissileGroup == GROUP_TYPE::P_MISSILE)
+	{
+		m_fBaseAngle = 90.f;
+	}
+	else if (m_eMissileGroup == GROUP_TYPE::M_MISSILE)
+	{
+		m_fBaseAngle = 270.f;
+	}
+
 	float fStartTheta = 0.f;
 	float fFinalTheta = 0.f;
 
 	if (m_iMissileCount % 2 == 0)
 	{
-		fStartTheta = BASEANGLE - ((m_iMissileCount - 1) * m_fTheta / 2);
+		fStartTheta = m_fBaseAngle - ((m_iMissileCount - 1) * m_fTheta / 2);
 	}
 	else
 	{
-		fStartTheta = BASEANGLE - ((m_iMissileCount - 1) * m_fTheta / 2);
+		fStartTheta = m_fBaseAngle - ((m_iMissileCount - 1) * m_fTheta / 2);
 	}
 
 	for (size_t i = 0; i < m_iMissileCount; i++)
 	{
 		fFinalTheta = fStartTheta + (m_fTheta * i);
 		CMissile& missile = CMissileMgr::GetInstance()->GetMissile();
-		missile.init(m_pShooter->GetPos() + m_pShooter->GetScale() / 2, Vec2(15.f,15.f), fFinalTheta, Vec2(), m_fSpeed);
+		missile.init(m_eMissileGroup, m_pShooter->GetPos() + m_pShooter->GetScale() / 2, Vec2(15.f,15.f), fFinalTheta, Vec2(), m_fSpeed);
 
-		m_pCurScene->AddObject(&missile, m_eGroup);
+		m_pCurScene->AddObject(&missile, m_eMissileGroup);
 	}
 }
 
@@ -53,7 +62,10 @@ void CSpreadShoot::update()
 	if (m_fAcc > 1.f)
 	{
 		m_fAcc = 0;
-		CreateMissile();
+		if (m_eMissileGroup != GROUP_TYPE::P_MISSILE)
+		{
+			CreateMissile();
+		}
 	}
 }
 

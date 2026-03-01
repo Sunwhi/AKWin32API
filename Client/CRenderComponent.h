@@ -1,12 +1,13 @@
 #pragma once
+#include "CComponent.h"
 
-class CMonster;
+class CObject;
 class CRenderComponent
+	:public CComponent
 {
 
 public:
-	virtual void render(CMonster* _pMon, HDC _dc) = 0;
-public:
+	CRenderComponent(CObject* _pOwner);
 	virtual ~CRenderComponent();
 };
 

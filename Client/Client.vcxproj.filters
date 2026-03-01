@@ -92,6 +92,9 @@
     <Filter Include="Engine\03. Manager\MissileMgr">
       <UniqueIdentifier>{86cb9225-8d4a-4ec0-8ce4-e695c0d0015a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Engine\07. Component\Controller">
+      <UniqueIdentifier>{c22a44e9-37d8-4421-8a7a-85620d55781b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CCore.h">
@@ -185,7 +188,15 @@
     <ClInclude Include="CMissileMgr.h">
       <Filter>Engine\03. Manager\MissileMgr</Filter>
     </ClInclude>
-    <ClInclude Include="CSpreadShoot.h" />
+    <ClInclude Include="CSpreadShoot.h">
+      <Filter>Engine\07. Component\Missile</Filter>
+    </ClInclude>
+    <ClInclude Include="CPlayerController.h">
+      <Filter>Engine\07. Component\Controller</Filter>
+    </ClInclude>
+    <ClInclude Include="CComponent.h">
+      <Filter>Engine\07. Component</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CCore.cpp">
@@ -261,7 +272,15 @@
     <ClCompile Include="CMissileMgr.cpp">
       <Filter>Engine\03. Manager\MissileMgr</Filter>
     </ClCompile>
-    <ClCompile Include="CSpreadShoot.cpp" />
+    <ClCompile Include="CSpreadShoot.cpp">
+      <Filter>Engine\07. Component\Missile</Filter>
+    </ClCompile>
+    <ClCompile Include="CPlayerController.cpp">
+      <Filter>Engine\07. Component\Controller</Filter>
+    </ClCompile>
+    <ClCompile Include="CComponent.cpp">
+      <Filter>Engine\07. Component</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">

@@ -132,12 +132,14 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="CCircleComponent.h" />
+    <ClInclude Include="CComponent.h" />
     <ClInclude Include="CCore.h" />
     <ClInclude Include="CKeyMgr.h" />
     <ClInclude Include="Client.h" />
     <ClInclude Include="CLRComponent.h" />
     <ClInclude Include="CMissile.h" />
     <ClInclude Include="CMissileMgr.h" />
+    <ClInclude Include="CPlayerController.h" />
     <ClInclude Include="CShootComponent.h" />
     <ClInclude Include="CMonster.h" />
     <ClInclude Include="CMonsterFactory.h" />
@@ -166,12 +168,14 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CCircleComponent.cpp" />
+    <ClCompile Include="CComponent.cpp" />
     <ClCompile Include="CCore.cpp" />
     <ClCompile Include="CKeyMgr.cpp" />
     <ClCompile Include="Client.cpp" />
     <ClCompile Include="CLRComponent.cpp" />
     <ClCompile Include="CMissile.cpp" />
     <ClCompile Include="CMissileMgr.cpp" />
+    <ClCompile Include="CPlayerController.cpp" />
     <ClCompile Include="CShootComponent.cpp" />
     <ClCompile Include="CMonster.cpp" />
     <ClCompile Include="CMonsterFactory.cpp" />

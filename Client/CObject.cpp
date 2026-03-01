@@ -2,28 +2,42 @@
 #include "CObject.h"
 #include "CKeyMgr.h"
 #include "CTimeMgr.h"
+#include "CComponent.h"
 
 CObject::CObject()
-	: m_vPos{}, m_vScale{}
+	: m_vPos{}, m_vScale{}, m_vComponent{}
+{
+}
+
+CObject::CObject(Vec2 _vPos, Vec2 _vScale)
+	: m_vPos{ _vPos }, m_vScale{ _vScale }, m_vComponent{}
 {
 }
 
 CObject::~CObject()
 {
+	for (int i = 0; i < m_vComponent.size(); i++)
+	{
+		delete m_vComponent[i];
+	}
 }
 
-void CObject::init()
+void CObject::AddComponent(CComponent* _pComponent)
 {
-
+	m_vComponent.push_back(_pComponent);
 }
 
 void CObject::update()
 {
+	for (int i = 0; i < m_vComponent.size(); i++)
+	{
+		m_vComponent[i]->update();
+	}
 }
 void CObject::render(HDC _dc)
 {
-	Rectangle(_dc, (int)(m_vPos.x - m_vScale.x / 2),
-		(int)(m_vPos.y - m_vScale.y / 2),
-		(int)(m_vPos.x + m_vScale.x / 2),
-		(int)(m_vPos.y + m_vScale.y / 2));
+	for (int i = 0; i < m_vComponent.size(); i++)
+	{
+		m_vComponent[i]->render(_dc);
+	}
 }

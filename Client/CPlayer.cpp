@@ -10,12 +10,11 @@
 #include "CPathMgr.h"
 #include "CCore.h"
 #include "CResMgr.h"
-CPlayer::CPlayer()
-	: m_pTex{nullptr}
-{
-	// Texture ·Îµù
-	m_pTex = CResMgr::GetInstance()->LoadTexture(L"PlayerTex", L"texture\\naruto.bmp");
+#include "CShootComponent.h"
 
+CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
+	: CObject(_vPos, _vScale)
+{
 }
 
 CPlayer::~CPlayer()
@@ -23,50 +22,3 @@ CPlayer::~CPlayer()
 
 }
 
-void CPlayer::update()
-{
-	Vec2 curPos = GetPos();
-	if (KEY_HOLD(KEY::W))
-	{
-		curPos.y -= 200 * fDT;
-	}
-	if (KEY_HOLD(KEY::S))
-	{
-		curPos.y += 200 * fDT;
-	}
-	if (KEY_HOLD(KEY::A))
-	{
-		curPos.x -= 200 * fDT;
-	}
-	if (KEY_HOLD(KEY::D))
-	{
-		curPos.x += 200 * fDT;
-	}
-	if (KEY_TAP(KEY::SPACE))
-	{
-		//CreateMissile();
-	}
-	SetPos(curPos);
-}
-
-void CPlayer::render(HDC _dc)
-{
-	int iWidth = m_pTex->Width();
-	int iHeight = m_pTex->Height();
-
-	Vec2 vPos = GetPos();
-
-	/*BitBlt(_dc
-		,(int)(vPos.x - (float)iWidth / 2), (int)(vPos.y - (float)iHeight / 2)
-		,iWidth, iHeight
-		,m_pTex->GetDC()
-		,0, 0, SRCCOPY);*/
-
-	TransparentBlt(_dc
-		, (int)(vPos.x - (float)iWidth / 2), (int)(vPos.y - (float)iHeight / 2)
-		, iWidth, iHeight
-		, m_pTex->GetDC()
-		, 0, 0
-		,iWidth, iHeight
-		,RGB(144,176,216));
-}

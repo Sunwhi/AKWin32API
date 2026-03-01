@@ -2,13 +2,15 @@
 #include "CCircleComponent.h"
 #include "CMonster.h"
 #include "CTimeMgr.h"
+#include "CObject.h"
 
-CCircleComponent::CCircleComponent(float _Radius)
+CCircleComponent::CCircleComponent(CObject* _pOwner, Vec2 _vCenterPos, float _Radius, float _fSpeed, float _fDir)
 	: m_fTime{ 0 },
-	  m_fRadius{ _Radius },
-	  m_bClockWise{ 0 },
 	  m_dAcc{ 0 },
-	  m_fOverAngle{ 0 }
+	  m_fOverAngle{ 0 },
+      m_fRadius{ _Radius },
+	  m_vCenterPos{ _vCenterPos },
+	  CMovementComponent(_pOwner, _fSpeed, _fDir)
 {
 }
 
@@ -16,10 +18,9 @@ CCircleComponent::~CCircleComponent()
 {
 }
 
-void CCircleComponent::update(CMonster* _pMon)
+void CCircleComponent::update()
 {
-	Vec2 vCurPos = _pMon->GetPos();
-	Vec2 vCenterPos = _pMon->GetCenterPos();
+	Vec2 vCurPos = m_pOwner->GetPos();
 
 	float fCircleXPos = 0;
 	float fCircleYPos = 0;
@@ -28,7 +29,7 @@ void CCircleComponent::update(CMonster* _pMon)
 	fTime += fDT;
 
 
-	float angle = fTime * _pMon->GetSpeed();
+	float angle = fTime * m_fSpeed;
 	
 	// 다음 프레임에 360도를 오버한 각도만큼 angle에 추가
 	if (m_fOverAngle != 0)
@@ -45,7 +46,7 @@ void CCircleComponent::update(CMonster* _pMon)
 	m_fTime = fTime;
 
 
-	if (!m_bClockWise)
+	if (!m_fDir)
 	{
 		angle *= -1;
 	}
@@ -53,17 +54,8 @@ void CCircleComponent::update(CMonster* _pMon)
 	fCircleXPos = m_fRadius * (float)cos(angle * PI / 180);
 	fCircleYPos = m_fRadius * (float)sin(angle * PI / 180);
 
-	vCurPos.x = vCenterPos.x + fCircleXPos;
-	vCurPos.y = vCenterPos.y + fCircleYPos;
+	vCurPos.x = m_vCenterPos.x + fCircleXPos;
+	vCurPos.y = m_vCenterPos.y + fCircleYPos;
 
-	_pMon->SetPos(vCurPos);
-
-	/// 미사일 발사
-	/*m_dAcc += DT;
-
-	if (m_dAcc > 0.5f)
-	{
-		CreateMissile();
-		m_dAcc = 0;
-	}*/
+	m_pOwner->SetPos(vCurPos);
 }

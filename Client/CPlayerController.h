@@ -1,0 +1,18 @@
+#pragma once
+#include "CComponent.h"
+
+class CObject;
+class CPlayerController :
+	public CComponent
+{
+
+private:
+	float m_fSpeed;
+
+public:
+	virtual void update() override;
+
+public:
+	CPlayerController(CObject* _pOwner, float _fSpeed);
+};
+
