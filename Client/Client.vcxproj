@@ -139,10 +139,10 @@
     <ClInclude Include="CLRComponent.h" />
     <ClInclude Include="CMissile.h" />
     <ClInclude Include="CMissileMgr.h" />
+    <ClInclude Include="CMonsterFactory.h" />
     <ClInclude Include="CPlayerController.h" />
     <ClInclude Include="CShootComponent.h" />
     <ClInclude Include="CMonster.h" />
-    <ClInclude Include="CMonsterFactory.h" />
     <ClInclude Include="CMovementComponent.h" />
     <ClInclude Include="CObject.h" />
     <ClInclude Include="CPathMgr.h" />
@@ -175,10 +175,10 @@
     <ClCompile Include="CLRComponent.cpp" />
     <ClCompile Include="CMissile.cpp" />
     <ClCompile Include="CMissileMgr.cpp" />
+    <ClCompile Include="CMonsterFactory.cpp" />
     <ClCompile Include="CPlayerController.cpp" />
     <ClCompile Include="CShootComponent.cpp" />
     <ClCompile Include="CMonster.cpp" />
-    <ClCompile Include="CMonsterFactory.cpp" />
     <ClCompile Include="CMovementComponent.cpp" />
     <ClCompile Include="CObject.cpp" />
     <ClCompile Include="CPathMgr.cpp" />

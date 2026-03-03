@@ -161,9 +161,6 @@
     <ClInclude Include="CResMgr.h">
       <Filter>Engine\03. Manager\ResMgr</Filter>
     </ClInclude>
-    <ClInclude Include="CMonsterFactory.h">
-      <Filter>Engine\04. Object\Monster\MonsterFactory</Filter>
-    </ClInclude>
     <ClInclude Include="CLRComponent.h">
       <Filter>Engine\07. Component\Monster</Filter>
     </ClInclude>
@@ -196,6 +193,9 @@
     </ClInclude>
     <ClInclude Include="CComponent.h">
       <Filter>Engine\07. Component</Filter>
+    </ClInclude>
+    <ClInclude Include="CMonsterFactory.h">
+      <Filter>Engine\04. Object\Monster\MonsterFactory</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -245,9 +245,6 @@
     <ClCompile Include="CResMgr.cpp">
       <Filter>Engine\03. Manager\ResMgr</Filter>
     </ClCompile>
-    <ClCompile Include="CMonsterFactory.cpp">
-      <Filter>Engine\04. Object\Monster\MonsterFactory</Filter>
-    </ClCompile>
     <ClCompile Include="CLRComponent.cpp">
       <Filter>Engine\07. Component\Monster</Filter>
     </ClCompile>
@@ -280,6 +277,9 @@
     </ClCompile>
     <ClCompile Include="CComponent.cpp">
       <Filter>Engine\07. Component</Filter>
+    </ClCompile>
+    <ClCompile Include="CMonsterFactory.cpp">
+      <Filter>Engine\04. Object\Monster\MonsterFactory</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
