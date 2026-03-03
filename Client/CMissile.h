@@ -12,6 +12,8 @@ private:
     int     m_iID;
     GROUP_TYPE m_eMissileGroup;
 
+	POINT m_ptResolution;
+
 public:
     void init(GROUP_TYPE _eMissileGroup, Vec2 _vPos, Vec2 _vScale, float _fTheta, Vec2 _vDir, float _fSpeed);
 

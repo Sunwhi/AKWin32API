@@ -52,8 +52,6 @@ void CScene_Start::Enter()
 	CMonster* pWaveMonster = new CMonster(vPos,vScale);
 	pWaveMonster->AddComponent(new CWaveComponent(pWaveMonster, vCenterPos, 100.f, 100.f, 1.f));
 	pWaveMonster->AddComponent(new CTexComponent(pWaveMonster, L"WaveMonster", L"texture\\sasukemon.bmp", RGB(32, 168, 48)));
-	//pWaveMonster->SetMoveComponent(new CWaveComponent(100.f));
-	//pWaveMonster->SetRenderComponent(new CTexComponent(L"WaveMonster", L"texture\\sasukemon.bmp", RGB(32, 168, 48)));
 	AddObject(pWaveMonster, GROUP_TYPE::MONSTER);
 
 
@@ -63,8 +61,6 @@ void CScene_Start::Enter()
 	CMonster* pCircleMonster = new CMonster(vPos, vScale);
 	pCircleMonster->AddComponent(new CCircleComponent(pCircleMonster, vCenterPos, 75.f, 100.f, 1.f));
 	pCircleMonster->AddComponent(new CTexComponent(pCircleMonster, L"CircleMonster", L"texture\\sasukegrow.bmp", RGB(128, 128, 255)));
-	//pCircleMonster->SetMoveComponent(new CCircleComponent(75.f));
-	//pCircleMonster->SetRenderComponent(new CTexComponent(L"CircleMonster", L"texture\\sasukegrow.bmp", RGB(128, 128, 255)));
 	AddObject(pCircleMonster, GROUP_TYPE::MONSTER);
 }
 

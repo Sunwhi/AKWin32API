@@ -25,9 +25,9 @@ void CMissileMgr::init()
 	}
 }
 
-void CMissileMgr::push_stack(int _idx)
+void CMissileMgr::push_stack(int _ID)
 {
-	m_vFreeID.push_back(_idx);
+	m_vFreeID.push_back(_ID);
 }
 
 int CMissileMgr::pop_stack()

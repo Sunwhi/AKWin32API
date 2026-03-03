@@ -1,14 +1,17 @@
 #include "pch.h"
 #include "CMissile.h"
 #include "CTimeMgr.h"
+#include "CCore.h"
+#include "CMissileMgr.h"
 
 CMissile::CMissile()
-	: m_fTheta{0},
+	: m_fTheta{ 0 },
 	  m_vDir{ 0.f, 1.f },
 	  m_fSpeed{ 500.f },
 	  m_iID{ -1 },
 	  m_eMissileGroup{}
 {
+	m_ptResolution = CCore::GetInstance()->GetResolution();
 }
 
 CMissile::CMissile(GROUP_TYPE _eMissileGroup, float _fTheta, Vec2 _vDir, float _fSpeed, int _mID)
@@ -18,6 +21,7 @@ CMissile::CMissile(GROUP_TYPE _eMissileGroup, float _fTheta, Vec2 _vDir, float _
 	  m_iID{ _mID },
 	  m_eMissileGroup{ _eMissileGroup }
 {
+	m_ptResolution = CCore::GetInstance()->GetResolution();
 }
 
 CMissile::~CMissile()
@@ -43,6 +47,12 @@ void CMissile::update()
 	
 	//vPos.x += m_fSpeed * m_vDir.x * fDT;
 	//vPos.y -= m_fSpeed * m_vDir.y * fDT;
+
+	if(vPos.x < 0 || vPos.x > m_ptResolution.x || vPos.y < 0 || vPos.y > m_ptResolution.y)
+	{
+		CMissileMgr::GetInstance()->ReturnMissile(GetID());
+
+	}
 
 	SetPos(vPos);
 }
