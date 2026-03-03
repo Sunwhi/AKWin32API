@@ -74,9 +74,6 @@
     <Filter Include="Engine\07. Component\Monster">
       <UniqueIdentifier>{4c08d84d-a30d-4b0b-b209-92fb573610d3}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Engine\07. Component\Monster\Interface">
-      <UniqueIdentifier>{69729ed4-95a1-4a96-88ee-29b1edd5c2a3}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Engine\07. Component\Render">
       <UniqueIdentifier>{2584b8de-ebb4-4358-bbe7-ac75380ec675}</UniqueIdentifier>
     </Filter>
@@ -94,6 +91,27 @@
     </Filter>
     <Filter Include="Engine\07. Component\Controller">
       <UniqueIdentifier>{c22a44e9-37d8-4421-8a7a-85620d55781b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component\Monster\Movement">
+      <UniqueIdentifier>{7082aa3b-a9aa-4193-bc10-ba3e96da4a36}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component\Monster\Movement\Interface">
+      <UniqueIdentifier>{69729ed4-95a1-4a96-88ee-29b1edd5c2a3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component\Monster\Movement\Circle">
+      <UniqueIdentifier>{19dc7dff-6c75-48cf-a974-1dae0cf4acc4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component\Monster\Movement\Wave">
+      <UniqueIdentifier>{b3f3f0dc-222d-40e8-970f-f96d4c41dcf5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component\Monster\Movement\LR">
+      <UniqueIdentifier>{c28d49da-fe7a-4a16-87e1-010ee2d6d5ab}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component\Monster\Spawn">
+      <UniqueIdentifier>{22a13af4-ac5a-4659-aac7-e5ca86cc8380}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component\Monster\Delete">
+      <UniqueIdentifier>{caaba144-81b2-482f-9678-ce91423308f6}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -161,23 +179,14 @@
     <ClInclude Include="CResMgr.h">
       <Filter>Engine\03. Manager\ResMgr</Filter>
     </ClInclude>
-    <ClInclude Include="CLRComponent.h">
-      <Filter>Engine\07. Component\Monster</Filter>
-    </ClInclude>
     <ClInclude Include="CMovementComponent.h">
-      <Filter>Engine\07. Component\Monster\Interface</Filter>
-    </ClInclude>
-    <ClInclude Include="CCircleComponent.h">
-      <Filter>Engine\07. Component\Monster</Filter>
+      <Filter>Engine\07. Component\Monster\Movement\Interface</Filter>
     </ClInclude>
     <ClInclude Include="CTexComponent.h">
       <Filter>Engine\07. Component\Render</Filter>
     </ClInclude>
     <ClInclude Include="CRenderComponent.h">
       <Filter>Engine\07. Component\Render\Interface</Filter>
-    </ClInclude>
-    <ClInclude Include="CWaveComponent.h">
-      <Filter>Engine\07. Component\Monster</Filter>
     </ClInclude>
     <ClInclude Include="CShootComponent.h">
       <Filter>Engine\07. Component\Missile\Interface</Filter>
@@ -196,6 +205,24 @@
     </ClInclude>
     <ClInclude Include="CMonsterFactory.h">
       <Filter>Engine\04. Object\Monster\MonsterFactory</Filter>
+    </ClInclude>
+    <ClInclude Include="CCircleComponent.h">
+      <Filter>Engine\07. Component\Monster\Movement\Circle</Filter>
+    </ClInclude>
+    <ClInclude Include="CLRComponent.h">
+      <Filter>Engine\07. Component\Monster\Movement\LR</Filter>
+    </ClInclude>
+    <ClInclude Include="CWaveComponent.h">
+      <Filter>Engine\07. Component\Monster\Movement\Wave</Filter>
+    </ClInclude>
+    <ClInclude Include="CSpawnComponent.h">
+      <Filter>Engine\07. Component\Monster\Spawn</Filter>
+    </ClInclude>
+    <ClInclude Include="COutOfBound.h">
+      <Filter>Engine\07. Component\Monster\Delete</Filter>
+    </ClInclude>
+    <ClInclude Include="CLifeTime.h">
+      <Filter>Engine\07. Component\Monster\Delete</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -245,23 +272,14 @@
     <ClCompile Include="CResMgr.cpp">
       <Filter>Engine\03. Manager\ResMgr</Filter>
     </ClCompile>
-    <ClCompile Include="CLRComponent.cpp">
-      <Filter>Engine\07. Component\Monster</Filter>
-    </ClCompile>
     <ClCompile Include="CMovementComponent.cpp">
-      <Filter>Engine\07. Component\Monster\Interface</Filter>
-    </ClCompile>
-    <ClCompile Include="CCircleComponent.cpp">
-      <Filter>Engine\07. Component\Monster</Filter>
+      <Filter>Engine\07. Component\Monster\Movement\Interface</Filter>
     </ClCompile>
     <ClCompile Include="CTexComponent.cpp">
       <Filter>Engine\07. Component\Render</Filter>
     </ClCompile>
     <ClCompile Include="CRenderComponent.cpp">
       <Filter>Engine\07. Component\Render\Interface</Filter>
-    </ClCompile>
-    <ClCompile Include="CWaveComponent.cpp">
-      <Filter>Engine\07. Component\Monster</Filter>
     </ClCompile>
     <ClCompile Include="CShootComponent.cpp">
       <Filter>Engine\07. Component\Missile\Interface</Filter>
@@ -280,6 +298,24 @@
     </ClCompile>
     <ClCompile Include="CMonsterFactory.cpp">
       <Filter>Engine\04. Object\Monster\MonsterFactory</Filter>
+    </ClCompile>
+    <ClCompile Include="CCircleComponent.cpp">
+      <Filter>Engine\07. Component\Monster\Movement\Circle</Filter>
+    </ClCompile>
+    <ClCompile Include="CLRComponent.cpp">
+      <Filter>Engine\07. Component\Monster\Movement\LR</Filter>
+    </ClCompile>
+    <ClCompile Include="CWaveComponent.cpp">
+      <Filter>Engine\07. Component\Monster\Movement\Wave</Filter>
+    </ClCompile>
+    <ClCompile Include="CSpawnComponent.cpp">
+      <Filter>Engine\07. Component\Monster\Spawn</Filter>
+    </ClCompile>
+    <ClCompile Include="COutOfBound.cpp">
+      <Filter>Engine\07. Component\Monster\Delete</Filter>
+    </ClCompile>
+    <ClCompile Include="CLifeTime.cpp">
+      <Filter>Engine\07. Component\Monster\Delete</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -9,7 +9,7 @@ class CWaveComponent :
 private:
     float   m_fAmplitude;
     Vec2    m_vCenterPos;
-
+    float   m_fElapsedTime = 0;
 public:
     virtual void update() override;
 

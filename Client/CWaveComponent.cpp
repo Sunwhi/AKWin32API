@@ -15,10 +15,9 @@ CWaveComponent::~CWaveComponent()
 }
 
 void CWaveComponent::update()
-{
-	static double dTime = 0;
-	dTime += fDT;
-	float fXpos = (float)dTime * m_fSpeed;
+{	
+	m_fElapsedTime += fDT;
+	float fXpos = m_fElapsedTime * m_fSpeed;
 
 	Vec2 vPos;
 	vPos.x = fXpos;

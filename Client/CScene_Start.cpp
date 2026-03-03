@@ -15,6 +15,7 @@
 #include "CSpreadShoot.h"
 #include "CPlayerController.h"
 #include "CMonsterFactory.h"
+#include "CSpawnComponent.h"
 
 CScene_Start::CScene_Start()
 {
@@ -34,40 +35,21 @@ void CScene_Start::Enter()
 	pPlayer->AddComponent(new CSpreadShoot(pPlayer, GROUP_TYPE::P_MISSILE, 1, 0.f, 400.f));
 	pPlayer->AddComponent(new CPlayerController(pPlayer, 200.f));
 	AddObject(pPlayer, GROUP_TYPE::PLAYER);
+	
+	m_tSpawnerInfo arrInfo[] =
+	{
+		{MON_TYPE::WAVE, Vec2(), Vec2(-25.f,200.f), 3},
+		{MON_TYPE::LR, Vec2(0.f,200.f), Vec2(640.f, 0.f), 1},
+		{MON_TYPE::CIRCLE, Vec2(), Vec2(320.f, 320.f), 2},
+		{MON_TYPE::CIRCLE, Vec2(), Vec2(960.f, 320.f), 2},
+	};
 
-
-	// Monster Object Ãß°¡
-	vPos = Vec2(640.f, 200.f);
-	vScale = Vec2(50.f, 50.f);
-	Vec2 vCenterPos(640.f, 0.f);
-	CMonsterFactory::CreateMonster(MON_TYPE::LR, vPos, vScale, vCenterPos);
-	//CMonster* pLRMonster = new CMonster(vPos, vScale);
-	//pLRMonster->AddComponent(new CLRComponent(pLRMonster, vCenterPos, 100.f, 100.f, 1.f));
-	//pLRMonster->AddComponent(new CTexComponent(pLRMonster, L"LRMonster", L"texture\\sasuke.bmp", RGB(144, 176, 216)));
-	//pLRMonster->AddComponent(new CSpreadShoot(pLRMonster, GROUP_TYPE::M_MISSILE, 3, 15.f, 400.f));
-	//AddObject(pLRMonster, GROUP_TYPE::MONSTER);
-
-
-	vPos = Vec2(640.f, 320.f);
-	vScale = Vec2(50.f, 50.f);
-	vCenterPos = Vec2(0.f, 200.f);
-	CMonsterFactory::CreateMonster(MON_TYPE::WAVE, vPos, vScale, vCenterPos);
-	/*CMonster* pWaveMonster = new CMonster(vPos,vScale);
-	pWaveMonster->AddComponent(new CWaveComponent(pWaveMonster, vCenterPos, 100.f, 100.f, 1.f));
-	pWaveMonster->AddComponent(new CTexComponent(pWaveMonster, L"WaveMonster", L"texture\\sasukemon.bmp", RGB(32, 168, 48)));
-	pWaveMonster->AddComponent(new CSpreadShoot(pWaveMonster, GROUP_TYPE::M_MISSILE, 1, 0.f, 500.f));
-	AddObject(pWaveMonster, GROUP_TYPE::MONSTER);*/
-
-
-	vPos = Vec2(640.f, 200.f);
-	vScale = Vec2(50.f, 50.f);
-	vCenterPos = Vec2(320.f, 320.f);
-	CMonsterFactory::CreateMonster(MON_TYPE::CIRCLE, vPos, vScale, vCenterPos);
-	//CMonster* pCircleMonster = new CMonster(vPos, vScale);
-	//pCircleMonster->AddComponent(new CCircleComponent(pCircleMonster, vCenterPos, 75.f, 100.f, 1.f));
-	//pCircleMonster->AddComponent(new CTexComponent(pCircleMonster, L"CircleMonster", L"texture\\sasukegrow.bmp", RGB(128, 128, 255)));
-	//pCircleMonster->AddComponent(new CSpreadShoot(pCircleMonster, GROUP_TYPE::M_MISSILE, 5, 20.f, 300.f));
-	//AddObject(pCircleMonster, GROUP_TYPE::MONSTER);
+	for (int i = 0; i < sizeof(arrInfo) / sizeof(m_tSpawnerInfo); i++)
+	{
+		CObject* pSpawner = new CObject(arrInfo[i].vPos, Vec2(50.f, 50.f));
+		pSpawner->AddComponent(new CSpawnComponent(pSpawner, arrInfo[i].eMonType, arrInfo[i].vCenterPos, arrInfo[i].iMaxNum));
+		AddObject(pSpawner, GROUP_TYPE::SPAWNER);
+	}
 }
 
 void CScene_Start::Exit()

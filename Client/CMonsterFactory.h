@@ -1,7 +1,5 @@
 #pragma once
 
-enum class MON_TYPE {LR, CIRCLE, WAVE};
-
 class CMonster;
 
 class CMonsterFactory

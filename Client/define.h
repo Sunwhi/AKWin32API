@@ -30,6 +30,7 @@ enum class GROUP_TYPE
 	P_MISSILE,
 	M_MISSILE,
 	MONSTER,
+	SPAWNER,
 
 	END = 32
 };
@@ -42,4 +43,11 @@ enum class SCENE_TYPE
 	STAGE_02,
 
 	LAST,
+};
+
+enum class MON_TYPE
+{
+	LR,
+	CIRCLE,
+	WAVE,
 };
