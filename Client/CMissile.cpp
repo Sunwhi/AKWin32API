@@ -3,6 +3,8 @@
 #include "CTimeMgr.h"
 #include "CCore.h"
 #include "CMissileMgr.h"
+#include "CScene.h"
+#include "CSceneMgr.h"
 
 CMissile::CMissile()
 	: m_fTheta{ 0 },
@@ -50,8 +52,9 @@ void CMissile::update()
 
 	if(vPos.x < 0 || vPos.x > m_ptResolution.x || vPos.y < 0 || vPos.y > m_ptResolution.y)
 	{
+		// 오브젝트 풀에 반환
 		CMissileMgr::GetInstance()->ReturnMissile(GetID());
-
+		SetDead();
 	}
 
 	SetPos(vPos);

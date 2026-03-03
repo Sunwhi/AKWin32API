@@ -11,6 +11,7 @@ private:
 	Vec2	 m_vPos;
 	Vec2	 m_vScale;
 	
+	bool	 m_bIsDead = false;
 public:
 	void AddComponent(CComponent* _pComponent);
 
@@ -33,6 +34,10 @@ public:
 
 	Vec2 GetPos() { return m_vPos; }
 	Vec2 GetScale() { return m_vScale; }
+
+	void SetDead() { m_bIsDead = true; }
+	void SetAlive() { m_bIsDead = false; }
+	bool GetDead() { return m_bIsDead; }
 
 	virtual void update();
 	virtual void render(HDC _dc);

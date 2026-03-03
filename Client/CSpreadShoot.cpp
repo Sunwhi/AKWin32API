@@ -51,7 +51,7 @@ void CSpreadShoot::CreateMissile()
 		CMissile& missile = CMissileMgr::GetInstance()->GetMissile();
 		missile.init(m_eMissileGroup, m_pShooter->GetPos() + m_pShooter->GetScale() / 2, Vec2(15.f,15.f), fFinalTheta, Vec2(), m_fSpeed);
 
-		m_pCurScene->AddObject(&missile, m_eMissileGroup);
+ 		m_pCurScene->AddObject(&missile, m_eMissileGroup);
 	}
 }
 
@@ -62,6 +62,7 @@ void CSpreadShoot::update()
 	if (m_fAcc > 1.f)
 	{
 		m_fAcc = 0;
+		// Player 미사일이 아닐 경우에만 자동으로 미사일 생성
 		if (m_eMissileGroup != GROUP_TYPE::P_MISSILE)
 		{
 			CreateMissile();

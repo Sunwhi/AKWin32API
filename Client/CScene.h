@@ -24,11 +24,6 @@ public:
 	{
 		m_arrObj[(UINT)_eType].push_back(_pObj);
 	}
-	
-	void DeleteObject(CObject* _pObj, GROUP_TYPE eType)
-	{
-
-	}
 public:
 	CScene();
 	virtual ~CScene();

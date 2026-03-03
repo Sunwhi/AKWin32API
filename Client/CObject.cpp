@@ -34,6 +34,7 @@ void CObject::update()
 		m_vComponent[i]->update();
 	}
 }
+
 void CObject::render(HDC _dc)
 {
 	for (int i = 0; i < m_vComponent.size(); i++)
