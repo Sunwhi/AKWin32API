@@ -2,7 +2,6 @@
 
 // 전방 선언
 class CObject;
-
 class CScene
 {
 private:
@@ -20,10 +19,8 @@ public:
 	virtual void Exit() = 0;	// 해당 씬 나올 때 호출
 
 public:
-	void AddObject(CObject* _pObj, GROUP_TYPE _eType)
-	{
-		m_arrObj[(UINT)_eType].push_back(_pObj);
-	}
+	void AddObject(CObject* _pObj, GROUP_TYPE _eType);
+
 public:
 	CScene();
 	virtual ~CScene();

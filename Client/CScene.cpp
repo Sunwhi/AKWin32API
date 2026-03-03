@@ -17,6 +17,13 @@ CScene::~CScene()
 	}
 }
 
+void CScene::AddObject(CObject* _pObj, GROUP_TYPE _eType)
+{
+	// m_arrObj 추가될 떄 SetAlive()
+	_pObj->SetAlive();
+	m_arrObj[(UINT)_eType].push_back(_pObj);
+}
+
 void CScene::update()
 {
 	for (UINT i = 0; i < (UINT)GROUP_TYPE::END; i++)
@@ -29,7 +36,7 @@ void CScene::update()
 	}
 
 
-	// m_arrObj를 돌며, 비활성화 되어야 하는 오브젝트(isDead)들을 array에서 빼낸다.
+	// m_arrObj를 돌며, 비활성화 되어야 하는 오브젝트(isDead)들을 array에서 삭제한다.
 	for (UINT i = 0; i < (UINT)GROUP_TYPE::END; i++)
 	{
 		vector<CObject*>& vec = m_arrObj[i];
@@ -38,7 +45,11 @@ void CScene::update()
 		{
 			if (vec[j]->GetDead())
 			{
-				vec[j]->SetAlive();
+				if ((i != (UINT)GROUP_TYPE::M_MISSILE) && (i != (UINT)GROUP_TYPE::P_MISSILE))
+				{
+					// 메모리 풀을 사용하는 미사일이 아니면 힙에서 삭제
+					delete vec[j];
+				}
 
 				vec[j] = vec.back();
 				vec.pop_back();
