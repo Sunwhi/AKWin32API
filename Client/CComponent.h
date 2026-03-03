@@ -9,6 +9,7 @@ protected:
 
 public:
 	virtual void update() {}
+	virtual void finalupdate() {}
 	virtual void render(HDC _dc) {}
 
 public:

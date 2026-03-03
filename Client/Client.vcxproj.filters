@@ -113,6 +113,15 @@
     <Filter Include="Engine\07. Component\Monster\Delete">
       <UniqueIdentifier>{caaba144-81b2-482f-9678-ce91423308f6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Engine\07. Component\Collision">
+      <UniqueIdentifier>{5c7ab256-689c-4649-919e-1505439dfd42}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\08. Module">
+      <UniqueIdentifier>{c1798ede-8c0c-4250-ae89-0f420a270504}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\03. Manager\CollisionMgr">
+      <UniqueIdentifier>{796edaa5-150d-45ed-80fa-6fe0356101be}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CCore.h">
@@ -224,6 +233,13 @@
     <ClInclude Include="CLifeTime.h">
       <Filter>Engine\07. Component\Monster\Delete</Filter>
     </ClInclude>
+    <ClInclude Include="CCollider.h">
+      <Filter>Engine\07. Component\Collision</Filter>
+    </ClInclude>
+    <ClInclude Include="CSelectGDI.h">
+      <Filter>Engine\08. Module</Filter>
+    </ClInclude>
+    <ClInclude Include="CCollisionMgr.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CCore.cpp">
@@ -317,6 +333,13 @@
     <ClCompile Include="CLifeTime.cpp">
       <Filter>Engine\07. Component\Monster\Delete</Filter>
     </ClCompile>
+    <ClCompile Include="CCollider.cpp">
+      <Filter>Engine\07. Component\Collision</Filter>
+    </ClCompile>
+    <ClCompile Include="CSelectGDI.cpp">
+      <Filter>Engine\08. Module</Filter>
+    </ClCompile>
+    <ClCompile Include="CCollisionMgr.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">

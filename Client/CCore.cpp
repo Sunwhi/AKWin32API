@@ -6,11 +6,13 @@
 #include "CSceneMgr.h"
 #include "CPathMgr.h"
 #include "CMissileMgr.h"
+#include "CCollisionMgr.h"
 //CCore* CCore::g_pInst = nullptr;
 
 CCore::CCore()
 	: m_hWnd{ nullptr }, m_ptResolution({}), m_hDC{ nullptr },
-	  m_hBit{ nullptr }, m_memhDC{ nullptr }
+	  m_hBit{ nullptr }, m_memhDC{ nullptr },
+	  m_arrBrush{}, m_arrPen{}
 {
 }
 
@@ -20,6 +22,11 @@ CCore::~CCore()
 
 	DeleteDC(m_memhDC);
 	DeleteObject(m_hBit);
+
+	for (size_t i = 0; i < (UINT)PEN_TYPE::END; i++)
+	{
+		DeleteObject(m_arrPen[i]);
+	}
 }
 
 
@@ -49,6 +56,9 @@ HRESULT CCore::Init(HWND _hWnd, POINT _ptResolution)
 	HBITMAP hOldBit = (HBITMAP)SelectObject(m_memhDC, m_hBit);
 	DeleteObject(hOldBit);
 
+	// 자주 사용하는 브러쉬,펜 생성
+	CreateBrushPen();
+
 	return S_OK;
 }
 
@@ -58,6 +68,8 @@ void CCore::progress()
 	CTimeMgr::GetInstance()->update();	// delta time 계산
 	CKeyMgr::GetInstance()->update();	// 키 입력 확인
 	CSceneMgr::GetInstance()->update();	// 씬 업데이트
+	// 충돌 검사 update
+	CCollisionMgr::GetInstance()->update();
 
 	// ==========
 	// Rendering
@@ -72,6 +84,16 @@ void CCore::progress()
 		m_memhDC, 0, 0, SRCCOPY);
 }
 
+void CCore::CreateBrushPen()
+{
+	// hollow brush
+	m_arrBrush[(UINT)BRUSH_TYPE::HOLLOW] = (HBRUSH)GetStockObject(HOLLOW_BRUSH);
 
+	// red blue green pen
+	m_arrPen[(UINT)PEN_TYPE::RED] = CreatePen(PS_SOLID, 1, RGB(255, 0, 0));
+	m_arrPen[(UINT)PEN_TYPE::GREEN] = CreatePen(PS_SOLID, 1, RGB(0, 255, 0));
+	m_arrPen[(UINT)PEN_TYPE::BLUE] = CreatePen(PS_SOLID, 1, RGB(0, 0, 255));
+
+}
 
 

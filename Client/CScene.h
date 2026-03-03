@@ -13,6 +13,7 @@ public:
 	void SetName(const wstring& _strName) { m_strName = _strName; }
 
 	void update();
+	void finalupdate();
 	void render(HDC _dc);
 
 	virtual void Enter() = 0;	// 해당 씬에 진입시 호출
@@ -20,7 +21,10 @@ public:
 
 public:
 	void AddObject(CObject* _pObj, GROUP_TYPE _eType);
-
+	const vector<CObject*>& GetGroupObject(GROUP_TYPE _eType)
+	{
+		return	m_arrObj[(UINT)_eType];
+	}
 public:
 	CScene();
 	virtual ~CScene();

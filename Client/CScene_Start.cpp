@@ -16,6 +16,8 @@
 #include "CPlayerController.h"
 #include "CMonsterFactory.h"
 #include "CSpawnComponent.h"
+#include "CCollider.h"
+#include "CCollisionMgr.h"
 
 CScene_Start::CScene_Start()
 {
@@ -34,6 +36,7 @@ void CScene_Start::Enter()
 	pPlayer->AddComponent(new CTexComponent(pPlayer, L"PlayerTex", L"texture\\naruto.bmp", RGB(144, 176, 216)));
 	pPlayer->AddComponent(new CSpreadShoot(pPlayer, GROUP_TYPE::P_MISSILE, 1, 0.f, 400.f));
 	pPlayer->AddComponent(new CPlayerController(pPlayer, 200.f));
+	pPlayer->AddComponent(new CCollider(pPlayer, Vec2(0.f, 0.f), Vec2(30.f, 40.f)));
 	AddObject(pPlayer, GROUP_TYPE::PLAYER);
 	
 	m_tSpawnerInfo arrInfo[] =
@@ -50,8 +53,13 @@ void CScene_Start::Enter()
 		pSpawner->AddComponent(new CSpawnComponent(pSpawner, arrInfo[i].eMonType, arrInfo[i].vCenterPos, arrInfo[i].iMaxNum));
 		AddObject(pSpawner, GROUP_TYPE::SPAWNER);
 	}
+
+	// 충돌 지정
+	// Player그룹과 Monster그룹 간의 충돌체크
+	CCollisionMgr::GetInstance()->CheckGroup(GROUP_TYPE::PLAYER, GROUP_TYPE::MONSTER);
 }
 
 void CScene_Start::Exit()
 {
+	CCollisionMgr::GetInstance()->Reset();
 }

@@ -41,7 +41,7 @@ void CScene::update()
 	{
 		vector<CObject*>& vec = m_arrObj[i];
 
-		for (int j = vec.size() - 1; j >= 0; j--)
+		for (int j = (int)vec.size() - 1; j >= 0; j--)
 		{
 			if (vec[j]->GetDead())
 			{
@@ -55,6 +55,18 @@ void CScene::update()
 				vec.pop_back();
 
 			}
+		}
+	}
+}
+
+void CScene::finalupdate()
+{
+	for (UINT i = 0; i < (UINT)GROUP_TYPE::END; i++)
+	{
+		for (size_t j = 0; j < m_arrObj[i].size(); j++)
+		{
+			if (m_arrObj[i][j] == nullptr) continue;
+			m_arrObj[i][j]->finalupdate();
 		}
 	}
 }

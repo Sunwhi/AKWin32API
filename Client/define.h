@@ -27,10 +27,11 @@ enum class GROUP_TYPE
 {
 	DEFAULT,
 	PLAYER,
-	P_MISSILE,
-	M_MISSILE,
 	MONSTER,
 	SPAWNER,
+	P_MISSILE,
+	M_MISSILE,
+
 
 	END = 32
 };
@@ -50,4 +51,18 @@ enum class MON_TYPE
 	LR,
 	CIRCLE,
 	WAVE,
+};
+
+enum class BRUSH_TYPE
+{
+	HOLLOW,
+	END,
+};
+
+enum class PEN_TYPE
+{
+	RED,
+	GREEN,
+	BLUE,
+	END,
 };

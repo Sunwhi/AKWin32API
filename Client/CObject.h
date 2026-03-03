@@ -39,7 +39,9 @@ public:
 	void SetAlive() { m_bIsDead = false; }
 	bool GetDead() { return m_bIsDead; }
 
+public:
 	virtual void update();
+	virtual void finalupdate() final;
 	virtual void render(HDC _dc);
 
 public:

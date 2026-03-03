@@ -16,6 +16,13 @@ class CCore
 	HBITMAP m_hBit;
 	HDC		m_memhDC;
 
+	// 자주 사용하는 GDI Object
+	HBRUSH	m_arrBrush[(UINT)BRUSH_TYPE::END];
+	HPEN	m_arrPen[(UINT)PEN_TYPE::END];
+	
+private:
+	void CreateBrushPen();
+
 public:
 	HRESULT Init(HWND _hWnd, POINT _ptResolution);
 	void progress();
@@ -24,6 +31,9 @@ public:
 	HWND GetMainHwnd() { return m_hWnd; }
 	HDC  GetMainDC() { return m_hDC; }
 	POINT GetResolution() { return m_ptResolution; }
+
+	HBRUSH GetBrush(BRUSH_TYPE _eType) { return m_arrBrush[(UINT)_eType]; }
+	HPEN GetPen(PEN_TYPE _eType) { return m_arrPen[(UINT)_eType]; }
 
 private:
 	void update();
