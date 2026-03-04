@@ -3,13 +3,19 @@
 #include "CObject.h"
 #include "CSelectGDI.h"
 
-UINT CCollider::g_iNextID = 0;
-
 CCollider::CCollider(CObject* _pOwner, Vec2 _vOffsetPos, Vec2 _vScale)
 	: CComponent(_pOwner), m_vOffsetPos{ _vOffsetPos }, m_vScale{ _vScale },
 	  m_iID{ g_iNextID++ }
 {
 
+}
+
+CCollider::CCollider(const CCollider& _origin)
+	:	CComponent{ nullptr },
+		m_vOffsetPos{ _origin.m_vOffsetPos },
+		m_vScale{ _origin.m_vScale },
+		m_iID{ g_iNextID++ }
+{
 }
 
 CCollider::~CCollider()
