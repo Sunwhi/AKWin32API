@@ -3,9 +3,10 @@
 #include "CObject.h"
 #include "CSelectGDI.h"
 
+
 CCollider::CCollider(CObject* _pOwner, Vec2 _vOffsetPos, Vec2 _vScale)
 	: CComponent(_pOwner), m_vOffsetPos{ _vOffsetPos }, m_vScale{ _vScale },
-	  m_iID{ g_iNextID++ }
+	  m_iID{ g_iNextID++ }, m_iColCount{ 0 }
 {
 
 }
@@ -27,12 +28,18 @@ void CCollider::finalupdate()
 	// Object의 위치를 따라간다.
 	Vec2 vObjPos = m_pOwner->GetPos();
 	m_vFinalPos = m_vOffsetPos + vObjPos;
+
+	assert(0 <= m_iColCount);
 }
 
 void CCollider::render(HDC _dc)
 {
+	PEN_TYPE ePen = PEN_TYPE::GREEN;
+
+	if (m_iColCount) ePen = PEN_TYPE::RED;
+
 	CSelectGDI temp1(_dc, BRUSH_TYPE::HOLLOW);
-	CSelectGDI temp2(_dc, PEN_TYPE::GREEN);
+	CSelectGDI temp2(_dc, ePen);
 	
 	Rectangle(_dc, 
 		(int)(m_vFinalPos.x - m_vScale.x / 2.f),
@@ -41,3 +48,16 @@ void CCollider::render(HDC _dc)
 		(int)(m_vFinalPos.y + m_vScale.y / 2.f));
 }		
 
+void CCollider::OnCollision(CCollider* _pOther)
+{
+}
+
+void CCollider::OnCollisionEnter(CCollider* _pOther)
+{
+	m_iColCount++;
+}
+
+void CCollider::OnCollisionExit(CCollider* _pOther)
+{
+	m_iColCount--;
+}

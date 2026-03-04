@@ -122,6 +122,9 @@
     <Filter Include="Engine\03. Manager\CollisionMgr">
       <UniqueIdentifier>{796edaa5-150d-45ed-80fa-6fe0356101be}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Engine\07. Component\Monster\Movement\Fix">
+      <UniqueIdentifier>{cc4a2057-aa6f-465c-a79f-f1149d0a19c4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CCore.h">
@@ -239,7 +242,12 @@
     <ClInclude Include="CSelectGDI.h">
       <Filter>Engine\08. Module</Filter>
     </ClInclude>
-    <ClInclude Include="CCollisionMgr.h" />
+    <ClInclude Include="CCollisionMgr.h">
+      <Filter>Engine\03. Manager\CollisionMgr</Filter>
+    </ClInclude>
+    <ClInclude Include="CFixComponent.h">
+      <Filter>Engine\07. Component\Monster\Movement\Fix</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CCore.cpp">
@@ -339,7 +347,12 @@
     <ClCompile Include="CSelectGDI.cpp">
       <Filter>Engine\08. Module</Filter>
     </ClCompile>
-    <ClCompile Include="CCollisionMgr.cpp" />
+    <ClCompile Include="CCollisionMgr.cpp">
+      <Filter>Engine\03. Manager\CollisionMgr</Filter>
+    </ClCompile>
+    <ClCompile Include="CFixComponent.cpp">
+      <Filter>Engine\07. Component\Monster\Movement\Fix</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">

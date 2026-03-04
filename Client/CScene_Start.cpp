@@ -41,6 +41,8 @@ void CScene_Start::Enter()
 	
 	m_tSpawnerInfo arrInfo[] =
 	{
+		{MON_TYPE::FIX, Vec2(640.f, 300.f), Vec2(), 1},
+		{MON_TYPE::FIX, Vec2(640.f, 340.f), Vec2(), 1},
 		{MON_TYPE::WAVE, Vec2(), Vec2(-25.f,200.f), 3},
 		{MON_TYPE::LR, Vec2(0.f,200.f), Vec2(640.f, 0.f), 1},
 		{MON_TYPE::CIRCLE, Vec2(), Vec2(320.f, 320.f), 2},

@@ -48,6 +48,7 @@ enum class SCENE_TYPE
 
 enum class MON_TYPE
 {
+	FIX,
 	LR,
 	CIRCLE,
 	WAVE,
