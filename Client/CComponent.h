@@ -13,6 +13,9 @@ public:
 	virtual void render(HDC _dc) {}
 
 public:
+	CObject* GetOwner() { return m_pOwner; }
+
+public:
 	CComponent();
 	CComponent(CObject* _pOwner);
 	virtual ~CComponent() {}

@@ -125,6 +125,9 @@
     <Filter Include="Engine\07. Component\Monster\Movement\Fix">
       <UniqueIdentifier>{cc4a2057-aa6f-465c-a79f-f1149d0a19c4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Engine\03. Manager\EventMgr">
+      <UniqueIdentifier>{73b7806a-d70b-4565-b84f-0256c9e4a0d3}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CCore.h">
@@ -166,9 +169,6 @@
     </ClInclude>
     <ClInclude Include="CSceneMgr.h">
       <Filter>Engine\03. Manager\SceneMgr</Filter>
-    </ClInclude>
-    <ClInclude Include="CPlayer.h">
-      <Filter>Engine\04. Object\Player</Filter>
     </ClInclude>
     <ClInclude Include="CMonster.h">
       <Filter>Engine\04. Object\Monster</Filter>
@@ -248,6 +248,10 @@
     <ClInclude Include="CFixComponent.h">
       <Filter>Engine\07. Component\Monster\Movement\Fix</Filter>
     </ClInclude>
+    <ClInclude Include="func.h" />
+    <ClInclude Include="CEventMgr.h">
+      <Filter>Engine\03. Manager\EventMgr</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CCore.cpp">
@@ -271,9 +275,6 @@
     </ClCompile>
     <ClCompile Include="CSceneMgr.cpp">
       <Filter>Engine\03. Manager\SceneMgr</Filter>
-    </ClCompile>
-    <ClCompile Include="CPlayer.cpp">
-      <Filter>Engine\04. Object\Player</Filter>
     </ClCompile>
     <ClCompile Include="CMonster.cpp">
       <Filter>Engine\04. Object\Monster</Filter>
@@ -353,6 +354,10 @@
     <ClCompile Include="CFixComponent.cpp">
       <Filter>Engine\07. Component\Monster\Movement\Fix</Filter>
     </ClCompile>
+    <ClCompile Include="func.cpp" />
+    <ClCompile Include="CEventMgr.cpp">
+      <Filter>Engine\03. Manager\EventMgr</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">
@@ -366,5 +371,9 @@
     <Image Include="Client.ico">
       <Filter>Default\리소스 파일</Filter>
     </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ClassDiagram.cd" />
+    <None Include="ClassDiagram1.cd" />
   </ItemGroup>
 </Project>

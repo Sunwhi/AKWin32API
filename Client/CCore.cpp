@@ -7,6 +7,7 @@
 #include "CPathMgr.h"
 #include "CMissileMgr.h"
 #include "CCollisionMgr.h"
+#include "CEventMgr.h"
 //CCore* CCore::g_pInst = nullptr;
 
 CCore::CCore()
@@ -64,12 +65,23 @@ HRESULT CCore::Init(HWND _hWnd, POINT _ptResolution)
 
 void CCore::progress()
 {
+
+	// ==============
 	// Manager update
+	// ==============
 	CTimeMgr::GetInstance()->update();	// delta time 계산
 	CKeyMgr::GetInstance()->update();	// 키 입력 확인
+
+
+	// ============
+	// Scene Update
+	// ============
 	CSceneMgr::GetInstance()->update();	// 씬 업데이트
+
+
 	// 충돌 검사 update
 	CCollisionMgr::GetInstance()->update();
+
 
 	// ==========
 	// Rendering
@@ -82,12 +94,24 @@ void CCore::progress()
 
 	BitBlt(m_hDC, 0, 0, m_ptResolution.x, m_ptResolution.y,
 		m_memhDC, 0, 0, SRCCOPY);
+
+
+
+
+	// ============
+	// Event Update
+	// ============
+	CEventMgr::GetInstance()->update();
+
+
 }
 
 void CCore::CreateBrushPen()
 {
 	// hollow brush
 	m_arrBrush[(UINT)BRUSH_TYPE::HOLLOW] = (HBRUSH)GetStockObject(HOLLOW_BRUSH);
+	m_arrBrush[(UINT)BRUSH_TYPE::BLACK] = (HBRUSH)CreateSolidBrush(RGB(0, 0, 0));
+	m_arrBrush[(UINT)BRUSH_TYPE::RED] = (HBRUSH)CreateSolidBrush(RGB(255, 0, 0));
 
 	// red blue green pen
 	m_arrPen[(UINT)PEN_TYPE::RED] = CreatePen(PS_SOLID, 1, RGB(255, 0, 0));

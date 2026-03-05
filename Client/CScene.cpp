@@ -19,6 +19,7 @@ CScene::~CScene()
 
 void CScene::AddObject(CObject* _pObj, GROUP_TYPE _eType)
 {
+	_pObj->SetGroup(_eType);
 	// m_arrObj 추가될 떄 SetAlive()
 	_pObj->SetAlive();
 	m_arrObj[(UINT)_eType].push_back(_pObj);
@@ -30,33 +31,33 @@ void CScene::update()
 	{
 		for (size_t j = 0; j < m_arrObj[i].size(); j++)
 		{
-			if (m_arrObj[i][j] == nullptr) continue;
+			if (m_arrObj[i][j] == nullptr || m_arrObj[i][j]->GetDead()) continue;
 			m_arrObj[i][j]->update();
 		}
 	}
 
 
-	// m_arrObj를 돌며, 비활성화 되어야 하는 오브젝트(isDead)들을 array에서 삭제한다.
-	for (UINT i = 0; i < (UINT)GROUP_TYPE::END; i++)
-	{
-		vector<CObject*>& vec = m_arrObj[i];
+	//// m_arrObj를 돌며, 비활성화 되어야 하는 오브젝트(isDead)들을 array에서 삭제한다.
+	//for (UINT i = 0; i < (UINT)GROUP_TYPE::END; i++)
+	//{
+	//	vector<CObject*>& vec = m_arrObj[i];
 
-		for (int j = (int)vec.size() - 1; j >= 0; j--)
-		{
-			if (vec[j]->GetDead())
-			{
-				if ((i != (UINT)GROUP_TYPE::M_MISSILE) && (i != (UINT)GROUP_TYPE::P_MISSILE))
-				{
-					// 메모리 풀을 사용하는 미사일이 아니면 힙에서 삭제
-					delete vec[j];
-				}
+	//	for (int j = (int)vec.size() - 1; j >= 0; j--)
+	//	{
+	//		if (vec[j]->GetDead())
+	//		{
+	//			if ((i != (UINT)GROUP_TYPE::M_MISSILE) && (i != (UINT)GROUP_TYPE::P_MISSILE))
+	//			{
+	//				// 메모리 풀을 사용하는 미사일이 아니면 힙에서 삭제
+	//				delete vec[j];
+	//			}
 
-				vec[j] = vec.back();
-				vec.pop_back();
+	//			vec[j] = vec.back();
+	//			vec.pop_back();
 
-			}
-		}
-	}
+	//		}
+	//	}
+	//}
 }
 
 void CScene::finalupdate()
@@ -75,9 +76,19 @@ void CScene::render(HDC _dc)
 {
 	for (UINT i = 0; i < (UINT)GROUP_TYPE::END; i++)
 	{
-		for (size_t j = 0; j < m_arrObj[i].size(); j++)
+		vector<CObject*>& vec = m_arrObj[i];
+		for (int j = (int)vec.size() - 1; j >= 0; j--)
 		{
-			m_arrObj[i][j]->render(_dc);
+			// Dead면 Obj vector에서 뺀다. Swap and Pop
+			if (vec[j]->GetDead())
+			{
+				vec[j] = vec.back();
+				vec.pop_back();
+			}
+			else
+			{
+				vec[j]->render(_dc);
+			}
 		}
 	}
 }

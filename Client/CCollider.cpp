@@ -15,7 +15,8 @@ CCollider::CCollider(const CCollider& _origin)
 	:	CComponent{ nullptr },
 		m_vOffsetPos{ _origin.m_vOffsetPos },
 		m_vScale{ _origin.m_vScale },
-		m_iID{ g_iNextID++ }
+		m_iID{ g_iNextID++ },
+		m_iColCount{ _origin.m_iColCount }
 {
 }
 
@@ -50,14 +51,17 @@ void CCollider::render(HDC _dc)
 
 void CCollider::OnCollision(CCollider* _pOther)
 {
+	m_pOwner->OnCollision(_pOther);
 }
 
 void CCollider::OnCollisionEnter(CCollider* _pOther)
 {
 	m_iColCount++;
+	m_pOwner->OnCollisionEnter(_pOther);
 }
 
 void CCollider::OnCollisionExit(CCollider* _pOther)
 {
 	m_iColCount--;
+	m_pOwner->OnCollisionExit(_pOther);
 }

@@ -7,7 +7,7 @@ void COutOfBound::update()
 	if (m_pOwner->GetPos().x < 0 || m_pOwner->GetPos().x > m_pResolution.x 
 		|| m_pOwner->GetPos().y < 0 || m_pOwner->GetPos().y > m_pResolution.y) 
 	{
-		m_pOwner->SetDead();
+		EvDeleteObject(m_pOwner);
 	}
 }
 

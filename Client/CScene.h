@@ -12,9 +12,9 @@ public:
 	const wstring& GetName()	{ return m_strName; }
 	void SetName(const wstring& _strName) { m_strName = _strName; }
 
-	void update();
-	void finalupdate();
-	void render(HDC _dc);
+	virtual void update();
+	virtual void finalupdate();
+	virtual void render(HDC _dc);
 
 	virtual void Enter() = 0;	// 해당 씬에 진입시 호출
 	virtual void Exit() = 0;	// 해당 씬 나올 때 호출

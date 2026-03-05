@@ -8,7 +8,7 @@ void CLifeTime::update()
 	m_fElapsedTime += fDT;
 	if (m_fElapsedTime > m_fLifeTime)
 	{
-		m_pOwner->SetDead();
+		EvDeleteObject(m_pOwner);
 		m_fElapsedTime = 0;
 	}
 }

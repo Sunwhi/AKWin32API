@@ -57,6 +57,8 @@ enum class MON_TYPE
 enum class BRUSH_TYPE
 {
 	HOLLOW,
+	BLACK,
+	RED,
 	END,
 };
 
@@ -65,5 +67,15 @@ enum class PEN_TYPE
 	RED,
 	GREEN,
 	BLUE,
+	END,
+};
+
+enum class EVENT_TYPE
+{
+	CREATE_OBJECT,
+	DELETE_OBJECT,
+	RETURN_POOL,
+	SCENE_CHANGE,
+
 	END,
 };

@@ -32,7 +32,7 @@ CMonster* CMonsterFactory::CreateMonster(MON_TYPE _eType, Vec2 _vPos, Vec2 _vSca
 		pMon->AddComponent(new CLRComponent(pMon,_vCenterPos, 100.f, 100.f, 1.f));
 		pMon->AddComponent(new CTexComponent(pMon, L"LRMonster", L"texture\\sasuke.bmp", RGB(144, 176, 216)));
 		pMon->AddComponent(new CSpreadShoot(pMon, GROUP_TYPE::M_MISSILE, 3, 15.f, 400.f));
-		pMon->AddComponent(new CLifeTime(pMon, 5.f));
+		//pMon->AddComponent(new CLifeTime(pMon, 5.f));
 		break;
 	}
 	case MON_TYPE::WAVE:
@@ -48,7 +48,7 @@ CMonster* CMonsterFactory::CreateMonster(MON_TYPE _eType, Vec2 _vPos, Vec2 _vSca
 		pMon->AddComponent(new CCircleComponent(pMon, _vCenterPos, 75.f, 100.f, 1.f));
 		pMon->AddComponent(new CTexComponent(pMon, L"CircleMonster", L"texture\\sasukegrow.bmp", RGB(128, 128, 255)));
 		pMon->AddComponent(new CSpreadShoot(pMon, GROUP_TYPE::M_MISSILE, 5, 20.f, 300.f));
-		pMon->AddComponent(new CLifeTime(pMon, 10.f));
+		//pMon->AddComponent(new CLifeTime(pMon, 10.f));
 		break;
 	}
 	default:

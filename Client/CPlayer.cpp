@@ -11,6 +11,7 @@
 #include "CCore.h"
 #include "CResMgr.h"
 #include "CShootComponent.h"
+#include "CObject.h"
 
 CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	: CObject(_vPos, _vScale)

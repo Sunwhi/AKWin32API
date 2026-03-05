@@ -32,6 +32,13 @@ void CTimeMgr::update()
 	// 이전 카운트 값을 현재 카운트 값으로 갱신(다음 번에 계산을 위해서)
 	m_llPrevCount = m_llCurCount;
 
+#ifdef _DEBUG
+	if (m_dDT > 1.f / 60.f)
+	{
+		m_dDT = 1.f / 60.f;
+	}
+
+#endif // _DEBUG
 
 }
 

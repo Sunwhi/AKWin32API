@@ -5,12 +5,12 @@
 #include "CComponent.h"
 
 CObject::CObject()
-	: m_vPos{}, m_vScale{}, m_vComponent{}
+	: m_vPos{}, m_vScale{}, m_vComponent{}, m_bIsAlive{ true }, m_eGroup{}
 {
 }
 
 CObject::CObject(Vec2 _vPos, Vec2 _vScale)
-	: m_vPos{ _vPos }, m_vScale{ _vScale }, m_vComponent{}
+	: m_vPos{ _vPos }, m_vScale{ _vScale }, m_vComponent{}, m_bIsAlive{ true }, m_eGroup{}
 {
 }
 

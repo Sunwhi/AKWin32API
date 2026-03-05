@@ -78,20 +78,35 @@ void CCollisionMgr::CollisionGroupUpdate(GROUP_TYPE _eLeft, GROUP_TYPE _eRight)
 
 			if (IsCollision(pLCollider, pRCollider))
 			{
+
 				// 현재 충돌 중이다.
 
 				// 전 프레임에도 충돌
 				if (iter->second)
 				{
-					pLCollider->OnCollision(pRCollider);
-					pRCollider->OnCollision(pLCollider);
+
+					if (pLCollider->GetOwner()->GetDead() || pRCollider->GetOwner()->GetDead())
+					{
+						pLCollider->OnCollisionExit(pRCollider);
+						pRCollider->OnCollisionExit(pLCollider);
+						iter->second = false;
+					}
+					else
+					{
+						pLCollider->OnCollision(pRCollider);
+						pRCollider->OnCollision(pLCollider);
+					}
+
 				}
 				// 전 프레임에 충돌X
 				else 
 				{
-					pLCollider->OnCollisionEnter(pRCollider);
-					pRCollider->OnCollisionEnter(pLCollider);
-					iter->second = true;
+					if (!pLCollider->GetOwner()->GetDead() && !pRCollider->GetOwner()->GetDead())
+					{
+						pLCollider->OnCollisionEnter(pRCollider);
+						pRCollider->OnCollisionEnter(pLCollider);
+						iter->second = true;
+					}
 				}
 			}
 			else

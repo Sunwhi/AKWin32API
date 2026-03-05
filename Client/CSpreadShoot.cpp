@@ -7,6 +7,7 @@
 #include "CSceneMgr.h"
 #include "CMonster.h"
 #include "CObject.h"
+#include "CEventMgr.h"
 
 CSpreadShoot::CSpreadShoot(CObject* _pObj, GROUP_TYPE _eGroup, int _iMissileCount, float _fTheta, float _fSpeed)
 	: m_iMissileCount{ _iMissileCount },
@@ -48,10 +49,10 @@ void CSpreadShoot::CreateMissile()
 	for (size_t i = 0; i < m_iMissileCount; i++)
 	{
 		fFinalTheta = fStartTheta + (m_fTheta * i);
-		CMissile& missile = CMissileMgr::GetInstance()->GetMissile();
-		missile.init(m_eMissileGroup, m_pShooter->GetPos() + m_pShooter->GetScale() / 2, Vec2(15.f,15.f), fFinalTheta, Vec2(), m_fSpeed);
+		CMissile* missile = CMissileMgr::GetInstance()->GetMissile();
+		missile->init(m_eMissileGroup, m_pShooter->GetPos() + m_pShooter->GetScale() / 2, Vec2(15.f,15.f), fFinalTheta, Vec2(), m_fSpeed);
 
- 		m_pCurScene->AddObject(&missile, m_eMissileGroup);
+		EvCreateObject(missile, m_eMissileGroup);
 	}
 }
 

@@ -5,6 +5,8 @@
 #include "CMissileMgr.h"
 #include "CScene.h"
 #include "CSceneMgr.h"
+#include "CSelectGDI.h"
+#include "CCollider.h"
 
 CMissile::CMissile()
 	: m_fTheta{ 0 },
@@ -14,6 +16,7 @@ CMissile::CMissile()
 	  m_eMissileGroup{}
 {
 	m_ptResolution = CCore::GetInstance()->GetResolution();
+	this->AddComponent(new CCollider(this, Vec2(0.f, 0.f), Vec2(12.f, 12.f)));
 }
 
 CMissile::CMissile(GROUP_TYPE _eMissileGroup, float _fTheta, Vec2 _vDir, float _fSpeed, int _mID)
@@ -24,8 +27,9 @@ CMissile::CMissile(GROUP_TYPE _eMissileGroup, float _fTheta, Vec2 _vDir, float _
 	  m_eMissileGroup{ _eMissileGroup }
 {
 	m_ptResolution = CCore::GetInstance()->GetResolution();
+	this->AddComponent(new CCollider(this, Vec2(0.f, 0.f), Vec2(12.f, 12.f)));
 }
-
+ 
 CMissile::~CMissile()
 {
 }
@@ -38,10 +42,17 @@ void CMissile::init(GROUP_TYPE _eMissileGroup, Vec2 _vPos, Vec2 _vScale, float _
 	m_vDir = _vDir;
 	m_fSpeed = _fSpeed;
 	m_eMissileGroup = _eMissileGroup;
+
+	// 오브젝트 풀링은 component까지 그대로 재사용하므로 삭제가 안됨
+	// this->AddComponent(new CCollider(this, Vec2(0.f, 0.f), Vec2(12.f, 12.f)));
 }
 
 void CMissile::update()
 {
+	// Object에서 Component들 update호출
+	CObject::update();
+
+
 	Vec2 vPos = GetPos();
 	//SetTheta(120.f);
 	vPos.x += m_fSpeed * (float)cos(m_fTheta * PI / 180) * fDT;
@@ -53,26 +64,33 @@ void CMissile::update()
 	if(vPos.x < 0 || vPos.x > m_ptResolution.x || vPos.y < 0 || vPos.y > m_ptResolution.y)
 	{
 		// 오브젝트 풀에 반환
-		CMissileMgr::GetInstance()->ReturnMissile(GetID());
-		SetDead();
+		EvReturnMissile(this);
+		return;
 	}
 
 	SetPos(vPos);
+
 }
 
 void CMissile::render(HDC _dc)
 {
+	// Object에서 Component들 render호출
+	CObject::render(_dc);
+
+
 	Vec2 vPos = GetPos();
 	Vec2 vScale = GetScale();
-
+	
 	HBRUSH hNewBrush = nullptr;
 	if (m_eMissileGroup == GROUP_TYPE::M_MISSILE)
 	{
 		hNewBrush = CreateSolidBrush(RGB(255, 0, 0));
+		//CSelectGDI temp(_dc, BRUSH_TYPE::BLACK);
 	}
 	else if (m_eMissileGroup == GROUP_TYPE::P_MISSILE)
 	{
 		hNewBrush = CreateSolidBrush(RGB(0, 0, 0));
+		//CSelectGDI temp(_dc, BRUSH_TYPE::RED);
 	}
 
 	HBRUSH hOldBrush = (HBRUSH)SelectObject(_dc, hNewBrush);
@@ -84,4 +102,5 @@ void CMissile::render(HDC _dc)
 
 	SelectObject(_dc, hOldBrush);
 	DeleteObject(hNewBrush);
+
 }

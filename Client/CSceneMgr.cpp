@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "CSceneMgr.h"
 #include "CScene_Start.h"
+#include "CScene_Tool.h"
 
 CSceneMgr::CSceneMgr()
 	: m_arrScene{}, m_pCurScene{nullptr}
@@ -26,7 +27,8 @@ void CSceneMgr::Init()
 	m_arrScene[(UINT)SCENE_TYPE::START]->SetName(L"Start Scene");
 	//m_arrScene[(UINT)SCENE_TYPE::STAGE_01] = new CScene_Stage01;
 	//m_arrScene[(UINT)SCENE_TYPE::STAGE_02] = new CScene_Stage02;
-	//m_arrScene[(UINT)SCENE_TYPE::TOOL] = new CScene_Tool;
+	m_arrScene[(UINT)SCENE_TYPE::TOOL] = new CScene_Tool;
+	m_arrScene[(UINT)SCENE_TYPE::START]->SetName(L"Tool Scene");
 
 
 	// ÇöÀç ¾À ÁöÁ¤
@@ -43,4 +45,9 @@ void CSceneMgr::update()
 void CSceneMgr::render(HDC _dc)
 {
 	m_pCurScene->render(_dc);
+}
+
+void CSceneMgr::ChangeScene(SCENE_TYPE _eNext)
+{
+	m_pCurScene->Exit();
 }

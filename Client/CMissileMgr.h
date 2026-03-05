@@ -6,7 +6,7 @@ class CMissileMgr
 	SINGLE(CMissileMgr)
 
 private:
-	vector<CMissile> m_vPool;
+	vector<CMissile*> m_vPool;
 	const int POOL_SIZE = 100;
 
 	vector<int> m_vFreeID;
@@ -19,7 +19,7 @@ public:
 	void init();
 
 public:
-	CMissile& GetMissile();
+	CMissile* GetMissile();
 	void ReturnMissile(int _ID);
 };
 

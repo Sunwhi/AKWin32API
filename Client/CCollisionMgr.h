@@ -18,7 +18,7 @@ class CCollisionMgr
 
 private:
 	map<ULONGLONG, bool>	m_mapColInfo;// 충돌체 간의 이전 프레임 충돌 정보
-	UINT				m_arrCheck[(UINT)GROUP_TYPE::END];	// 그룹 간의 충돌 처리 매트릭스
+	UINT					m_arrCheck[(UINT)GROUP_TYPE::END];	// 그룹 간의 충돌 처리 매트릭스
 
 public:
 	void init();

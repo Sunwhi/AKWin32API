@@ -25,3 +25,5 @@ using std::make_pair;
 #include <cmath>
 
 #pragma comment(lib, "Msimg32.lib")
+
+#include "func.h"
