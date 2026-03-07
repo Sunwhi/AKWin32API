@@ -13,6 +13,7 @@ private:
 	Vec2		m_vScale;
 	
 	bool		m_bIsAlive;
+	bool		m_bPersistent;	// 씬 전환 시 유지 여부
 
 	GROUP_TYPE	m_eGroup;
 
@@ -46,6 +47,12 @@ public:
 	GROUP_TYPE GetGroup() { return m_eGroup; }
 	void SetGroup(GROUP_TYPE _eGroup) { m_eGroup = _eGroup; }
 
+	void DontDestroyOnLoad() { m_bPersistent = true; }
+	bool IsPersistent() { return m_bPersistent; }
+
+	vector<CComponent*>& GetComponentVec() { return m_vComponent; }
+	void OnSceneEnter();	// 새로운 씬 들어갈때 모든 컴포넌트 OnSceneEnter 호출
+
 private:
 	void SetDead() { m_bIsAlive = false; }
 
@@ -53,6 +60,8 @@ public:
 	virtual void update();
 	virtual void finalupdate() final;
 	virtual void render(HDC _dc);
+
+	virtual void DeleteObj();
 
 public:
 	virtual void OnCollision(CCollider* _pOther) {}

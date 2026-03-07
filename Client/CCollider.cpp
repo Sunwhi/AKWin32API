@@ -47,7 +47,12 @@ void CCollider::render(HDC _dc)
 		(int)(m_vFinalPos.y - m_vScale.y / 2.f),
 		(int)(m_vFinalPos.x + m_vScale.x / 2.f),
 		(int)(m_vFinalPos.y + m_vScale.y / 2.f));
-}		
+}
+
+void CCollider::OnSceneEnter()
+{
+	m_iColCount = 0;
+}
 
 void CCollider::OnCollision(CCollider* _pOther)
 {

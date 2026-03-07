@@ -12,6 +12,8 @@ public:
 	virtual void finalupdate() {}
 	virtual void render(HDC _dc) {}
 
+	virtual void OnSceneEnter() {}
+
 public:
 	CObject* GetOwner() { return m_pOwner; }
 

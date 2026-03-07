@@ -104,3 +104,8 @@ void CMissile::render(HDC _dc)
 	DeleteObject(hNewBrush);
 
 }
+
+void CMissile::DeleteObj()
+{
+	EvReturnMissile(this);
+}

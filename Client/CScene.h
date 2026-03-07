@@ -25,6 +25,13 @@ public:
 	{
 		return	m_arrObj[(UINT)_eType];
 	}
+
+public:
+	void StoreLoadObj();	// 다음 씬으로 가져갈 obj들 저장
+	void DeleteArrObj();	// 다음 씬 넘어가기전 삭제할 obj들 삭제
+
+	bool LoadStoredObj();	// 이전 씬에서 가져올 obj들 load
+
 public:
 	CScene();
 	virtual ~CScene();

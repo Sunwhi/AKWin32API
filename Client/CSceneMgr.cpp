@@ -5,7 +5,7 @@
 #include "CScene.h"
 
 CSceneMgr::CSceneMgr()
-	: m_arrScene{}, m_pCurScene{nullptr}
+	: m_arrScene{}, m_pCurScene{ nullptr }
 {
 }
 
@@ -52,11 +52,6 @@ void CSceneMgr::ChangeScene(SCENE_TYPE _eNext)
 {
 	m_pCurScene->Exit();
 
-	for (size_t i = 0; i < (UINT)GROUP_TYPE::END; i++)
-	{
-		vector<CObject*>& vec = m_pCurScene->GetGroupObject((GROUP_TYPE)i);
-		DeleteObjGroup<CObject>(vec);
-	}
 	m_pCurScene = m_arrScene[(UINT)_eNext];
 
 	m_pCurScene->Enter();

@@ -13,14 +13,15 @@ void CSpawnComponent::update()
 
 	if (m_fElapsedTime > 1.f)
 	{
-		if (m_iCurNum < m_iMaxNum)
+		if(m_iCurNum < m_iMaxNum)
 		{
 			m_iCurNum++;
 
 			CMonster* pMon = CMonsterFactory::CreateMonster(m_eMonType, m_pOwner->GetPos(), m_pOwner->GetScale(), m_vCenterPos);
-			CSceneMgr::GetInstance()->GetCurScene()->AddObject(pMon, GROUP_TYPE::MONSTER);
+			//CSceneMgr::GetInstance()->GetCurScene()->AddObject(pMon, GROUP_TYPE::MONSTER);
+			EvCreateObject(pMon, GROUP_TYPE::MONSTER);
 		}
-		m_fElapsedTime = 0.f;
+		m_fElapsedTime = 0.f; 
 	}
 }
 

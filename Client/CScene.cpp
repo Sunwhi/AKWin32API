@@ -1,6 +1,8 @@
 #include "pch.h"
 #include "CScene.h"
 #include "CObject.h"
+#include "CSceneMgr.h"
+#include "CComponent.h"
 
 CScene::CScene()
 {
@@ -91,4 +93,56 @@ void CScene::render(HDC _dc)
 			}
 		}
 	}
+}
+
+void CScene::StoreLoadObj()
+{
+	for (size_t i = 0; i < (UINT)GROUP_TYPE::END; i++)
+	{
+		vector<CObject*>& vec = m_arrObj[i];
+		for (size_t j = 0; j < vec.size(); j++)
+		{
+			if (vec[j]->IsPersistent())
+			{
+				CSceneMgr::GetInstance()->PushLoadObject(vec[j]);
+			}
+		}
+
+	}
+}
+
+void CScene::DeleteArrObj()
+{
+	for (size_t i = 0; i < (UINT)GROUP_TYPE::END; i++)
+	{
+		vector<CObject*>& vec = m_arrObj[i];
+		for (size_t j = 0; j < vec.size(); j++)
+		{
+			if (!vec[j]->IsPersistent())
+			{
+				vec[j]->DeleteObj();
+			}
+		}
+		vec.clear();
+	}
+}
+
+bool CScene::LoadStoredObj()
+{
+	bool bReturn = false;
+
+	vector<CObject*>& vecObj = CSceneMgr::GetInstance()->GetVecLoadObjects();
+
+	// 전 씬에서 가져올 Object들을 Load
+	for (size_t i = 0; i < CSceneMgr::GetInstance()->GetVecLoadObjects().size(); i++)
+	{
+		vecObj[i]->OnSceneEnter();
+
+		EvCreateObject(vecObj[i], vecObj[i]->GetGroup());
+
+		bReturn = true;
+	}
+	CSceneMgr::GetInstance()->ClearLoadObjects();
+
+	return bReturn;
 }

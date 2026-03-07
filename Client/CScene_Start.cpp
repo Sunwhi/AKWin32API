@@ -41,15 +41,19 @@ void CScene_Start::update()
 
 void CScene_Start::Enter()
 {
-	// Player Object 추가
-	Vec2 vPos(640.f, 600.f);
-	Vec2 vScale(50.f, 50.f);
-	CObject* pPlayer = new CObject(vPos, vScale);
-	pPlayer->AddComponent(new CTexComponent(pPlayer, L"PlayerTex", L"texture\\naruto.bmp", RGB(144, 176, 216)));
-	pPlayer->AddComponent(new CSpreadShoot(pPlayer, GROUP_TYPE::P_MISSILE, 1, 0.f, 400.f));
-	pPlayer->AddComponent(new CPlayerController(pPlayer, 200.f));
-	pPlayer->AddComponent(new CCollider(pPlayer, Vec2(0.f, 0.f), Vec2(30.f, 40.f)));
-	AddObject(pPlayer, GROUP_TYPE::PLAYER);
+	if (!LoadStoredObj())
+	{
+		// Player Object 추가
+		Vec2 vPos(640.f, 600.f);
+		Vec2 vScale(50.f, 50.f);
+		CObject* pPlayer = new CObject(vPos, vScale);
+		pPlayer->DontDestroyOnLoad();
+		pPlayer->AddComponent(new CTexComponent(pPlayer, L"PlayerTex", L"texture\\naruto.bmp", RGB(144, 176, 216)));
+		pPlayer->AddComponent(new CSpreadShoot(pPlayer, GROUP_TYPE::P_MISSILE, 1, 0.f, 400.f));
+		pPlayer->AddComponent(new CPlayerController(pPlayer, 200.f));
+		pPlayer->AddComponent(new CCollider(pPlayer, Vec2(0.f, 0.f), Vec2(30.f, 40.f)));
+		AddObject(pPlayer, GROUP_TYPE::PLAYER);
+	}
 	
 	m_tSpawnerInfo arrInfo[] =
 	{
@@ -65,7 +69,8 @@ void CScene_Start::Enter()
 	{
 		CObject* pSpawner = new CObject(arrInfo[i].vPos, Vec2(50.f, 50.f));
 		pSpawner->AddComponent(new CSpawnComponent(pSpawner, arrInfo[i].eMonType, arrInfo[i].vCenterPos, arrInfo[i].iMaxNum));
-		AddObject(pSpawner, GROUP_TYPE::SPAWNER);
+		EvCreateObject(pSpawner, GROUP_TYPE::SPAWNER);
+		//AddObject(pSpawner, GROUP_TYPE::SPAWNER);
 	}
 
 	// 충돌 지정
@@ -76,5 +81,7 @@ void CScene_Start::Enter()
 
 void CScene_Start::Exit()
 {
+	StoreLoadObj();
+	DeleteArrObj();
 	CCollisionMgr::GetInstance()->Reset();
 }

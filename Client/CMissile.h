@@ -38,7 +38,7 @@ public:
     virtual void update() override;
     virtual void render(HDC _dc) override;
 
-
+    virtual void DeleteObj() override;
 public:
     CMissile();
     CMissile(GROUP_TYPE _eMissileGroup, float _fTheta, Vec2 _vDir, float _fSpeed, int _mID);

@@ -85,7 +85,7 @@ void CCollisionMgr::CollisionGroupUpdate(GROUP_TYPE _eLeft, GROUP_TYPE _eRight)
 				if (iter->second)
 				{
 
-					if (pLCollider->GetOwner()->GetDead() || pRCollider->GetOwner()->GetDead())
+ 					if (pLCollider->GetOwner()->GetDead() || pRCollider->GetOwner()->GetDead())
 					{
 						pLCollider->OnCollisionExit(pRCollider);
 						pRCollider->OnCollisionExit(pLCollider);

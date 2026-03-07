@@ -13,14 +13,19 @@ private:
 
     UINT    m_iID;             // collider의 고유 ID값
     int     m_iColCount;       // 충돌 중인 obj 개수
+
 public:
     virtual void finalupdate() override;
     virtual void render(HDC _dc) override;
 
+    virtual void OnSceneEnter() override;
+
+public:
     UINT GetID() const { return m_iID; };
     Vec2 GetFinalPos() const { return m_vFinalPos; };
 	Vec2 GetScale() const { return m_vScale; };
 
+public:
     CCollider& operator=(const CCollider& _other) = delete;
 
 public:
