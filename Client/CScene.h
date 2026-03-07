@@ -21,7 +21,7 @@ public:
 
 public:
 	void AddObject(CObject* _pObj, GROUP_TYPE _eType);
-	const vector<CObject*>& GetGroupObject(GROUP_TYPE _eType)
+	vector<CObject*>& GetGroupObject(GROUP_TYPE _eType)
 	{
 		return	m_arrObj[(UINT)_eType];
 	}

@@ -7,6 +7,7 @@ class CScene_Tool :
 private:
 
 public:
+    virtual void update() override; 
     virtual void Enter() override;
     virtual void Exit()  override;
 
@@ -14,4 +15,5 @@ public:
     CScene_Tool();
     ~CScene_Tool();
 };
+
 

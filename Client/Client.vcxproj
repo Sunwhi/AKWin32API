@@ -148,6 +148,7 @@
     <ClInclude Include="CMonsterFactory.h" />
     <ClInclude Include="COutOfBound.h" />
     <ClInclude Include="CPlayerController.h" />
+    <ClInclude Include="CScene_Tool.h" />
     <ClInclude Include="CSelectGDI.h" />
     <ClInclude Include="CShootComponent.h" />
     <ClInclude Include="CMonster.h" />
@@ -192,6 +193,7 @@
     <ClCompile Include="CMonsterFactory.cpp" />
     <ClCompile Include="COutOfBound.cpp" />
     <ClCompile Include="CPlayerController.cpp" />
+    <ClCompile Include="CScene_Tool.cpp" />
     <ClCompile Include="CSelectGDI.cpp" />
     <ClCompile Include="CShootComponent.cpp" />
     <ClCompile Include="CMonster.cpp" />
