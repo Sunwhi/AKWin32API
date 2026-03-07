@@ -54,6 +54,11 @@ void CCollider::OnSceneEnter()
 	m_iColCount = 0;
 }
 
+CComponent* CCollider::Clone()
+{
+	return new CCollider(*this);
+}
+
 void CCollider::OnCollision(CCollider* _pOther)
 {
 	m_pOwner->OnCollision(_pOther);

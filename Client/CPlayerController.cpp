@@ -37,6 +37,11 @@ void CPlayerController::update()
 	m_pOwner->SetPos(curPos);
 }
 
+CComponent* CPlayerController::Clone()
+{
+	return new CPlayerController(*this);
+}
+
 CPlayerController::CPlayerController(CObject* _pOwner, float _fSpeed)
 	: CComponent(_pOwner), m_fSpeed{ _fSpeed }
 {

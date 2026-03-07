@@ -1,12 +1,12 @@
 #pragma once
 #include "CObject.h"
 
-class CTexture;
-class CShootComponent;
-
 class CPlayer :
     public CObject
 {
+
+public:
+    //virtual CObject* ObjClone() override;
 
 public:
     CPlayer() {}

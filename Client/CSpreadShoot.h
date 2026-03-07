@@ -16,16 +16,16 @@ private:
     float m_fAcc = 0;
 
     CScene* m_pCurScene;
-    CObject* m_pShooter;
-
     GROUP_TYPE m_eMissileGroup;
 
 public:
     virtual void update() override;
     void CreateMissile() override;
+    
+    virtual CComponent* Clone() override;
 
 public:
-    CSpreadShoot(CObject* _pObj, GROUP_TYPE _eMissileGroup, int _iMissileCount, float _fTheta, float _fSpeed);
+    CSpreadShoot(CObject* _pOwner, GROUP_TYPE _eMissileGroup, int _iMissileCount, float _fTheta, float _fSpeed);
     ~CSpreadShoot();
 };
 

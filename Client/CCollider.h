@@ -27,6 +27,7 @@ public:
 
 public:
     CCollider& operator=(const CCollider& _other) = delete;
+    virtual CComponent* Clone() override;
 
 public:
     // 충돌 시점 함수

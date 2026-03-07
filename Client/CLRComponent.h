@@ -12,6 +12,7 @@ private:
 
 public:
     virtual void update();
+    virtual CComponent* Clone() override;
 
 public:
     CLRComponent(CObject* _pOwner, Vec2 _vCenterPos, float _fMaxDist, float _fSpeed, float _fDir);

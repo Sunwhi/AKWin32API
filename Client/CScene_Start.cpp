@@ -46,13 +46,18 @@ void CScene_Start::Enter()
 		// Player Object Ãß°¡
 		Vec2 vPos(640.f, 600.f);
 		Vec2 vScale(50.f, 50.f);
-		CObject* pPlayer = new CObject(vPos, vScale);
+		CPlayer* pPlayer = new CPlayer(vPos, vScale);
 		pPlayer->DontDestroyOnLoad();
 		pPlayer->AddComponent(new CTexComponent(pPlayer, L"PlayerTex", L"texture\\naruto.bmp", RGB(144, 176, 216)));
 		pPlayer->AddComponent(new CSpreadShoot(pPlayer, GROUP_TYPE::P_MISSILE, 1, 0.f, 400.f));
 		pPlayer->AddComponent(new CPlayerController(pPlayer, 200.f));
 		pPlayer->AddComponent(new CCollider(pPlayer, Vec2(0.f, 0.f), Vec2(30.f, 40.f)));
-		AddObject(pPlayer, GROUP_TYPE::PLAYER);
+		//AddObject(pPlayer, GROUP_TYPE::PLAYER);
+		EvCreateObject(pPlayer, GROUP_TYPE::PLAYER);
+
+		/*CObject* pPlayer2 = new CPlayer(*pPlayer);
+		pPlayer2->SetPos(Vec2(540.f, 600.f));
+		EvCreateObject(pPlayer2, GROUP_TYPE::PLAYER);*/
 	}
 	
 	m_tSpawnerInfo arrInfo[] =

@@ -10,11 +10,7 @@ CResMgr::CResMgr()
 
 CResMgr::~CResMgr()
 {
-	auto iter = m_mapTex.begin();
-	for (; iter != m_mapTex.end(); iter++)
-	{
-		delete iter->second;
-	}
+	Safe_Delete_Map<wstring, CTexture*>(m_mapTex);
 }
 
 // 원하는 이미지 파일을 Texture 객체로 만들어 가져와 map에 저장한다. 계속해서 재활용

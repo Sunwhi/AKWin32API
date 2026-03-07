@@ -8,12 +8,13 @@
 #include "CMonster.h"
 #include "CObject.h"
 #include "CEventMgr.h"
+#include "CComponent.h"
 
-CSpreadShoot::CSpreadShoot(CObject* _pObj, GROUP_TYPE _eGroup, int _iMissileCount, float _fTheta, float _fSpeed)
-	: m_iMissileCount{ _iMissileCount },
+CSpreadShoot::CSpreadShoot(CObject* _pOwner, GROUP_TYPE _eGroup, int _iMissileCount, float _fTheta, float _fSpeed)
+	: CShootComponent(_pOwner),
+	  m_iMissileCount{ _iMissileCount },
 	  m_fTheta{ _fTheta },
 	  m_fSpeed{ _fSpeed },
-	  m_pShooter{ _pObj },
 	  m_eMissileGroup{ _eGroup }
 {
 	m_pCurScene = CSceneMgr::GetInstance()->GetCurScene();
@@ -50,10 +51,15 @@ void CSpreadShoot::CreateMissile()
 	{
 		fFinalTheta = fStartTheta + (m_fTheta * i);
 		CMissile* missile = CMissileMgr::GetInstance()->GetMissile();
-		missile->init(m_eMissileGroup, m_pShooter->GetPos() + m_pShooter->GetScale() / 2, Vec2(15.f,15.f), fFinalTheta, Vec2(), m_fSpeed);
+		missile->init(m_eMissileGroup, m_pOwner->GetPos() + m_pOwner->GetScale() / 2, Vec2(15.f,15.f), fFinalTheta, Vec2(), m_fSpeed);
 
 		EvCreateObject(missile, m_eMissileGroup);
 	}
+}
+
+CComponent* CSpreadShoot::Clone()
+{
+	return new CSpreadShoot(*this);
 }
 
 void CSpreadShoot::update()

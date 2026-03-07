@@ -59,3 +59,8 @@ void CCircleComponent::update()
 
 	m_pOwner->SetPos(vCurPos);
 }
+
+CComponent* CCircleComponent::Clone()
+{
+	return new CCircleComponent(*this);
+}

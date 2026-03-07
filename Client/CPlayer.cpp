@@ -13,6 +13,11 @@
 #include "CShootComponent.h"
 #include "CObject.h"
 
+//CObject* CPlayer::ObjClone()
+//{
+//	return new CPlayer(*this);
+//}
+
 CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	: CObject(_vPos, _vScale)
 {

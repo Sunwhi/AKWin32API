@@ -16,6 +16,9 @@ public:
 
 public:
 	CObject* GetOwner() { return m_pOwner; }
+	void SetOwner(CObject* _pObj) { m_pOwner = _pObj; }
+public:
+	virtual CComponent* Clone() = 0;
 
 public:
 	CComponent();

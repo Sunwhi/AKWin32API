@@ -12,6 +12,7 @@ private:
 
 public:
 	virtual void render(HDC _dc) override;
+	virtual CComponent* Clone() override;
 
 public:
 	CTexComponent(CObject* _pOwner, const wstring& _strKey, const wstring& _strRelativePath, COLORREF _tTransparentRGB);

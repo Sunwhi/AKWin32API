@@ -8,7 +8,7 @@ CMissileMgr::CMissileMgr()
 }
 CMissileMgr::~CMissileMgr()
 {
-	DeleteObjGroup<CMissile>(m_vPool);
+	Safe_Delete_Vec<CMissile>(m_vPool);
 }
 
 void CMissileMgr::init()

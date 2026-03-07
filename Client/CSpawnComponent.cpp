@@ -25,6 +25,11 @@ void CSpawnComponent::update()
 	}
 }
 
+CComponent* CSpawnComponent::Clone()
+{
+	return new CSpawnComponent(*this);
+}
+
 CSpawnComponent::CSpawnComponent(CObject* _pOwner, MON_TYPE _eType, Vec2 _vCenterPos, int _iMaxNum)
 	: CComponent(_pOwner), m_eMonType{ _eType },
 	  m_fElapsedTime{ 0.f }, m_vCenterPos{ _vCenterPos },

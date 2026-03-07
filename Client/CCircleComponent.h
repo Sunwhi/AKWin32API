@@ -15,7 +15,7 @@ private:
 
 public:
     virtual void update();
-
+    virtual CComponent* Clone() override;
 public:
     CCircleComponent(CObject* _pOwner, Vec2 _vCenterPos, float _Radius, float _fSpeed, float _fDir);
     ~CCircleComponent();

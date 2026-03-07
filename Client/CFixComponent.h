@@ -8,6 +8,7 @@ class CFixComponent :
 
 public:
     virtual void update() override;
+    virtual CComponent* Clone() override;
 
 public:
     CFixComponent(CObject* _pOwner, float _fSpeed, float _fDir);

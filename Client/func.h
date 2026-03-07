@@ -9,13 +9,31 @@ void EvReturnMissile(CMissile* _pObj);
 void EvChangeScene(SCENE_TYPE _eNext);
 
 template<typename T>
-void DeleteObjGroup(vector<T*>& _vecObj)
+void Safe_Delete_Vec(vector<T*>& _vecObj)
 {
 	for (size_t i = 0; i < _vecObj.size(); i++)
 	{
-		delete _vecObj[i];
+		if (_vecObj[i] != nullptr)
+		{
+			delete _vecObj[i];
+		}
 		//_vecObj[i] = nullptr;
 	}
 	// delete 다 하고 clear. 아니면 size() 0됨
 	_vecObj.clear();
 }	
+
+template<typename T1, typename T2>
+void Safe_Delete_Map(map<T1, T2>& _map)
+{
+	typename map<T1, T2>::iterator iter = _map.begin();
+
+	for (; iter != _map.end(); iter++)
+	{
+		if (iter->second() != nullptr)
+		{
+			delete iter->second();
+		}
+	}
+	_map.clear();
+}

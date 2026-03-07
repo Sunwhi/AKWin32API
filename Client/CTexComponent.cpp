@@ -31,3 +31,8 @@ void CTexComponent::render(HDC _dc)
 		, iWidth, iHeight
 		, m_tTransperantRGB);
 }
+
+CComponent* CTexComponent::Clone()
+{
+	return new CTexComponent(*this);
+}

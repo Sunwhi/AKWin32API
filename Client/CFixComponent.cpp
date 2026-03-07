@@ -15,3 +15,8 @@ void CFixComponent::update()
 {
 
 }
+
+CComponent* CFixComponent::Clone()
+{
+	return new CFixComponent(*this);
+}

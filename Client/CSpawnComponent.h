@@ -16,6 +16,7 @@ private:
 
 public:
     virtual void update() override;
+    virtual CComponent* Clone() override;
 
 public:
     CSpawnComponent(CObject* _pOwner, MON_TYPE _eType, Vec2 _vCenterPos, int _iMaxNum);

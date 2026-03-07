@@ -33,3 +33,8 @@ void CLRComponent::update()
 
 	m_pOwner->SetPos(vCurPos);
 }
+
+CComponent* CLRComponent::Clone()
+{
+	return new CLRComponent(*this);
+}

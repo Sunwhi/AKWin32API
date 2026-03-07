@@ -11,6 +11,7 @@ private:
 
 public:
 	virtual void update() override;
+	virtual CComponent* Clone() override;
 
 public:
 	CPlayerController(CObject* _pOwner, float _fSpeed);

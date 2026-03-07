@@ -25,3 +25,8 @@ void CWaveComponent::update()
 	m_pOwner->SetPos(vPos);
 
 }
+
+CComponent* CWaveComponent::Clone()
+{
+	return new CWaveComponent(*this);
+}
