@@ -128,14 +128,17 @@
     <Filter Include="Engine\03. Manager\EventMgr">
       <UniqueIdentifier>{73b7806a-d70b-4565-b84f-0256c9e4a0d3}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Engine\07. Component\Module">
-      <UniqueIdentifier>{182d1d4d-8731-49c0-ae85-2e5e29471abc}</UniqueIdentifier>
+    <Filter Include="Engine\03. Manager\Camera">
+      <UniqueIdentifier>{587a459e-f5f3-4119-8e8f-83947c65de5b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Engine\07. Component\Module\Animator">
+    <Filter Include="Engine\07. Component\Render\Animator">
       <UniqueIdentifier>{d380c4a0-668e-4137-9bb8-3b82f0b78408}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Engine\07. Component\Module\Animator\Animation">
+    <Filter Include="Engine\07. Component\Render\Animator\Animation">
       <UniqueIdentifier>{b33143af-7ffe-4e09-9842-b85cabaa432c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component\Render\Texture">
+      <UniqueIdentifier>{44a247da-c847-49f1-8879-1b26936bccb5}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -203,9 +206,6 @@
     <ClInclude Include="CMovementComponent.h">
       <Filter>Engine\07. Component\Monster\Movement\Interface</Filter>
     </ClInclude>
-    <ClInclude Include="CTexComponent.h">
-      <Filter>Engine\07. Component\Render</Filter>
-    </ClInclude>
     <ClInclude Include="CRenderComponent.h">
       <Filter>Engine\07. Component\Render\Interface</Filter>
     </ClInclude>
@@ -268,10 +268,14 @@
       <Filter>Engine\04. Object\Player</Filter>
     </ClInclude>
     <ClInclude Include="CAnimator.h">
-      <Filter>Engine\07. Component\Module\Animator</Filter>
+      <Filter>Engine\07. Component\Render\Animator</Filter>
     </ClInclude>
     <ClInclude Include="CAnimation.h">
-      <Filter>Engine\07. Component\Module\Animator\Animation</Filter>
+      <Filter>Engine\07. Component\Render\Animator\Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="CCamera.h" />
+    <ClInclude Include="CTexComponent.h">
+      <Filter>Engine\07. Component\Render\Texture</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -320,9 +324,6 @@
     </ClCompile>
     <ClCompile Include="CMovementComponent.cpp">
       <Filter>Engine\07. Component\Monster\Movement\Interface</Filter>
-    </ClCompile>
-    <ClCompile Include="CTexComponent.cpp">
-      <Filter>Engine\07. Component\Render</Filter>
     </ClCompile>
     <ClCompile Include="CRenderComponent.cpp">
       <Filter>Engine\07. Component\Render\Interface</Filter>
@@ -386,10 +387,14 @@
       <Filter>Engine\04. Object\Player</Filter>
     </ClCompile>
     <ClCompile Include="CAnimator.cpp">
-      <Filter>Engine\07. Component\Module\Animator</Filter>
+      <Filter>Engine\07. Component\Render\Animator</Filter>
     </ClCompile>
     <ClCompile Include="CAnimation.cpp">
-      <Filter>Engine\07. Component\Module\Animator\Animation</Filter>
+      <Filter>Engine\07. Component\Render\Animator\Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="CCamera.cpp" />
+    <ClCompile Include="CTexComponent.cpp">
+      <Filter>Engine\07. Component\Render\Texture</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -22,6 +22,7 @@
 #include "CKeyMgr.h"
 #include "CAnimator.h"
 #include "CAnimation.h"
+#include "CCamera.h"
 
 CScene_Start::CScene_Start()
 {
@@ -39,6 +40,13 @@ void CScene_Start::update()
 	{
 		EvChangeScene(SCENE_TYPE::TOOL);
 	}
+
+	if (KEY_TAP(KEY::LBTN))
+	{
+		Vec2 vMousePos = MOUSE_POS;
+		Vec2 vLookAt = CCamera::GetInstance()->GetRealPos(vMousePos);
+		CCamera::GetInstance()->SetLookAt(vLookAt);
+	}
 }
 
 void CScene_Start::Enter()
@@ -49,10 +57,9 @@ void CScene_Start::Enter()
 		Vec2 vPos(640.f, 600.f);
 		Vec2 vScale(50.f, 50.f);
 		CPlayer* pPlayer = new CPlayer(vPos, vScale);
-		/*CObject* pPlayer2 = new CPlayer(*pPlayer);
-		pPlayer2->SetPos(Vec2(540.f, 600.f));
-		EvCreateObject(pPlayer2, GROUP_TYPE::PLAYER);*/
+		//CCamera::GetInstance()->SetTarget(pPlayer);
 	}
+
 	
 	m_tSpawnerInfo arrInfo[] =
 	{
@@ -76,6 +83,13 @@ void CScene_Start::Enter()
 	// Player그룹과 Monster그룹 간의 충돌체크
 	CCollisionMgr::GetInstance()->CheckGroup(GROUP_TYPE::PLAYER, GROUP_TYPE::MONSTER);
 	CCollisionMgr::GetInstance()->CheckGroup(GROUP_TYPE::P_MISSILE, GROUP_TYPE::MONSTER);
+
+	// Camera LookAt 지정
+	Vec2 vResolution = CCore::GetInstance()->GetResolution();
+	Vec2 vInitLook = vResolution / 2;
+	CCamera::GetInstance()->SetLookAt(vInitLook);
+	CCamera::GetInstance()->SetCurLookAt(vInitLook);
+	CCamera::GetInstance()->SetPrevLookAt(vInitLook);
 }
 
 void CScene_Start::Exit()

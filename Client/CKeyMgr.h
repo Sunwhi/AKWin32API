@@ -45,6 +45,8 @@ enum class KEY
 	TAB,
 	ESC,
 
+	LBTN,
+	RBTN,
 
 	LAST,
 };
@@ -62,10 +64,12 @@ class CKeyMgr
 
 private:
 	vector<tKeyInfo> m_vecKey; 
+	Vec2			 m_vCurMousePos;
 
 public:
 	void Init();
 	void update();
 	KEY_STATE GetKeyState(KEY eKey) { return m_vecKey[(int)eKey].eKeyState; }
+	Vec2 GetMousePos() { return m_vCurMousePos; }
 };
 

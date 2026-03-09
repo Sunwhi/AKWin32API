@@ -85,7 +85,7 @@ void CCollisionMgr::CollisionGroupUpdate(GROUP_TYPE _eLeft, GROUP_TYPE _eRight)
 				if (iter->second)
 				{
 
- 					if (pLCollider->GetOwner()->GetDead() || pRCollider->GetOwner()->GetDead())
+ 					if (pLCollider->GetOwner()->IsDead() || pRCollider->GetOwner()->IsDead())
 					{
 						pLCollider->OnCollisionExit(pRCollider);
 						pRCollider->OnCollisionExit(pLCollider);
@@ -101,7 +101,7 @@ void CCollisionMgr::CollisionGroupUpdate(GROUP_TYPE _eLeft, GROUP_TYPE _eRight)
 				// 전 프레임에 충돌X
 				else 
 				{
-					if (!pLCollider->GetOwner()->GetDead() && !pRCollider->GetOwner()->GetDead())
+					if (!pLCollider->GetOwner()->IsDead() && !pRCollider->GetOwner()->IsDead())
 					{
 						pLCollider->OnCollisionEnter(pRCollider);
 						pRCollider->OnCollisionEnter(pLCollider);

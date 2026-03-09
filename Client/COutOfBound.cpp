@@ -11,6 +11,11 @@ void COutOfBound::update()
 	}
 }
 
+CComponent* COutOfBound::Clone()
+{
+	return new COutOfBound(*this);
+}
+
 COutOfBound::COutOfBound(CObject* _pOwner, POINT _pResolution)
 	: CComponent(_pOwner), m_pResolution{ _pResolution }
 {

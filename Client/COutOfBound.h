@@ -11,7 +11,7 @@ private:
 
 public:
     virtual void update() override;
-
+    virtual CComponent* Clone() override;
 public:
     COutOfBound(CObject* _pOwner, POINT _pResolution);
     ~COutOfBound();

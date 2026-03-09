@@ -1,5 +1,7 @@
 #pragma once
 
+#include "CCamera.h"
+
 class CComponent;
 class CCollider;
 class CObject
@@ -41,7 +43,7 @@ public:
 	Vec2 GetScale() { return m_vScale; }
 
 	void SetAlive() { m_bIsAlive = true; }
-	bool GetDead() { return !m_bIsAlive; }
+	bool IsDead() { return !m_bIsAlive; }
 
 
 	GROUP_TYPE GetGroup() { return m_eGroup; }

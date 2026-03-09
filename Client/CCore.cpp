@@ -8,6 +8,7 @@
 #include "CMissileMgr.h"
 #include "CCollisionMgr.h"
 #include "CEventMgr.h"
+#include "CCamera.h"
 //CCore* CCore::g_pInst = nullptr;
 
 CCore::CCore()
@@ -71,6 +72,7 @@ void CCore::progress()
 	// ==============
 	CTimeMgr::GetInstance()->update();	// delta time 계산
 	CKeyMgr::GetInstance()->update();	// 키 입력 확인
+	CCamera::GetInstance()->update();
 
 
 	// ============

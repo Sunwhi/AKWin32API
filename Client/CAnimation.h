@@ -28,7 +28,7 @@ public:
 	void SetFrame(int _iFrameIdx);
 
 	tAnimFrm& GetFrame(int _iFrameIdx) { return m_vecFrm[_iFrameIdx]; }
-	int GetMaxFrame() { return m_vecFrm.size(); }
+	size_t GetMaxFrame() { return m_vecFrm.size(); }
 public:
 	void update();
 	void render(HDC _dc);

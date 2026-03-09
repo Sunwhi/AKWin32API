@@ -33,7 +33,7 @@ void CScene::update()
 	{
 		for (size_t j = 0; j < m_arrObj[i].size(); j++)
 		{
-			if (m_arrObj[i][j] == nullptr || m_arrObj[i][j]->GetDead()) continue;
+			if (m_arrObj[i][j] == nullptr || m_arrObj[i][j]->IsDead()) continue;
 			m_arrObj[i][j]->update();
 		}
 	}
@@ -82,7 +82,7 @@ void CScene::render(HDC _dc)
 		for (int j = (int)vec.size() - 1; j >= 0; j--)
 		{
 			// Dead¸é Obj vector¿¡¼­ »«´Ù. Swap and Pop
-			if (vec[j]->GetDead())
+			if (vec[j]->IsDead())
 			{
 				vec[j] = vec.back();
 				vec.pop_back();

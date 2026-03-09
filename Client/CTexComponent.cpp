@@ -4,6 +4,7 @@
 #include "CMonster.h"
 #include "CResMgr.h"
 #include "CObject.h"
+#include "CCamera.h"
 
 CTexComponent::CTexComponent(CObject* _pOwner, const wstring& _strKey, const wstring& _strRelativePath, COLORREF _tTransparentRGB)
 	: m_tTransperantRGB{ _tTransparentRGB }, CRenderComponent(_pOwner)
@@ -23,8 +24,10 @@ void CTexComponent::render(HDC _dc)
 
 	Vec2 vPos = m_pOwner->GetPos();
 
+	Vec2 vRenderPos = CCamera::GetInstance()->GetRenderPos(vPos);
+
 	TransparentBlt(_dc
-		, (int)(vPos.x - (float)iWidth / 2), (int)(vPos.y - (float)iHeight / 2)
+		, (int)(vRenderPos.x - (float)iWidth / 2), (int)(vRenderPos.y - (float)iHeight / 2)
 		, iWidth, iHeight
 		, m_pTex->GetDC()
 		, 0, 0

@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "CKeyMgr.h"
+#include "CCore.h"
 
 int g_arrVK[(int)KEY::LAST] =
 {
@@ -32,6 +33,8 @@ int g_arrVK[(int)KEY::LAST] =
 	VK_TAB,//TAB,
 	VK_ESCAPE,//ESC,
 
+	VK_LBUTTON,//좌 클릭
+	VK_RBUTTON,//우 클릭
 };
 CKeyMgr::CKeyMgr()
 {
@@ -86,6 +89,13 @@ void CKeyMgr::update()
 				m_vecKey[i].bPrevPush = false;
 			}
 		}
+
+		// Mouse 위치 계산
+		POINT ptCursor;
+		GetCursorPos(&ptCursor);
+		ScreenToClient(CCore::GetInstance()->GetMainHwnd(), &ptCursor);
+
+		m_vCurMousePos = ptCursor;
 	}
 	else
 	{

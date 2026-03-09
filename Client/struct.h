@@ -13,12 +13,17 @@ struct Vec2
 	Vec2& SetNormalized()
 	{
 		assert(GetLength() != 0);
-
-		x = x / GetLength();
-		y = y / GetLength();
+		float fLength = GetLength();
+		x = x / fLength;
+		y = y / fLength;
 
 		return *this;
 	}
+	float Dot(const Vec2& _v) const 
+	{
+		return x * _v.x + y * _v.y;
+	}
+	
 	Vec2() 
 		: x(0.f), y(0.f)
 	{}
@@ -51,11 +56,32 @@ struct Vec2
 		return Vec2(x + _v.x, y + _v.y);
 	}
 
-	Vec2 operator*(int _iMul) const
+	Vec2 operator-(const Vec2& _v) const
+	{
+		return Vec2(x - _v.x, y - _v.y);
+	}
+
+	Vec2 operator*(float _iMul) const
 	{
 		return Vec2(x * _iMul, y * _iMul);
 	}
 
+	Vec2& operator+=(const Vec2& _v) 
+	{
+		this->x += _v.x;
+		this->y += _v.y;
+		return *this;
+	}
+
+	bool operator==(const Vec2& _v) const
+	{
+		return (x == _v.x) && (y == _v.y);
+	}
+
+	bool operator!=(const Vec2& _v) const
+	{
+		return (x != _v.x) || (y != _v.y);
+	}
 	~Vec2()
 	{}
 };

@@ -4,6 +4,7 @@
 #include "CAnimator.h"
 #include "CObject.h"
 #include "CTimeMgr.h"
+#include "CCamera.h"
 
 CAnimation::CAnimation()
 	: m_strName{}, m_pAnimator{}, m_vecFrm{}, m_pTex{}, m_iCurFrm{ 0 }, m_fAcc{ 0 }, m_bFinish{false}
@@ -53,6 +54,8 @@ void CAnimation::render(HDC _dc)
 	CObject* pOwner = m_pAnimator->GetOwner();
 	Vec2 vPos = pOwner->GetPos();
 	vPos = vPos + m_vecFrm[m_iCurFrm].vOffset;
+	
+	vPos = CCamera::GetInstance()->GetRenderPos(vPos);
 
 	TransparentBlt(_dc
 			, (int)(vPos.x - m_vecFrm[m_iCurFrm].vSliceSize.x / 2)
@@ -79,7 +82,7 @@ void CAnimation::Create(CTexture* _pTex, Vec2 _vLT, Vec2 _vSliceSize, Vec2 _vSte
 
 	for (int i = 0; i < _iFrameCount; i++)
 	{
-		frm.vLT = _vLT + (_vStep * i);
+		frm.vLT = _vLT + (_vStep * (float)i);
 
 		m_vecFrm.push_back(frm);
 	}

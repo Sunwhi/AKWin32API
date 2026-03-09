@@ -7,6 +7,7 @@
 #include "CSceneMgr.h"
 #include "CSelectGDI.h"
 #include "CCollider.h"
+#include "CCamera.h"
 
 CMissile::CMissile()
 	: m_fTheta{ 0 },
@@ -81,6 +82,8 @@ void CMissile::render(HDC _dc)
 	Vec2 vPos = GetPos();
 	Vec2 vScale = GetScale();
 	
+	vPos = CCamera::GetInstance()->GetRenderPos(vPos);
+
 	HBRUSH hNewBrush = nullptr;
 	if (m_eMissileGroup == GROUP_TYPE::M_MISSILE)
 	{

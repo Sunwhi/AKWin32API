@@ -40,7 +40,7 @@ CMonster* CMonsterFactory::CreateMonster(MON_TYPE _eType, Vec2 _vPos, Vec2 _vSca
 		pMon->AddComponent(new CWaveComponent(pMon, _vCenterPos, 100.f, 100.f, 1.f));
 		pMon->AddComponent(new CTexComponent(pMon, L"WaveMonster", L"texture\\sasukemon.bmp", RGB(32, 168, 48)));
 		pMon->AddComponent(new CSpreadShoot(pMon, GROUP_TYPE::M_MISSILE, 1, 0.f, 500.f));
-		//pMon->AddComponent(new COutOfBound(pMon, CCore::GetInstance()->GetResolution()));
+		pMon->AddComponent(new COutOfBound(pMon, CCore::GetInstance()->GetResolution()));
 		break;
 	}
 	case MON_TYPE::CIRCLE:
