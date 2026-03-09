@@ -51,6 +51,11 @@ struct Vec2
 		return Vec2(x + _v.x, y + _v.y);
 	}
 
+	Vec2 operator*(int _iMul) const
+	{
+		return Vec2(x * _iMul, y * _iMul);
+	}
+
 	~Vec2()
 	{}
 };

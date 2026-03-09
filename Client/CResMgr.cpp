@@ -10,7 +10,7 @@ CResMgr::CResMgr()
 
 CResMgr::~CResMgr()
 {
-	Safe_Delete_Map<wstring, CTexture*>(m_mapTex);
+	Safe_Delete_Map<wstring, CRes*>(m_mapTex);
 }
 
 // 원하는 이미지 파일을 Texture 객체로 만들어 가져와 map에 저장한다. 계속해서 재활용
@@ -26,7 +26,7 @@ CTexture* CResMgr::LoadTexture(const wstring& _strKey, const wstring& _strRelati
 	auto iter = m_mapTex.find(_strKey);
 	if (iter != m_mapTex.end())
 	{
-		return m_mapTex[_strKey];
+		return (CTexture*)m_mapTex[_strKey];
 	}
 
 	pTex = new CTexture;
@@ -50,7 +50,7 @@ CTexture* CResMgr::FindTexture(const wstring& _strKey)
 	auto iter = m_mapTex.find(_strKey);
 
 	if (iter != m_mapTex.end())
-		return iter->second;
+		return (CTexture*)iter->second;
 	else
 		return nullptr;
 }

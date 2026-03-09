@@ -128,6 +128,15 @@
     <Filter Include="Engine\03. Manager\EventMgr">
       <UniqueIdentifier>{73b7806a-d70b-4565-b84f-0256c9e4a0d3}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Engine\07. Component\Module">
+      <UniqueIdentifier>{182d1d4d-8731-49c0-ae85-2e5e29471abc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component\Module\Animator">
+      <UniqueIdentifier>{d380c4a0-668e-4137-9bb8-3b82f0b78408}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component\Module\Animator\Animation">
+      <UniqueIdentifier>{b33143af-7ffe-4e09-9842-b85cabaa432c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CCore.h">
@@ -258,6 +267,12 @@
     <ClInclude Include="CPlayer.h">
       <Filter>Engine\04. Object\Player</Filter>
     </ClInclude>
+    <ClInclude Include="CAnimator.h">
+      <Filter>Engine\07. Component\Module\Animator</Filter>
+    </ClInclude>
+    <ClInclude Include="CAnimation.h">
+      <Filter>Engine\07. Component\Module\Animator\Animation</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CCore.cpp">
@@ -370,6 +385,12 @@
     <ClCompile Include="CPlayer.cpp">
       <Filter>Engine\04. Object\Player</Filter>
     </ClCompile>
+    <ClCompile Include="CAnimator.cpp">
+      <Filter>Engine\07. Component\Module\Animator</Filter>
+    </ClCompile>
+    <ClCompile Include="CAnimation.cpp">
+      <Filter>Engine\07. Component\Module\Animator\Animation</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">
@@ -383,9 +404,5 @@
     <Image Include="Client.ico">
       <Filter>Default\리소스 파일</Filter>
     </Image>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="ClassDiagram.cd" />
-    <None Include="ClassDiagram1.cd" />
   </ItemGroup>
 </Project>

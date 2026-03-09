@@ -30,9 +30,9 @@ void Safe_Delete_Map(map<T1, T2>& _map)
 
 	for (; iter != _map.end(); iter++)
 	{
-		if (iter->second() != nullptr)
+		if (iter->second != nullptr)
 		{
-			delete iter->second();
+			delete iter->second;
 		}
 	}
 	_map.clear();

@@ -1,0 +1,34 @@
+#pragma once
+#include "CComponent.h"
+
+class CObject;
+class CAnimation;
+class CTexture;
+class CAnimator :
+    public CComponent
+{
+private:
+    map<wstring, CAnimation*>   m_mapAnim;      // 모든 애니메이션
+    CAnimation*                 m_pCurAnim;     // 현재 재생중인 애니메이션
+    bool                        m_bRepeat;      // 반복 재생 여부
+
+public:
+    void CreateAnimation(const wstring& _strAnimName, CTexture* _pTex, Vec2 _vLT, Vec2 _vSliceSize, 
+                        Vec2 _vStep, float _fDuration, int _iFrameCount);
+
+    CAnimation* FindAnimation(const wstring& _strName);
+
+    void Play(const wstring& _strName, bool _bRepeat);
+
+public:
+    virtual void render(HDC _dc) override;
+    virtual void update() override;
+    virtual CComponent* Clone() override;
+
+public:
+    CAnimator();
+    CAnimator(CObject* _pOwner);
+    CAnimator(const CAnimator& _other);
+    ~CAnimator();
+};
+
