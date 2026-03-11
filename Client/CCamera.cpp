@@ -7,8 +7,8 @@
 
 CCamera::CCamera()
 	: m_vLookAt{}, m_vCurLookAt{}, m_vPrevLookAt{},
-	  m_pTargetObj{}, m_vDiff{}, m_fAcc{ 0 }, m_fMoveDIst{ 0 },
-	  m_fTime{ 1.f }, m_fSpeed{ 0 }
+	  m_pTargetObj{}, m_vDiff{}, m_fAccTime{ 0 }, m_fMoveDIst{ 0 },
+	  m_fTime{ 1.f }, m_fSpeed{ 0 }, m_fStartSpeed{ 0 }
 {
 
 }
@@ -40,9 +40,9 @@ void CCamera::CalDiff()
 	// m_vLookAt이 바뀌었을 때만 이동 수행
 	if (m_vLookAt != m_vCurLookAt)
 	{
-		m_fAcc += fDT;
-
-		if (m_fTime < m_fAcc)
+		m_fAccTime += fDT;
+		m_fSpeed = ((-1) * m_fStartSpeed / m_fTime) * m_fAccTime + m_fStartSpeed;
+		if (m_fTime < m_fAccTime)
 		{
 			m_vCurLookAt = m_vLookAt;
 		}

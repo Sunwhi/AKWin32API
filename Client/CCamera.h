@@ -14,9 +14,10 @@ private:
 	Vec2		m_vDiff;		// 카메라 중앙위치와, 카메라 LookAt 간의 차이값
 	float		m_fMoveDIst;	// PrevLookAt에서부터 새로 찍은 LookAt까지 이동해야하는 거리
 	float		m_fTime;		// 몇초에 걸쳐서 카메라 이동
+	float		m_fStartSpeed;	// 이동 시작할 때 순간 속도
 	float		m_fSpeed;		// 카메라 이동 속도
 
-	float		m_fAcc;			// 누적 시간
+	float		m_fAccTime;			// 누적 시간
 
 public:
 	// 카메라를 새로운 클릭 위치로 변경
@@ -24,8 +25,9 @@ public:
 	{ 
 		m_vLookAt = _vLook; 
 		m_fMoveDIst = (m_vLookAt - m_vPrevLookAt).GetLength();
-		m_fSpeed = m_fMoveDIst / m_fTime;
-		m_fAcc = 0;
+		m_fStartSpeed = 2 * m_fMoveDIst / m_fTime;
+		//m_fSpeed = 2 * m_fMoveDIst / m_fTime;
+		m_fAccTime = 0;
 	}
 	void SetCurLookAt(Vec2 _vLook) { m_vCurLookAt = _vLook; }
 	void SetPrevLookAt(Vec2 _vLook) { m_vPrevLookAt = _vLook; }
