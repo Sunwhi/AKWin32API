@@ -24,16 +24,20 @@
 
 #define PI 3.1415926
 
+#define TILE_SIZE 64
+
+
 enum class GROUP_TYPE
 {
 	DEFAULT,
+	TILE,
 	PLAYER,
 	MONSTER,
 	SPAWNER,
 	P_MISSILE,
 	M_MISSILE,
 
-
+	UI = 31,
 	END = 32
 };
 

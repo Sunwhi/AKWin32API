@@ -20,6 +20,11 @@ void CTexture::Load(const wstring& _wstrFilePath)
 {
 	// 파일로부터 불러온 데이터를 비트맵으로 생성
 	m_hBit = (HBITMAP)LoadImage(nullptr, _wstrFilePath.c_str(), IMAGE_BITMAP, 0,0, LR_CREATEDIBSECTION | LR_LOADFROMFILE);
+	if (m_hBit == nullptr)
+	{
+		DWORD dwError = GetLastError();
+		// 여기에 중단점(F9)을 걸고 dwError 값을 확인하세요!
+	}
 	assert(m_hBit);
 
 	// 비트맵과 연결할 DC

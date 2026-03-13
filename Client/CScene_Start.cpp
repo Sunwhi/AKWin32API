@@ -95,6 +95,6 @@ void CScene_Start::Enter()
 void CScene_Start::Exit()
 {
 	StoreLoadObj();
-	DeleteArrObj();
+	DeleteObjSceneChange();
 	CCollisionMgr::GetInstance()->Reset();
 }

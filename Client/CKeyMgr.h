@@ -70,6 +70,6 @@ public:
 	void Init();
 	void update();
 	KEY_STATE GetKeyState(KEY eKey) { return m_vecKey[(int)eKey].eKeyState; }
-	Vec2 GetMousePos() { return m_vCurMousePos; }
+	Vec2 GetMousePos() const { return m_vCurMousePos; } 
 };
 

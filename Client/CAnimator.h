@@ -22,7 +22,7 @@ public:
 
 public:
     virtual void render(HDC _dc) override;
-    virtual void update() override;
+    virtual void finalupdate() override;
     virtual CComponent* Clone() override;
 
 public:

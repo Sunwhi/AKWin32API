@@ -8,10 +8,15 @@ private:
 	vector<CObject*> m_arrObj[(UINT)GROUP_TYPE::END]; // 오브젝트를 저장 및 관리할 벡터를 그룹 개수만큼 선언
 	wstring			 m_strName; // Scene 이름
 
+	Vec2 m_vTileCount;
+
 public:
 	const wstring& GetName()	{ return m_strName; }
 	void SetName(const wstring& _strName) { m_strName = _strName; }
-
+	
+	Vec2 GetTileCount() { return m_vTileCount; }
+	
+public:
 	virtual void update();
 	virtual void finalupdate();
 	virtual void render(HDC _dc);
@@ -25,11 +30,14 @@ public:
 	{
 		return	m_arrObj[(UINT)_eType];
 	}
+	
+	void CreateTile(UINT _iXCount, UINT _iYCount, int _iMaxTileIdx);
 
 public:
 	void StoreLoadObj();	// 다음 씬으로 가져갈 obj들 저장
-	void DeleteArrObj();	// 다음 씬 넘어가기전 삭제할 obj들 삭제
-
+	void DeleteGroup(GROUP_TYPE _eGroup);		// 특정 그룹의 obj들 삭제
+	void DeleteObjSceneChange();	// 다음 씬 넘어가기전 삭제할 obj들 삭제
+	
 	bool LoadStoredObj();	// 이전 씬에서 가져올 obj들 load
 
 public:

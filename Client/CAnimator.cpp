@@ -29,7 +29,7 @@ CAnimator::CAnimator(const CAnimator& _other)
 	m_bRepeat = _other.m_bRepeat;
 }
 
-void CAnimator::update()
+void CAnimator::finalupdate()
 {
 	if (m_pCurAnim != nullptr)
 	{

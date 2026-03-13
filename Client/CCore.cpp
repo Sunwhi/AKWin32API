@@ -9,6 +9,7 @@
 #include "CCollisionMgr.h"
 #include "CEventMgr.h"
 #include "CCamera.h"
+#include "CUIMgr.h"
 //CCore* CCore::g_pInst = nullptr;
 
 CCore::CCore()
@@ -84,6 +85,8 @@ void CCore::progress()
 	// 충돌 검사 update
 	CCollisionMgr::GetInstance()->update();
 
+	// UI 이벤트 체크
+	CUIMgr::GetInstance()->update();
 
 	// ==========
 	// Rendering

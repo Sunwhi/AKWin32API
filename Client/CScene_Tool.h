@@ -4,12 +4,13 @@
 class CScene_Tool :
     public CScene
 {
-private:
-
 public:
     virtual void update() override; 
     virtual void Enter() override;
     virtual void Exit()  override;
+
+public:
+    void SetTileIdx();
 
 public:
     CScene_Tool();

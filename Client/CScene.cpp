@@ -3,8 +3,11 @@
 #include "CObject.h"
 #include "CSceneMgr.h"
 #include "CComponent.h"
+#include "CTile.h"
+#include "CResMgr.h"
 
 CScene::CScene()
+	:	m_vTileCount{}
 {
 }
 
@@ -95,6 +98,26 @@ void CScene::render(HDC _dc)
 	}
 }
 
+void CScene::CreateTile(UINT _iXCount, UINT _iYCount, int _iMaxTileIdx)
+{
+	CTexture* pTileTex = CResMgr::GetInstance()->LoadTexture(L"Tile", L"texture\\tile\\tilemap1.bmp");
+
+	m_vTileCount = Vec2((float)_iXCount, (float)_iYCount);
+	
+	for (UINT i = 0; i < _iYCount; i++)
+	{
+		for (UINT j = 0; j < _iXCount; j++)
+		{
+			CTile* pTile = new CTile();
+			pTile->SetPos(Vec2((float)j * TILE_SIZE, (float)i * TILE_SIZE));
+			pTile->SetTexture(pTileTex);
+			pTile->SetMaxIdx(_iMaxTileIdx);
+
+			EvCreateObject(pTile, GROUP_TYPE::TILE);
+		}
+	}
+}
+
 void CScene::StoreLoadObj()
 {
 	for (size_t i = 0; i < (UINT)GROUP_TYPE::END; i++)
@@ -111,7 +134,18 @@ void CScene::StoreLoadObj()
 	}
 }
 
-void CScene::DeleteArrObj()
+void CScene::DeleteGroup(GROUP_TYPE _eGroup)
+{
+	vector<CObject*>& vecObj = m_arrObj[(int)_eGroup];
+
+	for (size_t i = 0; i < vecObj.size(); i++)
+	{
+		vecObj[i]->DeleteObj();
+	}
+	vecObj.clear();
+}
+
+void CScene::DeleteObjSceneChange()
 {
 	for (size_t i = 0; i < (UINT)GROUP_TYPE::END; i++)
 	{

@@ -60,7 +60,7 @@ private:
 
 public:
 	virtual void update();
-	virtual void finalupdate() final;
+	virtual void finalupdate();
 	virtual void render(HDC _dc);
 
 	virtual void DeleteObj();

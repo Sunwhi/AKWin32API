@@ -3,6 +3,7 @@
 #include "CKeyMgr.h"
 #include "CTimeMgr.h"
 #include "CComponent.h"
+#include "CUI.h"
 
 CObject::CObject()
 	: m_vPos{}, m_vScale{}, m_vecComponent{}, 
