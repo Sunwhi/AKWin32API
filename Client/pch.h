@@ -14,9 +14,13 @@ using std::vector;
 #include <queue>
 using std::queue;
 
+#include <list>
+using std::list;
+
 #include <map>
 using std::map;
 using std::make_pair;
+
 #include "define.h"
 #include "struct.h"
 

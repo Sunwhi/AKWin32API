@@ -28,6 +28,8 @@ public:
 public:
     CUI* GetParent() { return m_pParentUI; }
     Vec2 GetFinalPos() { return m_vFinalPos; }
+    const vector<CUI*>& GetChildUI() { return m_vecChildUI; }
+    
     bool IsMouseOn() { return m_bMouseOn; }
 
     void SetParentUI(CUI* _pUI) { m_pParentUI = _pUI; }

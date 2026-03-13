@@ -7,21 +7,22 @@
 
 CObject::CObject()
 	: m_vPos{}, m_vScale{}, m_vecComponent{}, 
-	  m_bIsAlive{ true }, m_bPersistent{ false }, m_eGroup {
-}
+	  m_bIsAlive{ true }, m_bPersistent{ false }, m_eGroup {},
+	  m_strName{}
 {
 }
 
 CObject::CObject(Vec2 _vPos, Vec2 _vScale)
 	: m_vPos{ _vPos }, m_vScale{ _vScale }, 
-	  m_vecComponent{}, m_bIsAlive{ true }, m_bPersistent{ false }, m_eGroup{}
+	  m_vecComponent{}, m_bIsAlive{ true }, m_bPersistent{ false }, m_eGroup{},
+	  m_strName{}
 {
 }
 
 CObject::CObject(const CObject& _origin)
 	: m_vPos{ _origin.m_vPos }, m_vScale{ _origin.m_vScale },
 	m_bIsAlive{ true }, m_bPersistent{ _origin.m_bPersistent },
-	m_eGroup{ _origin.m_eGroup }
+	m_eGroup{ _origin.m_eGroup }, m_strName{ _origin.m_strName }
 {
 	for (size_t i = 0; i < _origin.m_vecComponent.size(); i++)
 	{

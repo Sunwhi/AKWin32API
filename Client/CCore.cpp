@@ -108,7 +108,6 @@ void CCore::progress()
 	// ============
 	CEventMgr::GetInstance()->update();
 
-
 }
 
 void CCore::CreateBrushPen()

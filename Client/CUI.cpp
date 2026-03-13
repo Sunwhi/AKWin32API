@@ -1,7 +1,8 @@
 #include "pch.h"
 #include "CUI.h"
 #include "CKeyMgr.h"
-
+#include "CSelectGDI.h"
+#include "CCore.h"
 
 CUI::CUI(bool _bCamAffected)
 	:m_vecChildUI{}, m_pParentUI{ nullptr }, m_bCamAffected{ _bCamAffected }
@@ -44,11 +45,25 @@ void CUI::render(HDC _dc)
 	{
 		vPos = CCamera::GetInstance()->GetRenderPos(vPos);
 	}
-	Rectangle(_dc
-		, (int)(vPos.x)
-		, (int)(vPos.y)
-		, (int)(vPos.x + vScale.x)
-		, (int)(vPos.y + vScale.y));
+
+	if (m_bLbtnDown)
+	{
+		CSelectGDI select(_dc, PEN_TYPE::GREEN);
+
+		Rectangle(_dc
+			, (int)(vPos.x)
+			, (int)(vPos.y)
+			, (int)(vPos.x + vScale.x)
+			, (int)(vPos.y + vScale.y));
+	}
+	else
+	{
+		Rectangle(_dc
+			, (int)(vPos.x)
+			, (int)(vPos.y)
+			, (int)(vPos.x + vScale.x)
+			, (int)(vPos.y + vScale.y));
+	}
 
 	// child ui render
 	render_child(_dc);

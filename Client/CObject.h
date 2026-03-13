@@ -19,6 +19,8 @@ private:
 
 	GROUP_TYPE	m_eGroup;
 
+	wstring		m_strName;
+
 public:
 	void AddComponent(CComponent* _pComponent);
 
@@ -45,6 +47,7 @@ public:
 	void SetAlive() { m_bIsAlive = true; }
 	bool IsDead() { return !m_bIsAlive; }
 
+	void SetName(wstring& _strName) { m_strName = _strName; }
 
 	GROUP_TYPE GetGroup() { return m_eGroup; }
 	void SetGroup(GROUP_TYPE _eGroup) { m_eGroup = _eGroup; }
