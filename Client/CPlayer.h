@@ -4,9 +4,8 @@
 class CPlayer :
     public CObject
 {
-
 public:
-    //virtual CObject* ObjClone() override;
+    virtual CObject* CloneObj() override;
 
 public:
     CPlayer() {}

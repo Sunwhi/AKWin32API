@@ -9,7 +9,7 @@ private:
     float   m_fTheta;
     Vec2    m_vDir;
     float   m_fSpeed;
-    int     m_iID;
+    int     m_iID;      // object pool 에서 관리할기 위한 미사일 ID
     GROUP_TYPE m_eMissileGroup;
 
 	POINT m_ptResolution;
@@ -30,9 +30,8 @@ public:
     void SetSpeed(float _fSpeed) { m_fSpeed = _fSpeed; }
     float GetSpeed() { return m_fSpeed; }
 
-    void SetID(int _id) { m_iID = _id; }
+    void SetID(int _iID) { m_iID = _iID; }
     int GetID() { return m_iID; }
-
 
 public:
     virtual void update() override;
@@ -40,9 +39,12 @@ public:
 
     virtual void DeleteObj() override;
 
+    virtual CObject* CloneObj() override;
+
 public:
     CMissile();
     CMissile(GROUP_TYPE _eMissileGroup, float _fTheta, Vec2 _vDir, float _fSpeed, int _mID);
+    CMissile(const CMissile& _other);
     ~CMissile();
 };
 

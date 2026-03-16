@@ -6,6 +6,7 @@
 #include "CKeyMgr.h"
 
 CUIMgr::CUIMgr()
+	: m_pFocusedUI{ nullptr }, m_pTargetedUI{nullptr}
 {
 }
 
@@ -25,28 +26,55 @@ void CUIMgr::update()
 	{
 		CUI* pUI = static_cast<CUI*>(vecUI[i]);
 
-		pUI = GetTargetedUI(pUI);
+		m_pTargetedUI = GetTargetedUI(pUI);
 
-		if (pUI != nullptr)
+		if (m_pTargetedUI != nullptr)
 		{
-			pUI->MouseOn();
+			m_pTargetedUI->MouseOn();
 
 			if (bLbtnTap)
 			{
-				pUI->MouseLbtnDown();
-				pUI->m_bLbtnDown = true;
+				m_pTargetedUI->MouseLbtnDown();
+				m_pFocusedUI = m_pTargetedUI;
 			}
 			else if (bLbtnAway)
 			{
-				pUI->MouseLbtnUp();
+				m_pTargetedUI->MouseLbtnUp();
 
-				if (pUI->m_bLbtnDown)
+				if (m_pFocusedUI == m_pTargetedUI)
 				{
-					pUI->MouseLbtnClicked();
+					m_pTargetedUI->MouseLbtnClicked();
+				}
+				else
+				{
+					// 바깥에서 누르고 안에서 떼면 에러발생
+					if (m_pFocusedUI != nullptr)
+					{
+						// 마우스 누르고 있던 UI랑 현재 버튼을 뗀 UI랑 다르면
+						// 이전에 focused된 ui의 up 호출
+						m_pFocusedUI->MouseLbtnUp();
+					}
 				}
 
-				// 왼쪽 버튼 떼면, 눌렸던 체크를 다시 해제한다.
-				pUI->m_bLbtnDown = false;
+				m_pFocusedUI = nullptr;
+			}
+		}
+		else
+		{
+			// UI 밖에서 떼면 Focused 초기화, 모든 버튼 Up호출
+			if (bLbtnAway)
+			{
+
+				// 바깥에서 눌렀다 바깥에서 떼면 에러발생
+				if (m_pFocusedUI != nullptr)
+				{
+					// 누르고 있던 버튼의 Up 호출
+					m_pFocusedUI->MouseLbtnUp();
+				}
+
+				// Focused 초기화
+				m_pFocusedUI = nullptr;
+				m_pTargetedUI = nullptr;
 			}
 		}
 	}
@@ -54,15 +82,11 @@ void CUIMgr::update()
 
 CUI* CUIMgr::GetTargetedUI(CUI* _pParentUI)
 {
-	bool bLbtnAway = KEY_AWAY(KEY::LBTN);
-
 	// 1. 부모 UI 포함, 모든 자식들을 검사한다.
 	CUI* pTargetUI = nullptr;
 
 	static list<CUI*> queue;
-	static vector<CUI*> vecNoneTarget;
 	queue.clear();
-	vecNoneTarget.clear();
 
 	queue.push_back(_pParentUI);
 
@@ -77,19 +101,10 @@ CUI* CUIMgr::GetTargetedUI(CUI* _pParentUI)
 		// 2. 타겟 UI들 중, 더 우선순위가 높은 기준은 더 낮은 계층의 자식 UI 
 		if (pUI->IsMouseOn())
 		{
-			if (pTargetUI != nullptr)
-			{
-				if(bLbtnAway)	
-					pTargetUI->m_bLbtnDown = false;
-			}
-
 			pTargetUI = pUI;
 		}
-		else
-		{
-			vecNoneTarget.push_back(pUI);
-		}
 
+		// 자식들을 queue뒤에 넣는다.
 		const vector<CUI*>& vecChild = pUI->GetChildUI();
 		if (!vecChild.empty())
 		{
@@ -100,13 +115,11 @@ CUI* CUIMgr::GetTargetedUI(CUI* _pParentUI)
 		}
 	}
 
-	if (bLbtnAway)
-	{
-		for (size_t i = 0; i < vecNoneTarget.size(); i++)
-		{
-			vecNoneTarget[i]->m_bLbtnDown = false;
-		}
-	}
-
 	return pTargetUI;
+}
+
+CUI* CUIMgr::GetFocusedParent()
+{
+	CScene* pCurScene = CSceneMgr::GetInstance()->GetCurScene();
+	vector<CObject*>& vecUI =  pCurScene->GetUIGroup();
 }

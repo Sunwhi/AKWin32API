@@ -6,8 +6,22 @@
 
 CUI::CUI(bool _bCamAffected)
 	:m_vecChildUI{}, m_pParentUI{ nullptr }, m_bCamAffected{ _bCamAffected }
-	, m_bMouseOn{false}, m_bLbtnDown{false}
+	, m_bMouseOn{false}, m_bFocused{false}
 {
+}
+
+CUI::CUI(const CUI& _other)
+	: CObject(_other),
+	  m_pParentUI{ nullptr },
+	  m_bCamAffected{ _other.m_bCamAffected }, 
+	  m_bMouseOn{ false },
+	  m_bFocused{ false }
+{
+	for (size_t i = 0; i < _other.m_vecChildUI.size(); i++)
+	{
+		CUI* pUI = (CUI*)_other.m_vecChildUI[i]->CloneObj();
+		AddChildUI(pUI);
+	}
 }
 
 CUI::~CUI()
@@ -46,7 +60,7 @@ void CUI::render(HDC _dc)
 		vPos = CCamera::GetInstance()->GetRenderPos(vPos);
 	}
 
-	if (m_bLbtnDown)
+	if (m_bFocused)
 	{
 		CSelectGDI select(_dc, PEN_TYPE::GREEN);
 
@@ -67,6 +81,11 @@ void CUI::render(HDC _dc)
 
 	// child ui render
 	render_child(_dc);
+}
+
+CObject* CUI::CloneObj()
+{
+	return new CUI(*this);
 }
 
 void CUI::update_child()
@@ -120,10 +139,12 @@ void CUI::MouseOn()
 
 void CUI::MouseLbtnDown()
 {
+	SetFocusUI(true);
 }
 
 void CUI::MouseLbtnUp()
 {
+	SetFocusUI(false);
 }
 
 void CUI::MouseLbtnClicked()

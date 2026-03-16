@@ -10,6 +10,14 @@ CTile::CTile()
 	SetScale(Vec2(TILE_SIZE, TILE_SIZE));
 }
 
+CTile::CTile(const CTile& _other)
+	: CObject(_other),
+	m_pTileTex(_other.m_pTileTex),
+	m_iTileTexIdx{ _other.m_iTileTexIdx },
+	m_iTileMaxIdx{ _other.m_iTileMaxIdx }
+{
+}
+
 CTile::~CTile()
 {
 }
@@ -44,4 +52,9 @@ void CTile::render(HDC _dc)
 		, iY * TILE_SIZE
 		, SRCCOPY);
 
+}
+
+CObject* CTile::CloneObj()
+{
+	return new CTile(*this);
 }

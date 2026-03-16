@@ -11,6 +11,8 @@
 #include "resource.h"
 #include "CTimeMgr.h"
 #include "CUI.h"
+#include "CPanelUI.h"
+#include "CBtnUI.h"
 
 CScene_Tool::CScene_Tool()
 {
@@ -24,33 +26,28 @@ void CScene_Tool::Enter()
 {
 	CreateTile(5, 5, 5);
 
-	CUI* pParentUI = new CUI(false);
-	pParentUI->SetPos(Vec2(960.f, 0.f));
-	pParentUI->SetScale(Vec2(320.f, 500.f));
-	EvCreateObject(pParentUI, GROUP_TYPE::UI);
+	CUI* pPanelUI = new CPanelUI(false);
+	pPanelUI->SetPos(Vec2(960.f, 0.f));
+	pPanelUI->SetScale(Vec2(320.f, 500.f));
+	pPanelUI->SetName(L"Panel");
+	EvCreateObject(pPanelUI, GROUP_TYPE::UI);
 
-	CUI* pChildUI = new CUI(false);
-	pChildUI->SetPos(Vec2(0.f, 0.f));
-	pChildUI->SetScale(Vec2(100.f, 50.f));
+	CUI* pBtnUI = new CBtnUI(false);
+	pBtnUI->SetPos(Vec2(0.f, 0.f));
+	pBtnUI->SetScale(Vec2(100.f, 50.f));
 
-	CUI* pBabyUI = new CUI(false);
-	pBabyUI->SetPos(Vec2(0.f, 0.f));
-	pBabyUI->SetScale(Vec2(50.f, 30.f));
+	CUI* pBabyBtn = new CBtnUI(false);
+	pBabyBtn->SetPos(Vec2(0.f, 0.f));
+	pBabyBtn->SetScale(Vec2(50.f, 30.f));
 
-	pParentUI->AddChildUI(pChildUI);
-	pChildUI->AddChildUI(pBabyUI);
+	pPanelUI->AddChildUI(pBtnUI);
+	pBtnUI->AddChildUI(pBabyBtn);
 
-	CUI* pChild2UI = new CUI(false);
-	pChild2UI->SetPos(Vec2(200.f, 200.f));
-	pChild2UI->SetScale(Vec2(100.f, 50.f));
-
-	CUI* pBaby2UI = new CUI(false);
-	pBaby2UI->SetPos(Vec2(20.f, 20.f));
-	pBaby2UI->SetScale(Vec2(50.f, 30.f));
-
-	pParentUI->AddChildUI(pChild2UI);
-	pChild2UI->AddChildUI(pBaby2UI);
-
+	CUI* pPanelUI2 = (CUI*)pPanelUI->CloneObj();
+	pPanelUI2->SetPos(pPanelUI->GetPos() - Vec2(50.f,50.f));
+	//pPanelUI2->SetScale(Vec2(320.f, 500.f));
+	//pPanelUI2->SetName(L"Panel2");
+	EvCreateObject(pPanelUI2, GROUP_TYPE::UI);
 
 	LoadStoredObj();
 

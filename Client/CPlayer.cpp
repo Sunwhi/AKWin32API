@@ -23,7 +23,6 @@
 //{
 //	return new CPlayer(*this);
 //}
-
 CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	: CObject(_vPos, _vScale)
 {
@@ -46,8 +45,17 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	EvCreateObject(this, GROUP_TYPE::PLAYER);
 }
 
+//CPlayer::CPlayer(const CPlayer& _other)
+//	: CObject(_other)
+//{
+//}
+
 CPlayer::~CPlayer()
 {
+}
 
+CObject* CPlayer::CloneObj()
+{
+	return new CPlayer(*this);
 }
 

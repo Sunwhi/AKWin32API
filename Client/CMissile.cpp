@@ -13,7 +13,7 @@ CMissile::CMissile()
 	: m_fTheta{ 0 },
 	  m_vDir{ 0.f, 1.f },
 	  m_fSpeed{ 500.f },
-	  m_iID{ -1 },
+	  m_iID{},
 	  m_eMissileGroup{}
 {
 	m_ptResolution = CCore::GetInstance()->GetResolution();
@@ -29,6 +29,17 @@ CMissile::CMissile(GROUP_TYPE _eMissileGroup, float _fTheta, Vec2 _vDir, float _
 {
 	m_ptResolution = CCore::GetInstance()->GetResolution();
 	this->AddComponent(new CCollider(this, Vec2(0.f, 0.f), Vec2(12.f, 12.f)));
+}
+
+CMissile::CMissile(const CMissile& _other)
+	: CObject(_other),
+	m_fTheta{ _other.m_fTheta },
+	m_vDir{ _other.m_vDir },
+	m_fSpeed{ _other.m_fSpeed },
+	m_eMissileGroup{ _other.m_eMissileGroup },
+	m_iID{ _other.m_iID },
+	m_ptResolution{_other.m_ptResolution}
+{
 }
  
 CMissile::~CMissile()
@@ -111,4 +122,9 @@ void CMissile::render(HDC _dc)
 void CMissile::DeleteObj()
 {
 	EvReturnMissile(this);
+}
+
+CObject* CMissile::CloneObj()
+{
+	return new CMissile(*this);
 }

@@ -16,6 +16,11 @@ CMonster::CMonster(Vec2 _vPos, Vec2 _vScale)
 {
 }
 
+//CMonster::CMonster(const CMonster& _other)
+//	: CObject(_other)
+//{
+//}
+
 CMonster::~CMonster()
 {
 }
@@ -31,5 +36,10 @@ void CMonster::OnCollisionEnter(CCollider* _pOther)
 		}
 		EvReturnMissile((CMissile*)_pOther->GetOwner());
 	}
+}
+
+CObject* CMonster::CloneObj()
+{
+	return new CMonster(*this);
 }
 

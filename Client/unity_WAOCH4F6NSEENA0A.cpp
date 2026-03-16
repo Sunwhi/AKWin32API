@@ -1,4 +1,7 @@
 
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CShootComponent.cpp"
+
+
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CMonster.cpp"
 
 

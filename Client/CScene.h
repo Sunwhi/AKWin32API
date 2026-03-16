@@ -26,10 +26,15 @@ public:
 
 public:
 	void AddObject(CObject* _pObj, GROUP_TYPE _eType);
-	vector<CObject*>& GetGroupObject(GROUP_TYPE _eType)
+	const vector<CObject*>& GetGroupObject(GROUP_TYPE _eType)
 	{
 		return	m_arrObj[(UINT)_eType];
 	}
+	vector<CObject*>& GetUIGroup()
+	{
+		return m_arrObj[(UINT)GROUP_TYPE::UI];
+	}
+
 	
 	void CreateTile(UINT _iXCount, UINT _iYCount, int _iMaxTileIdx);
 

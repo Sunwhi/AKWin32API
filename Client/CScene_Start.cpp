@@ -23,6 +23,7 @@
 #include "CAnimator.h"
 #include "CAnimation.h"
 #include "CCamera.h"
+#include "CGameObject.h"
 
 CScene_Start::CScene_Start()
 {
@@ -73,7 +74,7 @@ void CScene_Start::Enter()
 
 	for (int i = 0; i < sizeof(arrInfo) / sizeof(m_tSpawnerInfo); i++)
 	{
-		CObject* pSpawner = new CObject(arrInfo[i].vPos, Vec2(50.f, 50.f));
+		CObject* pSpawner = new CGameObject(arrInfo[i].vPos, Vec2(50.f, 50.f));
 		pSpawner->AddComponent(new CSpawnComponent(pSpawner, arrInfo[i].eMonType, arrInfo[i].vCenterPos, arrInfo[i].iMaxNum));
 		EvCreateObject(pSpawner, GROUP_TYPE::SPAWNER);
 		//AddObject(pSpawner, GROUP_TYPE::SPAWNER);

@@ -47,7 +47,8 @@ public:
 	void SetAlive() { m_bIsAlive = true; }
 	bool IsDead() { return !m_bIsAlive; }
 
-	void SetName(wstring& _strName) { m_strName = _strName; }
+	void SetName(const wstring& _strName) { m_strName = _strName; }
+	wstring& GetName() { return m_strName; }
 
 	GROUP_TYPE GetGroup() { return m_eGroup; }
 	void SetGroup(GROUP_TYPE _eGroup) { m_eGroup = _eGroup; }
@@ -68,8 +69,7 @@ public:
 
 	virtual void DeleteObj();
 
-	//virtual CObject* ObjClone() = 0;
-
+	virtual CObject* CloneObj() = 0;
 public:
 	virtual void OnCollision(CCollider* _pOther) {}
 	virtual void OnCollisionEnter(CCollider* _pOther) {}

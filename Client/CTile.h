@@ -13,6 +13,7 @@ private:
 private:
     //virtual void update();
     virtual void render(HDC _dc);
+    virtual CObject* CloneObj() override;
 
 public:
     void SetTexture(CTexture* _pTex) { m_pTileTex = _pTex; }
@@ -31,6 +32,7 @@ public:
     
 public:
     CTile();
+    CTile(const CTile& _other);
     ~CTile();
 };
 
