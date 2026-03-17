@@ -1,0 +1,36 @@
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Client\CShootComponent.cpp"
+
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Client\CMonster.cpp"
+
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Client\CMovementComponent.cpp"
+
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Client\CObject.cpp"
+
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Client\CPathMgr.cpp"
+
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Client\CRandomMgr.cpp"
+
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Client\CRenderComponent.cpp"
+
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Client\CRes.cpp"
+
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Client\CResMgr.cpp"
+
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Client\CScene.cpp"
+
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Client\CSceneMgr.cpp"
+
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Client\CScene_Start.cpp"
+
