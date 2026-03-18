@@ -82,7 +82,7 @@ void CCollisionMgr::CollisionGroupUpdate(GROUP_TYPE _eLeft, GROUP_TYPE _eRight)
 				// 현재 충돌 중이다.
 
 				// 전 프레임에도 충돌
-				if (iter->second)
+   				if (iter->second)
 				{
 
  					if (pLCollider->GetOwner()->IsDead() || pRCollider->GetOwner()->IsDead())

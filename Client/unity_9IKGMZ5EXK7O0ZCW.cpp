@@ -1,4 +1,7 @@
 
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CKeyMgr.cpp"
+
+
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\Client.cpp"
 
 
@@ -30,7 +33,4 @@
 
 
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CScene_Tool.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CSelectGDI.cpp"
 

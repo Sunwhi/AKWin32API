@@ -10,6 +10,8 @@ private:
 
 public:
     virtual void OnCollisionEnter(CCollider* _pOther) override;
+    //virtual void OnCollisionExit(CCollider* _pOther) override;
+
     virtual CObject* CloneObj() override;
 
 public:

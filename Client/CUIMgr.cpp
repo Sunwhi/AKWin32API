@@ -6,7 +6,7 @@
 #include "CKeyMgr.h"
 
 CUIMgr::CUIMgr()
-	: m_pFocusedUI{ nullptr }, m_pTargetedUI{ nullptr }, m_pFocusedParentUI{ nullptr }
+	: m_pFocusedChildUI{ nullptr }, m_pTargetedUI{ nullptr }, m_pFocusedParentUI{ nullptr }
 {
 }
 
@@ -16,15 +16,14 @@ CUIMgr::~CUIMgr()
 
 void CUIMgr::update()
 {
-	CScene* pCurScene = CSceneMgr::GetInstance()->GetCurScene();
-	const vector<CObject*>& vecUI = pCurScene->GetGroupObject(GROUP_TYPE::UI);
-
 	bool bLbtnTap = KEY_TAP(KEY::LBTN);
 	bool bLbtnAway = KEY_AWAY(KEY::LBTN);
 	
+	// 가장 부모 UI들중 현재 누르고 있는 UI를 가장 앞으로 가져온다.
 	m_pFocusedParentUI = GetFocusedParent();
 	if (m_pFocusedParentUI == nullptr) return;
 
+	// 자식 UI 중 마우스가 올라가 있는 가장 자식을 가져온다.
 	m_pTargetedUI = GetTargetedUI(m_pFocusedParentUI);
 
 	if (m_pTargetedUI != nullptr)
@@ -34,28 +33,28 @@ void CUIMgr::update()
 		if (bLbtnTap)
 		{
 			m_pTargetedUI->MouseLbtnDown();
-			m_pFocusedUI = m_pTargetedUI;
+			m_pFocusedChildUI = m_pTargetedUI;
 		}
 		else if (bLbtnAway)
 		{
 			m_pTargetedUI->MouseLbtnUp();
 
-			if (m_pFocusedUI == m_pTargetedUI)
+			if (m_pFocusedChildUI == m_pTargetedUI)
 			{
 				m_pTargetedUI->MouseLbtnClicked();
 			}
 			else
 			{
 				// 바깥에서 누르고 안에서 떼면 에러발생
-				if (m_pFocusedUI != nullptr)
+				if (m_pFocusedChildUI != nullptr)
 				{
 					// 마우스 누르고 있던 UI랑 현재 버튼을 뗀 UI랑 다르면
 					// 이전에 focused된 ui의 up 호출
-					m_pFocusedUI->MouseLbtnUp();
+					m_pFocusedChildUI->MouseLbtnUp();
 				}
 			}
 
-			m_pFocusedUI = nullptr;
+			m_pFocusedChildUI = nullptr;
 		}
 	}
 	else
@@ -65,14 +64,14 @@ void CUIMgr::update()
 		{
 
 			// 바깥에서 눌렀다 바깥에서 떼면 에러발생
-			if (m_pFocusedUI != nullptr)
+			if (m_pFocusedChildUI != nullptr)
 			{
 				// 누르고 있던 버튼의 Up 호출
-				m_pFocusedUI->MouseLbtnUp();
+				m_pFocusedChildUI->MouseLbtnUp();
 			}
 
 			// Focused 초기화
-			m_pFocusedUI = nullptr;
+			m_pFocusedChildUI = nullptr;
 			m_pTargetedUI = nullptr;
 		}
 	}
@@ -121,12 +120,13 @@ CUI* CUIMgr::GetFocusedParent()
 {
 	bool bLbtnTap = KEY_TAP(KEY::LBTN);
 
-	if (!bLbtnTap) return nullptr;
+	// 씬 전환시 clear해주지 않으면 존재하지 않는 m_pFocusedParentUI를 반환한다.
+	CUI* pFocusedUI = m_pFocusedParentUI;
+
+	if (!bLbtnTap) return pFocusedUI;
 
 	CScene* pCurScene = CSceneMgr::GetInstance()->GetCurScene();
 	vector<CObject*>& vecUI =  pCurScene->GetUIGroup();
-
-	CUI* pFocusedUI = m_pFocusedParentUI;
 
 	vector<CObject*>::iterator target = vecUI.end();
 	vector<CObject*>::iterator iter = vecUI.begin();
@@ -136,18 +136,53 @@ CUI* CUIMgr::GetFocusedParent()
 		if (((CUI*)*iter)->IsMouseOn())
 		{
 			target = iter;
-			pFocusedUI = (CUI*)*target;
 		}
 	}
+
 	// 영역 밖이 눌렸을 때
 	if (target == vecUI.end())
 	{
 		return nullptr;
-	}
+	} 
+
+	pFocusedUI = (CUI*)*target;
 
 	vecUI.erase(target);
-	vecUI.push_back((CObject*)pFocusedUI);
-
+	vecUI.push_back(pFocusedUI);
 
 	return pFocusedUI;
+}
+
+void CUIMgr::SetFocusedParent(CUI* _pUI)
+{
+	if (_pUI == nullptr || m_pFocusedParentUI == _pUI)
+	{
+		m_pFocusedParentUI = _pUI;
+		return;
+	}
+
+	m_pFocusedParentUI = _pUI;
+
+	CScene* pCurScene = CSceneMgr::GetInstance()->GetCurScene();
+	vector<CObject*>& vecObj = pCurScene->GetUIGroup();
+
+	vector<CObject*>::iterator iter = vecObj.begin();
+
+	for (; iter != vecObj.end(); iter++)
+	{
+		if ((CUI*)(*iter) == _pUI)
+		{
+			break;
+		}
+	}
+
+	vecObj.erase(iter);
+	vecObj.push_back(m_pFocusedParentUI);
+}
+
+void CUIMgr::Clear()
+{
+	m_pFocusedChildUI = nullptr;
+	m_pFocusedParentUI = nullptr;
+	m_pTargetedUI = nullptr;
 }

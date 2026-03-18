@@ -13,14 +13,18 @@
 #include "CUI.h"
 #include "CPanelUI.h"
 #include "CBtnUI.h"
+#include "CUIMgr.h"
+#include "CPathMgr.h"
 
 CScene_Tool::CScene_Tool()
+	: m_pUI{ nullptr }
 {
 }
 
 CScene_Tool::~CScene_Tool()
 {
 }
+void ChangeScene(DWORD_PTR, DWORD_PTR);
 
 void CScene_Tool::Enter()
 {
@@ -32,22 +36,24 @@ void CScene_Tool::Enter()
 	pPanelUI->SetName(L"Panel");
 	EvCreateObject(pPanelUI, GROUP_TYPE::UI);
 
-	CUI* pBtnUI = new CBtnUI(false);
+	CBtnUI* pBtnUI = new CBtnUI(false);
 	pBtnUI->SetPos(Vec2(0.f, 0.f));
 	pBtnUI->SetScale(Vec2(100.f, 50.f));
+	pBtnUI->SetClickedCallBack(ChangeScene, 0, 0);
 
-	CUI* pBabyBtn = new CBtnUI(false);
+	CBtnUI* pBabyBtn = new CBtnUI(false);
 	pBabyBtn->SetPos(Vec2(0.f, 0.f));
 	pBabyBtn->SetScale(Vec2(50.f, 30.f));
+	pBabyBtn->SetClickedCallBack((SCENE_MEMFUNC)&CScene_Tool::SaveTileData, this);
 
 	pPanelUI->AddChildUI(pBtnUI);
 	pBtnUI->AddChildUI(pBabyBtn);
 
-	CUI* pPanelUI2 = (CUI*)pPanelUI->CloneObj();
-	pPanelUI2->SetPos(pPanelUI->GetPos() - Vec2(50.f,50.f));
-	//pPanelUI2->SetScale(Vec2(320.f, 500.f));
-	//pPanelUI2->SetName(L"Panel2");
+	/*CUI* pPanelUI2 = (CUI*)pPanelUI->CloneObj();
+	pPanelUI2->SetPos(pPanelUI->GetPos() - Vec2(100.f, -50.f));
 	EvCreateObject(pPanelUI2, GROUP_TYPE::UI);
+
+	m_pUI = pPanelUI2;*/
 
 	LoadStoredObj();
 
@@ -69,7 +75,6 @@ void CScene_Tool::Exit()
 	DeleteObjSceneChange();
 	CCollisionMgr::GetInstance()->Reset();
 }
-
 
 void CScene_Tool::update()
 {
@@ -106,6 +111,21 @@ void CScene_Tool::update()
 		CCamera::GetInstance()->SetLookAt(vLookAt);
 	}
 
+	if (KEY_TAP(KEY::Q))
+	{
+		CUIMgr::GetInstance()->SetFocusedParent(m_pUI);
+	}
+
+	if (KEY_TAP(KEY::LSHIFT))
+	{
+		SaveTileData();
+	}
+
+	if (KEY_TAP(KEY::CTRL))
+	{
+		LoadTileData();
+	}
+
 	SetTileIdx();
 }
 
@@ -133,6 +153,94 @@ void CScene_Tool::SetTileIdx()
 	}
 }
 
+void CScene_Tool::SaveTileData()
+{
+	wchar_t szName[256] = {};
+
+	OPENFILENAME ofn = {};
+
+	ofn.lStructSize = sizeof(OPENFILENAME);
+	ofn.hwndOwner = CCore::GetInstance()->GetMainHwnd();
+	ofn.lpstrFile = szName;
+	ofn.nMaxFile = sizeof(szName);
+	ofn.lpstrFilter = L"ALL\0*.*\0Tile\0*.tile\0";
+	ofn.nFilterIndex = 0;
+	ofn.lpstrFileTitle = nullptr;
+	ofn.nMaxFileTitle = 0;
+
+	wstring strTileFolder = CPathMgr::GetInstance()->GetContentPath();
+	strTileFolder += L"tile";
+
+	ofn.lpstrInitialDir = strTileFolder.c_str();
+	ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST;
+
+	// Modal
+	if (GetSaveFileName(&ofn))
+	{
+		SaveTile(szName);
+	}
+}
+
+void CScene_Tool::SaveTile(const wstring& _strFilePath)
+{
+	// 커널 오브젝트
+	FILE* pFile = nullptr;
+
+	_wfopen_s(&pFile, _strFilePath.c_str(), L"wb");
+	assert(pFile);
+
+	// 데이터 저장
+	Vec2 vTileCount = GetTileCount();
+	UINT iXCount = (UINT)vTileCount.x;
+	UINT iYCount = (UINT)vTileCount.y;
+	
+	// 타일의 가로 세로 개수 저장
+	fwrite(&iXCount, sizeof(UINT), 1, pFile);
+	fwrite(&iYCount, sizeof(UINT), 1, pFile);
+
+	// 타일들의 데이터를 각자 개별로 저장함
+	const vector<CObject*>& vecTile = GetGroupObject(GROUP_TYPE::TILE);
+	for (size_t i = 0; i < vecTile.size(); i++)
+	{
+		((CTile*)vecTile[i])->SaveTile(pFile);
+	}
+
+	fclose(pFile);
+}
+
+void CScene_Tool::LoadTileData()
+{
+	wchar_t szName[256] = {};
+
+	OPENFILENAME ofn = {};
+
+	ofn.lStructSize = sizeof(OPENFILENAME);
+	ofn.hwndOwner = CCore::GetInstance()->GetMainHwnd();
+	ofn.lpstrFile = szName;
+	ofn.nMaxFile = sizeof(szName);
+	ofn.lpstrFilter = L"ALL\0*.*\0Tile\0*.tile\0";
+	ofn.nFilterIndex = 0;
+	ofn.lpstrFileTitle = nullptr;
+	ofn.nMaxFileTitle = 0;
+
+	wstring strTileFolder = CPathMgr::GetInstance()->GetContentPath();
+	strTileFolder += L"tile";
+
+	ofn.lpstrInitialDir = strTileFolder.c_str();
+	ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST;
+
+	// Modal
+	if (GetOpenFileName(&ofn))
+	{
+		wstring strRelativePath = CPathMgr::GetInstance()->GetRelativePath(szName);
+		LoadTile(strRelativePath);
+	}
+}
+
+void ChangeScene(DWORD_PTR, DWORD_PTR)
+{
+	EvChangeScene(SCENE_TYPE::START);
+}
 
 // =======================
 // Title Count Window Proc
@@ -158,7 +266,7 @@ INT_PTR CALLBACK TileCountProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lP
 			CScene_Tool* pToolScene = dynamic_cast<CScene_Tool*>(pCurScene);
 			assert(pToolScene);
 
-			pToolScene->DeleteGroup(GROUP_TYPE::TILE);
+			//pToolScene->DeleteGroup(GROUP_TYPE::TILE); -> CreateTile로 옮김.
 			pToolScene->CreateTile(iXCount, iYCount, 5);
 
 			EndDialog(hDlg, LOWORD(wParam));

@@ -15,6 +15,7 @@ public:
 	void SetName(const wstring& _strName) { m_strName = _strName; }
 	
 	Vec2 GetTileCount() { return m_vTileCount; }
+	void SetTileCount(Vec2 _vCount) { m_vTileCount = _vCount; }
 	
 public:
 	virtual void update();
@@ -37,11 +38,13 @@ public:
 
 	
 	void CreateTile(UINT _iXCount, UINT _iYCount, int _iMaxTileIdx);
+	void LoadTile(const wstring& _strRelativePath);
 
 public:
 	void StoreLoadObj();	// 다음 씬으로 가져갈 obj들 저장
 	void DeleteGroup(GROUP_TYPE _eGroup);		// 특정 그룹의 obj들 삭제
 	void DeleteObjSceneChange();	// 다음 씬 넘어가기전 삭제할 obj들 삭제
+	void ClearDeadObj();	// dead한 object들을 array에서 뺀다.
 	
 	bool LoadStoredObj();	// 이전 씬에서 가져올 obj들 load
 

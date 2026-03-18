@@ -315,6 +315,9 @@
     <ClInclude Include="CGameObject.h">
       <Filter>Engine\04. Object\GameObj</Filter>
     </ClInclude>
+    <ClInclude Include="CImgConvert.h">
+      <Filter>Engine\08. Module</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CCore.cpp">
@@ -454,6 +457,9 @@
     </ClCompile>
     <ClCompile Include="CGameObject.cpp">
       <Filter>Engine\04. Object\GameObj</Filter>
+    </ClCompile>
+    <ClCompile Include="CImgConvert.cpp">
+      <Filter>Engine\08. Module</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

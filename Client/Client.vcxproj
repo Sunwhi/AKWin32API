@@ -167,6 +167,7 @@
     <ClInclude Include="CCore.h" />
     <ClInclude Include="CFixComponent.h" />
     <ClInclude Include="CGameObject.h" />
+    <ClInclude Include="CImgConvert.h" />
     <ClInclude Include="CKeyMgr.h" />
     <ClInclude Include="Client.h" />
     <ClInclude Include="CLifeTime.h" />
@@ -222,6 +223,7 @@
     <ClCompile Include="CCore.cpp" />
     <ClCompile Include="CFixComponent.cpp" />
     <ClCompile Include="CGameObject.cpp" />
+    <ClCompile Include="CImgConvert.cpp" />
     <ClCompile Include="CKeyMgr.cpp" />
     <ClCompile Include="Client.cpp" />
     <ClCompile Include="CLifeTime.cpp" />

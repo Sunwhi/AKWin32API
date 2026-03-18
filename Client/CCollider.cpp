@@ -8,7 +8,6 @@ CCollider::CCollider(CObject* _pOwner, Vec2 _vOffsetPos, Vec2 _vScale)
 	: CComponent(_pOwner), m_vOffsetPos{ _vOffsetPos }, m_vScale{ _vScale },
 	  m_iID{ g_iNextID++ }, m_iColCount{ 0 }
 {
-
 }
 
 CCollider::CCollider(const CCollider& _origin)

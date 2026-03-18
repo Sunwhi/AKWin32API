@@ -5,6 +5,7 @@
 #include "CObject.h"
 #include "CMissileMgr.h"
 #include "CMissile.h"
+#include "CUIMgr.h"
 
 CEventMgr::CEventMgr()
 {
@@ -17,11 +18,14 @@ CEventMgr::~CEventMgr()
 
 void CEventMgr::update()
 {
+	CScene* pCurScene = CSceneMgr::GetInstance()->GetCurScene();
+
 	// =================================================
 	// 이전 프레임에서 등록해둔 Dead Object들을 삭제한다.
 	// =================================================
 	for (size_t i = 0; i < m_vecDead.size(); i++)
 	{
+		pCurScene->ClearDeadObj();
 		delete m_vecDead[i];
 	}
 	m_vecDead.clear();
@@ -33,6 +37,7 @@ void CEventMgr::update()
 	// =================================
 	for (size_t i = 0; i < m_vecPool.size(); i++)
 	{
+		pCurScene->ClearDeadObj();
 		CMissileMgr::GetInstance()->ReturnMissile(m_vecPool[i]->GetID());
 	}
 	m_vecPool.clear();
@@ -92,6 +97,7 @@ void CEventMgr::Execute(const tEvent& _eve)
 		// lParam : Next Scene Type
 		SCENE_TYPE eNext = (SCENE_TYPE)_eve.lParam;
 		CSceneMgr::GetInstance()->ChangeScene(eNext);
+		CUIMgr::GetInstance()->Clear();
 	}
 		break;
 

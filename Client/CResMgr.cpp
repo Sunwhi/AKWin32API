@@ -14,7 +14,7 @@ CResMgr::~CResMgr()
 }
 
 // 원하는 이미지 파일을 Texture 객체로 만들어 가져와 map에 저장한다. 계속해서 재활용
-CTexture* CResMgr::LoadTexture(const wstring& _strKey, const wstring& _strRelativePath)
+CTexture* CResMgr::LoadTexture(const wstring& _strKey, const wstring& _strRelativePath, COLORREF _tTransparentRGB)
 {
 	CTexture* pTex = FindTexture(_strKey);
 
@@ -34,7 +34,7 @@ CTexture* CResMgr::LoadTexture(const wstring& _strKey, const wstring& _strRelati
 	wstring wstrFilePath = CPathMgr::GetInstance()->GetContentPath();
 	wstrFilePath += _strRelativePath;
 
-	pTex->Load(wstrFilePath);
+	pTex->Load(wstrFilePath, _tTransparentRGB);
 	pTex->SetKey(_strKey);
 	pTex->SetRelativePath(_strRelativePath);
 

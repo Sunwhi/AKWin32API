@@ -31,6 +31,10 @@ public:
     }
     
 public:
+    void SaveTile(FILE* _pFile);
+    void LoadTile(FILE* _pFile);
+
+public:
     CTile();
     CTile(const CTile& _other);
     ~CTile();

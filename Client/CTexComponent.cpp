@@ -9,7 +9,7 @@
 CTexComponent::CTexComponent(CObject* _pOwner, const wstring& _strKey, const wstring& _strRelativePath, COLORREF _tTransparentRGB)
 	: m_tTransperantRGB{ _tTransparentRGB }, CRenderComponent(_pOwner)
 {
-	m_pTex = CResMgr::GetInstance()->LoadTexture(_strKey, _strRelativePath);
+	m_pTex = CResMgr::GetInstance()->LoadTexture(_strKey, _strRelativePath, _tTransparentRGB);
 }
 
 CTexComponent::~CTexComponent()
@@ -26,13 +26,29 @@ void CTexComponent::render(HDC _dc)
 
 	Vec2 vRenderPos = CCamera::GetInstance()->GetRenderPos(vPos);
 
-	TransparentBlt(_dc
+	/*TransparentBlt(_dc
 		, (int)(vRenderPos.x - (float)iWidth / 2), (int)(vRenderPos.y - (float)iHeight / 2)
 		, iWidth, iHeight
 		, m_pTex->GetDC()
 		, 0, 0
 		, iWidth, iHeight
-		, m_tTransperantRGB);
+		, m_tTransperantRGB);*/
+
+	BLENDFUNCTION bf = {};
+
+	bf.BlendOp = AC_SRC_OVER;
+	bf.BlendFlags = 0;
+	bf.AlphaFormat = AC_SRC_ALPHA;
+	bf.SourceConstantAlpha = 255;
+
+	AlphaBlend(_dc
+		, (int)(vRenderPos.x - iWidth / 2.f)
+		, (int)(vRenderPos.y - iHeight / 2.f)
+		, iWidth
+		, iHeight
+		, m_pTex->GetDC()
+		, 0, 0, iWidth, iHeight
+		, bf);
 }
 
 CComponent* CTexComponent::Clone()

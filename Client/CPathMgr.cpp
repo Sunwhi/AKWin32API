@@ -3,7 +3,7 @@
 #include "CCore.h"
 
 CPathMgr::CPathMgr()
-	: m_szContentPath{}
+	: m_szContentPath{}, m_szRelativePath{}
 {
 }
 
@@ -27,4 +27,14 @@ void CPathMgr::init()
 	wcscat_s(m_szContentPath, 255, L"\\bin\\content\\");
 
 	//SetWindowText(CCore::GetInstance()->GetMainHwnd(), m_szContentPath);
+}
+
+wstring CPathMgr::GetRelativePath(const wchar_t* _filepath)
+{
+	wstring strFilePath = _filepath;
+	wstring strContentPath = m_szContentPath;
+
+	wstring strRelativePath = strFilePath.substr(strContentPath.length(), strFilePath.length() - strContentPath.length());
+
+	return strRelativePath;
 }

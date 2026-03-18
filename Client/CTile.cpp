@@ -4,6 +4,7 @@
 #include "CCore.h"
 #include "CTexture.h"
 
+
 CTile::CTile()
 	: m_pTileTex{}, m_iTileTexIdx{ 2 }, m_iTileMaxIdx{ 0 }
 {
@@ -57,4 +58,14 @@ void CTile::render(HDC _dc)
 CObject* CTile::CloneObj()
 {
 	return new CTile(*this);
+}
+
+void CTile::SaveTile(FILE* _pFile)
+{
+	fwrite(&m_iTileTexIdx, sizeof(int), 1, _pFile);
+}
+
+void CTile::LoadTile(FILE* _pFile)
+{
+	fread(&m_iTileTexIdx, sizeof(int), 1, _pFile);
 }

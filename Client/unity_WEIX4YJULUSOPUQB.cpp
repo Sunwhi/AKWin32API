@@ -1,4 +1,7 @@
 
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CSelectGDI.cpp"
+
+
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CShootComponent.cpp"
 
 
@@ -30,7 +33,4 @@
 
 
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CSceneMgr.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CScene_Start.cpp"
 

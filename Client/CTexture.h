@@ -10,7 +10,7 @@ private:
     BITMAP      m_bitInfo;
 
 public:
-    void Load(const wstring& _wstrFilePath);
+    void Load(const wstring& _wstrFilePath, COLORREF _tTransparentRGB);
 
     UINT Width() { return m_bitInfo.bmWidth; }
     UINT Height() { return m_bitInfo.bmHeight; }

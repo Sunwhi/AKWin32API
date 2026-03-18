@@ -4,6 +4,9 @@
 class CScene_Tool :
     public CScene
 {
+private:
+    CUI* m_pUI;
+
 public:
     virtual void update() override; 
     virtual void Enter() override;
@@ -11,6 +14,11 @@ public:
 
 public:
     void SetTileIdx();
+
+    void SaveTileData();
+    void SaveTile(const wstring& _strFilePath);
+
+    void LoadTileData();
 
 public:
     CScene_Tool();
