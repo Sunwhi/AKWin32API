@@ -10,11 +10,13 @@
 #include "CEventMgr.h"
 #include "CCamera.h"
 #include "CUIMgr.h"
-//CCore* CCore::g_pInst = nullptr;
+#include "CTexture.h"
+#include "CResMgr.h"
+
 
 CCore::CCore()
 	: m_hWnd{ nullptr }, m_ptResolution({}), m_hDC{ nullptr },
-	  m_hBit{ nullptr }, m_memhDC{ nullptr },
+	  m_pBackBuffTex{ nullptr },
 	  m_arrBrush{}, m_arrPen{}
 {
 }
@@ -22,9 +24,6 @@ CCore::CCore()
 CCore::~CCore()
 {
 	ReleaseDC(m_hWnd, m_hDC);
-
-	DeleteDC(m_memhDC);
-	DeleteObject(m_hBit);
 
 	for (size_t i = 0; i < (UINT)PEN_TYPE::END; i++)
 	{
@@ -47,17 +46,14 @@ HRESULT CCore::Init(HWND _hWnd, POINT _ptResolution)
 	CPathMgr::GetInstance()->init();
 	CTimeMgr::GetInstance()->Init();
 	CKeyMgr::GetInstance()->Init();
+	CCamera::GetInstance()->init();
 	CSceneMgr::GetInstance()->Init();
 	CMissileMgr::GetInstance()->init();
 
-	m_hDC = GetDC(m_hWnd);	// 윈도우의 비트맵을 hDC에 지정
+	m_hDC = GetDC(m_hWnd);
 
-	// 이중 버퍼링 용도의 비트맵과 DC를 만든다.
-	m_hBit = CreateCompatibleBitmap(m_hDC, m_ptResolution.x, m_ptResolution.y);
-	m_memhDC = CreateCompatibleDC(m_hDC);
-
-	HBITMAP hOldBit = (HBITMAP)SelectObject(m_memhDC, m_hBit);
-	DeleteObject(hOldBit);
+	// 이중 버퍼링 용도의 텍스처를 만든다.
+	m_pBackBuffTex = CResMgr::GetInstance()->CreateTexture(L"BackBuffer", (UINT)m_ptResolution.x, (UINT)m_ptResolution.y);
 
 	// 자주 사용하는 브러쉬,펜 생성
 	CreateBrushPen();
@@ -92,13 +88,16 @@ void CCore::progress()
 	// Rendering
 	// ==========
 	// 화면 clear
-	Rectangle(m_memhDC, -1, -1, m_ptResolution.x + 1, m_ptResolution.y + 1);
+	Rectangle(m_pBackBuffTex->GetDC(), -1, -1, m_ptResolution.x + 1, m_ptResolution.y + 1);
 
-	CSceneMgr::GetInstance()->render(m_memhDC);
-	CTimeMgr::GetInstance()->render(m_memhDC);
+	CCamera::GetInstance()->FadeIn(2.f);
+
+	CSceneMgr::GetInstance()->render(m_pBackBuffTex->GetDC());
+	CTimeMgr::GetInstance()->render(m_pBackBuffTex->GetDC());
+	CCamera::GetInstance()->render(m_pBackBuffTex->GetDC());
 
 	BitBlt(m_hDC, 0, 0, m_ptResolution.x, m_ptResolution.y,
-		m_memhDC, 0, 0, SRCCOPY);
+		m_pBackBuffTex->GetDC(), 0, 0, SRCCOPY);
 
 
 

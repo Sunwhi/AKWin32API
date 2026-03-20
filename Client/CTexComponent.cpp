@@ -7,7 +7,7 @@
 #include "CCamera.h"
 
 CTexComponent::CTexComponent(CObject* _pOwner, const wstring& _strKey, const wstring& _strRelativePath, COLORREF _tTransparentRGB)
-	: m_tTransperantRGB{ _tTransparentRGB }, CRenderComponent(_pOwner)
+	: CRenderComponent(_pOwner), m_tTransperantRGB{ _tTransparentRGB }
 {
 	m_pTex = CResMgr::GetInstance()->LoadTexture(_strKey, _strRelativePath, _tTransparentRGB);
 }
@@ -40,6 +40,10 @@ void CTexComponent::render(HDC _dc)
 	bf.BlendFlags = 0;
 	bf.AlphaFormat = AC_SRC_ALPHA;
 	bf.SourceConstantAlpha = 255;
+	if (m_pOwner->GetName() == L"Player")
+	{
+		bf.SourceConstantAlpha = 127;
+	}
 
 	AlphaBlend(_dc
 		, (int)(vRenderPos.x - iWidth / 2.f)

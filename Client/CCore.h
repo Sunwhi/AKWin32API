@@ -4,21 +4,22 @@
 // 객체의 생성을 1개로 제한
 // 어디든 쉽게 접근 가능
 
-
+class CTexture;
 class CCore
 {
 	SINGLE(CCore);
 
-	HWND	m_hWnd;			// 메인 윈도우 핸들
-	POINT	m_ptResolution;	// 메인 윈도우 해상도
-	HDC		m_hDC;			// 메인 윈도우에 Draw할 DC
+	HWND		m_hWnd;			// 메인 윈도우 핸들
+	POINT		m_ptResolution;	// 메인 윈도우 해상도
+	HDC			m_hDC;			// 메인 윈도우에 Draw할 DC
 
-	HBITMAP m_hBit;
-	HDC		m_memhDC;
+	//HBITMAP	m_hBit;
+	//HDC		m_memhDC;
+	CTexture*	m_pBackBuffTex; // 백버퍼 텍스처
 
 	// 자주 사용하는 GDI Object
-	HBRUSH	m_arrBrush[(UINT)BRUSH_TYPE::END];
-	HPEN	m_arrPen[(UINT)PEN_TYPE::END];
+	HBRUSH		m_arrBrush[(UINT)BRUSH_TYPE::END];
+	HPEN		m_arrPen[(UINT)PEN_TYPE::END];
 	
 private:
 	void CreateBrushPen();
@@ -37,6 +38,4 @@ public:
 
 private:
 	void update();
-	//void render();
-
 };

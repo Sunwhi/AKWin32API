@@ -1,4 +1,7 @@
 
+#include "C:\Users\sunwh\Documents\AKWin32API\Client\CScene_Start.cpp"
+
+
 #include "C:\Users\sunwh\Documents\AKWin32API\Client\CSpawnComponent.cpp"
 
 
@@ -30,7 +33,4 @@
 
 
 #include "C:\Users\sunwh\Documents\AKWin32API\Client\CUIMgr.cpp"
-
-
-#include "C:\Users\sunwh\Documents\AKWin32API\Client\Dummy_CUIMgr.cpp"
 

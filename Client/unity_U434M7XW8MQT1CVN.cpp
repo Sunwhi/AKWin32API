@@ -32,5 +32,5 @@
 #include "C:\Users\sunwh\Documents\AKWin32API\Client\CGameObject.cpp"
 
 
-#include "C:\Users\sunwh\Documents\AKWin32API\Client\CKeyMgr.cpp"
+#include "C:\Users\sunwh\Documents\AKWin32API\Client\CImgConvert.cpp"
 

@@ -27,6 +27,7 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	: CObject(_vPos, _vScale)
 {
 	DontDestroyOnLoad();
+	SetName(L"Player");
 	AddComponent(new CTexComponent(this, L"PlayerTex", L"texture\\naruto.bmp", RGB(144, 176, 216)));
 	AddComponent(new CSpreadShoot(this, GROUP_TYPE::P_MISSILE, 1, 0.f, 400.f));
 	AddComponent(new CPlayerController(this, 200.f));

@@ -23,11 +23,11 @@ CTexture* CResMgr::LoadTexture(const wstring& _strKey, const wstring& _strRelati
 		return pTex;
 	}
 
-	auto iter = m_mapTex.find(_strKey);
-	if (iter != m_mapTex.end())
-	{
-		return (CTexture*)m_mapTex[_strKey];
-	}
+	//auto iter = m_mapTex.find(_strKey);
+	//if (iter != m_mapTex.end())
+	//{
+	//	return (CTexture*)m_mapTex[_strKey];
+	//}
 
 	pTex = new CTexture;
 
@@ -53,4 +53,23 @@ CTexture* CResMgr::FindTexture(const wstring& _strKey)
 		return (CTexture*)iter->second;
 	else
 		return nullptr;
+}
+
+CTexture* CResMgr::CreateTexture(const wstring& _strKey, UINT iWidth, UINT iHeight)
+{
+	CTexture* pTex = FindTexture(_strKey);
+
+	if (pTex != nullptr)
+	{
+		return pTex;
+	}
+
+	pTex = new CTexture;
+
+	pTex->Create(iWidth, iHeight);
+	pTex->SetKey(_strKey);
+
+	m_mapTex.insert(make_pair(_strKey, pTex));
+
+	return pTex;
 }

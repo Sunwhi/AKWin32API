@@ -82,4 +82,15 @@ void CTexture::Load(const wstring& _wstrFilePath, COLORREF _tTransparentRGB)
 	// 최종 완성된 32비트 비트맵의 정보를 멤버 변수에 저장
 	GetObject(m_hBit, sizeof(BITMAP), &m_bitInfo);
 }
+
+void CTexture::Create(UINT _iWidth, UINT _iHeight)
+{
+	HDC hMainDC = CCore::GetInstance()->GetMainDC();
+
+	m_hBit = CreateCompatibleBitmap(hMainDC, _iWidth, _iHeight);
+	m_dc = CreateCompatibleDC(hMainDC);
+
+	HBITMAP hOldBit = (HBITMAP)SelectObject(m_dc, m_hBit);
+	DeleteObject(hOldBit);
+}
 //RGB(144, 176, 216)
