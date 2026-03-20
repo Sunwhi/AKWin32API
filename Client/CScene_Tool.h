@@ -1,6 +1,7 @@
 #pragma once
-#include "CScene.h"
+#include "CScene_Tool.h"
 
+class CUI;
 class CScene_Tool :
     public CScene
 {

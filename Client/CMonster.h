@@ -1,12 +1,13 @@
 #pragma once
 #include "CObject.h"
 
+class AI;
 class CCollider;
 class CMonster :
     public CObject
 {
 private:
-    int m_iHp = 5;
+    int     m_iHp = 5;
 
 public:
     virtual void OnCollisionEnter(CCollider* _pOther) override;

@@ -1,11 +1,5 @@
 
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CScene_Start.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CSpawnComponent.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CSpreadShoot.cpp"
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CState.cpp"
 
 
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CTexComponent.cpp"

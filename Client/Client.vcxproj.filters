@@ -158,6 +158,15 @@
     <Filter Include="Engine\04. Object\GameObj">
       <UniqueIdentifier>{c3320cbf-2e35-4f5e-9599-2f05828002d8}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Engine\07. Component\AI">
+      <UniqueIdentifier>{4b0ef8de-a1c3-41ac-b859-efb817057802}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component\AI\State">
+      <UniqueIdentifier>{2ad8690c-6834-45f4-b0d7-2b7d1b7d58b4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component\AI\State\Idle">
+      <UniqueIdentifier>{c69cdca5-3e52-4f0e-bc95-f464e30f01c0}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CCore.h">
@@ -315,8 +324,14 @@
     <ClInclude Include="CGameObject.h">
       <Filter>Engine\04. Object\GameObj</Filter>
     </ClInclude>
-    <ClInclude Include="CImgConvert.h">
-      <Filter>Engine\08. Module</Filter>
+    <ClInclude Include="CAIComponent.h">
+      <Filter>Engine\07. Component\AI</Filter>
+    </ClInclude>
+    <ClInclude Include="CState.h">
+      <Filter>Engine\07. Component\AI\State</Filter>
+    </ClInclude>
+    <ClInclude Include="CIdleState.h">
+      <Filter>Engine\07. Component\AI\State\Idle</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -458,8 +473,14 @@
     <ClCompile Include="CGameObject.cpp">
       <Filter>Engine\04. Object\GameObj</Filter>
     </ClCompile>
-    <ClCompile Include="CImgConvert.cpp">
-      <Filter>Engine\08. Module</Filter>
+    <ClCompile Include="CAIComponent.cpp">
+      <Filter>Engine\07. Component\AI</Filter>
+    </ClCompile>
+    <ClCompile Include="CState.cpp">
+      <Filter>Engine\07. Component\AI\State</Filter>
+    </ClCompile>
+    <ClCompile Include="CIdleState.cpp">
+      <Filter>Engine\07. Component\AI\State\Idle</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

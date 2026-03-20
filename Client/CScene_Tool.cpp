@@ -32,7 +32,7 @@ void CScene_Tool::Enter()
 
 	CUI* pPanelUI = new CPanelUI(false);
 	pPanelUI->SetPos(Vec2(960.f, 0.f));
-	pPanelUI->SetScale(Vec2(320.f, 500.f));
+	pPanelUI->SetScale(Vec2(320.f, 300.f));
 	pPanelUI->SetName(L"Panel");
 	EvCreateObject(pPanelUI, GROUP_TYPE::UI);
 

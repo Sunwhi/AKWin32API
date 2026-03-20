@@ -42,6 +42,14 @@ HRESULT CCore::Init(HWND _hWnd, POINT _ptResolution)
 	AdjustWindowRect(&rt, WS_OVERLAPPEDWINDOW, true);
 	SetWindowPos(m_hWnd, nullptr, 300, 300, rt.right - rt.left, rt.bottom - rt.top, 0);
 
+	m_hDC = GetDC(m_hWnd);
+
+	// 이중 버퍼링 용도의 텍스처를 만든다.
+	m_pBackBuffTex = CResMgr::GetInstance()->CreateTexture(L"BackBuffer", (UINT)m_ptResolution.x, (UINT)m_ptResolution.y);
+
+	// 자주 사용하는 브러쉬,펜 생성
+	CreateBrushPen();
+
 	// Manager 초기화
 	CPathMgr::GetInstance()->init();
 	CTimeMgr::GetInstance()->Init();
@@ -50,13 +58,6 @@ HRESULT CCore::Init(HWND _hWnd, POINT _ptResolution)
 	CSceneMgr::GetInstance()->Init();
 	CMissileMgr::GetInstance()->init();
 
-	m_hDC = GetDC(m_hWnd);
-
-	// 이중 버퍼링 용도의 텍스처를 만든다.
-	m_pBackBuffTex = CResMgr::GetInstance()->CreateTexture(L"BackBuffer", (UINT)m_ptResolution.x, (UINT)m_ptResolution.y);
-
-	// 자주 사용하는 브러쉬,펜 생성
-	CreateBrushPen();
 
 	return S_OK;
 }
@@ -89,8 +90,6 @@ void CCore::progress()
 	// ==========
 	// 화면 clear
 	Rectangle(m_pBackBuffTex->GetDC(), -1, -1, m_ptResolution.x + 1, m_ptResolution.y + 1);
-
-	CCamera::GetInstance()->FadeIn(2.f);
 
 	CSceneMgr::GetInstance()->render(m_pBackBuffTex->GetDC());
 	CTimeMgr::GetInstance()->render(m_pBackBuffTex->GetDC());

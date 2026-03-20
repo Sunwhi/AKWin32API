@@ -13,6 +13,7 @@
 #include "CLifeTime.h"
 #include "CCollider.h"
 #include "CFixComponent.h"
+#include "CAIComponent.h"
 
 CMonster* CMonsterFactory::CreateMonster(MON_TYPE _eType, Vec2 _vPos, Vec2 _vScale, Vec2 _vCenterPos)
 {
@@ -25,6 +26,7 @@ CMonster* CMonsterFactory::CreateMonster(MON_TYPE _eType, Vec2 _vPos, Vec2 _vSca
 	{
 		pMon->AddComponent(new CFixComponent(pMon, 0.f, 0.f));
 		pMon->AddComponent(new CTexComponent(pMon, L"WaveMonster", L"texture\\sasukemon.bmp", RGB(32, 168, 48)));
+		pMon->AddComponent(new CAIComponent(pMon));
 		break;
 	}
 	case MON_TYPE::LR:

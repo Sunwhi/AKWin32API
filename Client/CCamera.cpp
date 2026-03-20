@@ -11,9 +11,7 @@ CCamera::CCamera()
 	: m_vLookAt{}, m_vCurLookAt{}, m_vPrevLookAt{},
 	m_pTargetObj{}, m_vDiff{}, m_fMoveDIst{ 0 }, m_fMoveAccTime{ 0 },
 	m_fTime{ 1.f }, m_fSpeed{ 0 }, m_fStartSpeed{ 0 },
-	m_eCamEffect{ CAM_EFFECT::NONE }, m_pVeilTex{ nullptr }
-	, m_fEffectAccTime{ 0 }, m_fAlpha{ 0 }, m_fEffectDuration{ 0 },
-	m_fEffectSpeed{ 0 }
+	m_pVeilTex{ nullptr }
 {
 
 }
@@ -47,39 +45,62 @@ void CCamera::update()
 
 void CCamera::render(HDC _dc)
 {
-	Vec2 vResolution = CCore::GetInstance()->GetResolution();
+	if (m_listCamEffect.empty())
+		return;
+
+	tCamEffect& tEffect = m_listCamEffect.front();
+
+
+	float fRatio = 0.f;
+	float fAlpha = 255.f;
+
+	tEffect.fAccTime += fDT;
+	fRatio = tEffect.fAccTime / tEffect.fDuration;
+
+	if (fRatio < 0.f)
+		fRatio = 0.f;
+	if (fRatio > 1.f)
+		fRatio = 1.f;
+
+	if (tEffect.eCamEffect == CAM_EFFECT::FADE_IN)
+	{
+		fAlpha = 255.f * (1 - fRatio);
+	}
+
+	if (tEffect.eCamEffect == CAM_EFFECT::FADE_OUT)
+	{
+		fAlpha = 255.f * fRatio;
+	}
+
 
 	BLENDFUNCTION bf = {};
 
 	bf.BlendOp = AC_SRC_OVER;
 	bf.BlendFlags = 0;
-	bf.AlphaFormat = AC_SRC_ALPHA;
-	//bf.SourceConstantAlpha = 255;
-
-	m_fEffectAccTime += fDT;
-	if (m_fEffectAccTime < m_fEffectDuration)
-	{
-		if (m_eCamEffect == CAM_EFFECT::FADE_IN)
-		{
-			m_fAlpha -= m_fEffectSpeed * fDT;
-		}
-	}
-	
-	bf.SourceConstantAlpha = m_fAlpha;
+	bf.AlphaFormat = 0;
+	bf.SourceConstantAlpha = (int)fAlpha;
 
 	AlphaBlend(_dc
 		, 0, 0
-		, vResolution.x
-		, vResolution.y
+		, m_pVeilTex->Width()
+		, m_pVeilTex->Height()
 		, m_pVeilTex->GetDC()
-		, 0, 0, vResolution.x, vResolution.y
+		, 0, 0
+		, m_pVeilTex->Width()
+		, m_pVeilTex->Height()
 		, bf);
+
+
+	if (tEffect.fDuration < tEffect.fAccTime)
+	{
+		m_listCamEffect.pop_front();
+		return;
+	}
 }
 
 void CCamera::CalDiff()
 {
-
-	//Vec2 vLookDir = m_vLookAt - m_vPrevLookAt;
+	// Vec2 vLookDir = m_vLookAt - m_vPrevLookAt;
 	// m_vLookAt이 바뀌었을 때만 이동 수행
 	if (m_vLookAt != m_vCurLookAt)
 	{

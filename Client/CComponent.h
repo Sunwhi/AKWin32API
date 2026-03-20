@@ -22,7 +22,6 @@ public:
 	virtual CComponent* Clone() = 0;
 
 public:
-	CComponent();
 	CComponent(CObject* _pOwner);
 	virtual ~CComponent() {}
 };

@@ -1,4 +1,7 @@
 
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\AI.cpp"
+
+
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CAnimation.cpp"
 
 
@@ -24,13 +27,4 @@
 
 
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CCore.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CFixComponent.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CGameObject.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CImgConvert.cpp"
 

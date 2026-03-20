@@ -1,4 +1,13 @@
 
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CFixComponent.cpp"
+
+
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CGameObject.cpp"
+
+
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CIdleState.cpp"
+
+
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CKeyMgr.cpp"
 
 
@@ -18,19 +27,4 @@
 
 
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CMonsterFactory.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\COutOfBound.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CPanelUI.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CPlayer.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CPlayerController.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CScene_Tool.cpp"
 

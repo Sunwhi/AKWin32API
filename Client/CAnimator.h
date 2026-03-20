@@ -26,7 +26,6 @@ public:
     virtual CComponent* Clone() override;
 
 public:
-    CAnimator();
     CAnimator(CObject* _pOwner);
     CAnimator(const CAnimator& _other);
     ~CAnimator();

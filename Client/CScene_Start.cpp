@@ -91,6 +91,10 @@ void CScene_Start::Enter()
 	CCamera::GetInstance()->SetLookAt(vInitLook);
 	CCamera::GetInstance()->SetCurLookAt(vInitLook);
 	CCamera::GetInstance()->SetPrevLookAt(vInitLook);
+
+	CCamera::GetInstance()->FadeIn(1.f);
+	CCamera::GetInstance()->FadeOut(1.f);
+	CCamera::GetInstance()->FadeIn(1.f);
 }
 
 void CScene_Start::Exit()

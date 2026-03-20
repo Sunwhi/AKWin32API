@@ -6,6 +6,7 @@
 #include "CTile.h"
 #include "CResMgr.h"
 #include "CPathMgr.h"
+#include "CCore.h"
 
 CScene::CScene()
 	:	m_vTileCount{}
@@ -62,6 +63,12 @@ void CScene::render(HDC _dc)
 {
 	for (UINT i = 0; i < (UINT)GROUP_TYPE::END; i++)
 	{
+		if (i == (UINT)GROUP_TYPE::TILE)
+		{
+			render_tile(_dc);
+			continue;
+		}
+
 		vector<CObject*>& vec = m_arrObj[i];
 		for (int j = 0; j < vec.size(); j++)
 		{
@@ -69,6 +76,46 @@ void CScene::render(HDC _dc)
 			{
 				vec[j]->render(_dc);
 			}
+		}
+	}
+}
+
+void CScene::render_tile(HDC _dc)
+{
+	const vector<CObject*>& vecTile = GetGroupObject(GROUP_TYPE::TILE);
+	if (vecTile.empty())
+		return;
+
+	Vec2 vCamPos = CCamera::GetInstance()->GetCurLookAt();
+	Vec2 vResolution = CCore::GetInstance()->GetResolution();
+
+	Vec2 vCamLT = vCamPos - vResolution / 2;
+
+	int iRowCount = (int)vResolution.x / TILE_SIZE + 1;	// 화면 안에 담기는 타일 row 개수
+	int iColCount = (int)vResolution.y / TILE_SIZE + 2;	// 화면 안에 담기는 타일 column 개수
+	
+	// 카메라 좌상단 타일 인덱스
+	int iLTRow = (int)vCamLT.x / TILE_SIZE;	
+	int iLTCol = (int)vCamLT.y / TILE_SIZE;	
+
+	Vec2 vTileCount = GetTileCount();
+
+	int iTileIdx = iLTCol * (int)vTileCount.x + iLTRow;
+
+	for (int iCurCol = iLTCol; iCurCol < iLTCol + iColCount; iCurCol++)
+	{
+		for (int iCurRow = iLTRow; iCurRow < iLTRow + iRowCount; iCurRow++)
+		{
+
+			iTileIdx = iCurCol * (int)vTileCount.x + iCurRow;
+
+			// 100 x 100 바깥 예외처리
+			if (iCurCol < 0 || iCurRow < 0 ||
+				iCurCol >= vTileCount.y || iCurRow >= vTileCount.x)
+				continue;
+
+			vecTile[iTileIdx]->render(_dc);
+
 		}
 	}
 }

@@ -13,14 +13,9 @@
 #include "CComponent.h"
 
 CMonster::CMonster(Vec2 _vPos, Vec2 _vScale)
-	: CObject(_vPos,_vScale)
+	: CObject(_vPos, _vScale)
 {
 }
-
-//CMonster::CMonster(const CMonster& _other)
-//	: CObject(_other)
-//{
-//}
 
 CMonster::~CMonster()
 {

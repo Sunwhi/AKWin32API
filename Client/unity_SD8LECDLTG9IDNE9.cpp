@@ -1,19 +1,4 @@
 
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CSelectGDI.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CShootComponent.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CMonster.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CMovementComponent.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CObject.cpp"
-
-
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CPathMgr.cpp"
 
 
@@ -33,4 +18,13 @@
 
 
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CSceneMgr.cpp"
+
+
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CScene_Start.cpp"
+
+
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CSpawnComponent.cpp"
+
+
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CSpreadShoot.cpp"
 

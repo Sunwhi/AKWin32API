@@ -3,11 +3,6 @@
 #include "CObject.h"
 #include "CAnimation.h"
 
-CAnimator::CAnimator()
-	: m_mapAnim{}, m_pCurAnim{}, m_bRepeat{false}
-{
-
-}
 
 CAnimator::~CAnimator()
 {
@@ -20,6 +15,7 @@ CAnimator::CAnimator(CObject* _pOwner)
 }
 
 CAnimator::CAnimator(const CAnimator& _other)
+	:CComponent(_other.m_pOwner)
 {
 	m_mapAnim = _other.m_mapAnim;
 
