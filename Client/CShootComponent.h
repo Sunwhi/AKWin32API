@@ -11,7 +11,7 @@ public:
 	virtual void CreateMissile() = 0;
 
 public:
-	CShootComponent(CObject* _pOwner);
+	CShootComponent(CObject* _pOwner, COMP_TYPE _eType);
 	virtual ~CShootComponent();
 };
 

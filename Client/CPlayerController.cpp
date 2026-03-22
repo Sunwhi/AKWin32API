@@ -27,7 +27,7 @@ void CPlayerController::update()
 	}
 	if (KEY_TAP(KEY::SPACE))
 	{
-		CSpreadShoot* pSS = m_pOwner->GetComponent<CSpreadShoot>();
+		CSpreadShoot* pSS = (CSpreadShoot*)m_pOwner->GetComponent(COMP_TYPE::SHOOT);
 		if (pSS != nullptr)
 		{
 			pSS->CreateMissile();
@@ -42,8 +42,8 @@ CComponent* CPlayerController::Clone()
 	return new CPlayerController(*this);
 }
 
-CPlayerController::CPlayerController(CObject* _pOwner, float _fSpeed)
-	: CComponent(_pOwner), m_fSpeed{ _fSpeed }
+CPlayerController::CPlayerController(CObject* _pOwner, COMP_TYPE _eType, float _fSpeed)
+	: CComponent(_pOwner, _eType), m_fSpeed{ _fSpeed }
 {
 
 }

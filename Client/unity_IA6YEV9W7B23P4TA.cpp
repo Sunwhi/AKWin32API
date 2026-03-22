@@ -28,3 +28,6 @@
 
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CMonsterFactory.cpp"
 
+
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\COutOfBound.cpp"
+

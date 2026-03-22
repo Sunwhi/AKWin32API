@@ -52,6 +52,8 @@ void CScene_Start::update()
 
 void CScene_Start::Enter()
 {
+	CCore::GetInstance()->DivideMenu();
+
 	if (!LoadStoredObj())
 	{
 		// Player Object Ãß°¡

@@ -36,7 +36,7 @@ public:
 	void OnCollisionExit(CCollider* _pOther);   // 막 충돌이 끝났을 때 호출하는 함수
 
 public:
-    CCollider(CObject* _pOwner, Vec2 _vOffsetPos, Vec2 _vScale);
+    CCollider(CObject* _pOwner,Vec2 _vOffsetPos, Vec2 _vScale);
     CCollider(const CCollider& _origin);
     ~CCollider();
 };

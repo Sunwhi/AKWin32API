@@ -17,7 +17,7 @@ CComponent* COutOfBound::Clone()
 }
 
 COutOfBound::COutOfBound(CObject* _pOwner, POINT _pResolution)
-	: CComponent(_pOwner), m_pResolution{ _pResolution }
+	: CDeleteComp(_pOwner, COMP_TYPE::DELETE_TYPE), m_pResolution{ _pResolution }
 {
 }
 

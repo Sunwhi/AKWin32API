@@ -14,7 +14,7 @@ void CLifeTime::update()
 }
 
 CLifeTime::CLifeTime(CObject* _pOwner, float _fLifeTime)
-	: CComponent(_pOwner), m_fLifeTime{ _fLifeTime }, m_fElapsedTime{ 0 }
+	: CDeleteComp(_pOwner, COMP_TYPE::DELETE_TYPE), m_fLifeTime{ _fLifeTime }, m_fElapsedTime{ 0 }
 {
 }
 

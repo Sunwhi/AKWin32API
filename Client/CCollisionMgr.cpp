@@ -42,7 +42,7 @@ void CCollisionMgr::CollisionGroupUpdate(GROUP_TYPE _eLeft, GROUP_TYPE _eRight)
 	for (size_t i = 0; i < vecLeft.size(); i++)
 	{
 
-		CCollider* pLCollider = vecLeft[i]->GetComponent<CCollider>();
+		CCollider* pLCollider = (CCollider*)vecLeft[i]->GetComponent(COMP_TYPE::COLLIDER);
 
 		// 충돌체를 보유하지 않으면 패스
 		if (pLCollider == nullptr)
@@ -53,7 +53,7 @@ void CCollisionMgr::CollisionGroupUpdate(GROUP_TYPE _eLeft, GROUP_TYPE _eRight)
 		for (size_t j = 0; j < vecRight.size(); j++)
 		{
 
-			CCollider* pRCollider = vecRight[j]->GetComponent<CCollider>();
+			CCollider* pRCollider = (CCollider*)vecRight[j]->GetComponent(COMP_TYPE::COLLIDER);
 
 			// 충돌체를 보유하지 않거나 자기 자신과 충돌인 경우
 			// 충돌체가 같은 경우 (X) / 자기 자신과 충돌인 경우 (O) 주석은 이해하기 쉽게

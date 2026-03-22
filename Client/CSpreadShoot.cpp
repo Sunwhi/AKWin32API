@@ -9,9 +9,10 @@
 #include "CObject.h"
 #include "CEventMgr.h"
 #include "CComponent.h"
+#include "CStatComponent.h"
 
 CSpreadShoot::CSpreadShoot(CObject* _pOwner, GROUP_TYPE _eGroup, int _iMissileCount, float _fTheta, float _fSpeed)
-	: CShootComponent(_pOwner),
+	: CShootComponent(_pOwner, COMP_TYPE::SHOOT),
 	  m_iMissileCount{ _iMissileCount },
 	  m_fTheta{ _fTheta },
 	  m_fSpeed{ _fSpeed },
@@ -51,7 +52,8 @@ void CSpreadShoot::CreateMissile()
 	{
 		fFinalTheta = fStartTheta + (m_fTheta * i);
 		CMissile* missile = CMissileMgr::GetInstance()->GetMissile();
-		missile->init(m_eMissileGroup, m_pOwner->GetPos() + m_pOwner->GetScale() / 2, Vec2(15.f,15.f), fFinalTheta, Vec2(), m_fSpeed);
+		missile->init(m_eMissileGroup, ((CStatComponent*)m_pOwner->GetComponent(COMP_TYPE::STAT))->GetStat().fAtt,
+			m_pOwner->GetPos() + m_pOwner->GetScale() / 2, Vec2(15.f, 15.f), fFinalTheta, Vec2(), m_fSpeed);
 
 		EvCreateObject(missile, m_eMissileGroup);
 	}

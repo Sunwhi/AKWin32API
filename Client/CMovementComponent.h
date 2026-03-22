@@ -11,7 +11,7 @@ protected:
 	float		m_fDir;
 
 public:
-	CMovementComponent(CObject* _pOwner, float _fSpeed, float _fDir);
+	CMovementComponent(CObject* _pOwner, COMP_TYPE _eType, float _fSpeed, float _fDir);
 	virtual ~CMovementComponent();
 };
 

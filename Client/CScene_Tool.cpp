@@ -28,6 +28,8 @@ void ChangeScene(DWORD_PTR, DWORD_PTR);
 
 void CScene_Tool::Enter()
 {
+	CCore::GetInstance()->DockMenu();
+
 	CreateTile(5, 5, 5);
 
 	CUI* pPanelUI = new CPanelUI(false);
@@ -74,6 +76,8 @@ void CScene_Tool::Exit()
 	StoreLoadObj();
 	DeleteObjSceneChange();
 	CCollisionMgr::GetInstance()->Reset();
+
+	CCore::GetInstance()->DivideMenu();
 }
 
 void CScene_Tool::update()

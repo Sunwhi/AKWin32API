@@ -7,7 +7,7 @@
 #include "CCamera.h"
 
 CTexComponent::CTexComponent(CObject* _pOwner, const wstring& _strKey, const wstring& _strRelativePath, COLORREF _tTransparentRGB)
-	: CRenderComponent(_pOwner), m_tTransperantRGB{ _tTransparentRGB }
+	: CRenderComponent(_pOwner, COMP_TYPE::RENDER), m_tTransperantRGB{ _tTransparentRGB }
 {
 	m_pTex = CResMgr::GetInstance()->LoadTexture(_strKey, _strRelativePath, _tTransparentRGB);
 }

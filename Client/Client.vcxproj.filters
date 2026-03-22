@@ -167,6 +167,15 @@
     <Filter Include="Engine\07. Component\AI\State\Idle">
       <UniqueIdentifier>{c69cdca5-3e52-4f0e-bc95-f464e30f01c0}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Engine\07. Component\AI\State\Trace">
+      <UniqueIdentifier>{d46d7385-b2f5-4320-875d-efcb3b64e653}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component\Stat">
+      <UniqueIdentifier>{dfc0982b-6b9a-4837-a64d-81854eb17083}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component\Monster\Delete\Interface">
+      <UniqueIdentifier>{ff55247e-debf-4f6e-83cd-a42973e6b8a0}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CCore.h">
@@ -333,6 +342,15 @@
     <ClInclude Include="CIdleState.h">
       <Filter>Engine\07. Component\AI\State\Idle</Filter>
     </ClInclude>
+    <ClInclude Include="CStatComponent.h">
+      <Filter>Engine\07. Component\Stat</Filter>
+    </ClInclude>
+    <ClInclude Include="CDeleteComp.h">
+      <Filter>Engine\07. Component\Monster\Delete\Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="CTraceState.h">
+      <Filter>Engine\07. Component\AI\State\Trace</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CCore.cpp">
@@ -481,6 +499,15 @@
     </ClCompile>
     <ClCompile Include="CIdleState.cpp">
       <Filter>Engine\07. Component\AI\State\Idle</Filter>
+    </ClCompile>
+    <ClCompile Include="CStatComponent.cpp">
+      <Filter>Engine\07. Component\Stat</Filter>
+    </ClCompile>
+    <ClCompile Include="CDeleteComp.cpp">
+      <Filter>Engine\07. Component\Monster\Delete\Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="CTraceState.cpp">
+      <Filter>Engine\07. Component\AI\State\Trace</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

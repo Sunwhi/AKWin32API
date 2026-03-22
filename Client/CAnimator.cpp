@@ -10,12 +10,12 @@ CAnimator::~CAnimator()
 }
 
 CAnimator::CAnimator(CObject* _pOwner)
-	: CComponent(_pOwner), m_mapAnim{}, m_pCurAnim{}, m_bRepeat{ false }
+	: CComponent(_pOwner, COMP_TYPE::RENDER), m_mapAnim{}, m_pCurAnim{}, m_bRepeat{ false }
 {
 }
 
 CAnimator::CAnimator(const CAnimator& _other)
-	:CComponent(_other.m_pOwner)
+	:CComponent(_other.m_pOwner, COMP_TYPE::RENDER)
 {
 	m_mapAnim = _other.m_mapAnim;
 

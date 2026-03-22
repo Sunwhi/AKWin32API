@@ -8,12 +8,17 @@ class CAIComponent
 {
 private:
 	map<MON_STATE, CState*>		m_mapState;
-	MON_STATE					m_eCurState;
+	CState*						m_pCurState;
 
 public:
 	void update();
-
 	virtual CComponent* Clone() override;
+
+public:
+	void AddState(CState* _pState);
+	CState* GetState(MON_STATE _eState);
+
+	void SetCurState(MON_STATE _eState);
 
 public:
 	CAIComponent(CObject* _pOwner);

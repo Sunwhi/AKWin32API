@@ -7,7 +7,7 @@ class CRenderComponent
 {
 
 public:
-	CRenderComponent(CObject* _pOwner);
+	CRenderComponent(CObject* _pOwner, COMP_TYPE _eType);
 	virtual ~CRenderComponent();
 };
 

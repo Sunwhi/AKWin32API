@@ -4,7 +4,7 @@
 #include "CMonster.h"
 
 CWaveComponent::CWaveComponent(CObject* _pOwner, Vec2 _vCenterPos, float _fAmplitude, float _fSpeed, float _fDir)
-	: CMovementComponent(_pOwner, _fSpeed, _fDir),
+	: CMovementComponent(_pOwner, COMP_TYPE::MOVEMENT, _fSpeed, _fDir),
 	  m_fAmplitude{ _fAmplitude },
 	  m_vCenterPos{ _vCenterPos }
 {

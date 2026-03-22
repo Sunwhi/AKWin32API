@@ -14,6 +14,6 @@ public:
 	virtual CComponent* Clone() override;
 
 public:
-	CPlayerController(CObject* _pOwner, float _fSpeed);
+	CPlayerController(CObject* _pOwner, COMP_TYPE _eType, float _fSpeed);
 };
 

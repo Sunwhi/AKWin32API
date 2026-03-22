@@ -6,9 +6,8 @@ class CComponent;
 class CCollider;
 class CObject
 {
-
 private:
-	vector<CComponent*> m_vecComponent;
+	vector<CComponent*> m_arrComp[(UINT)COMP_TYPE::END];
 
 private:
 	Vec2		m_vPos;
@@ -24,18 +23,16 @@ private:
 public:
 	void AddComponent(CComponent* _pComponent);
 
-	template<typename T>
-	T* GetComponent()
+	// COMP_TYPE에 컴포넌트가 하나만 있을 때
+	const CComponent* GetComponent(COMP_TYPE _eType)
 	{
-		for (size_t i = 0; i < m_vecComponent.size(); i++)
-		{
-			CComponent* pBase = m_vecComponent[i];
-			T* pComponent = dynamic_cast<T*>(pBase);
-			if (pComponent != nullptr)
-				return pComponent;
-		}
+		vector<CComponent*> vecComp = m_arrComp[(UINT)_eType];
+		if (vecComp.empty()) return nullptr;
+		if (vecComp.size() == 1) return vecComp[0];
 		return nullptr;
 	}
+
+	vector<CComponent*>& GetComponentVec(COMP_TYPE _eType) { return m_arrComp[(UINT)_eType]; }
 
 public:
 	void SetPos(Vec2 _vPos) { m_vPos = _vPos; }
@@ -56,7 +53,6 @@ public:
 	void DontDestroyOnLoad() { m_bPersistent = true; }
 	bool IsPersistent() { return m_bPersistent; }
 
-	vector<CComponent*>& GetComponentVec() { return m_vecComponent; }
 	void OnSceneEnter();	// 새로운 씬 들어갈때 모든 컴포넌트 OnSceneEnter 호출
 
 private:

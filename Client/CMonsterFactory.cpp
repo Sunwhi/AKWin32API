@@ -14,6 +14,9 @@
 #include "CCollider.h"
 #include "CFixComponent.h"
 #include "CAIComponent.h"
+#include "CIdleState.h"
+#include "CTraceState.h"
+#include "CStatComponent.h"
 
 CMonster* CMonsterFactory::CreateMonster(MON_TYPE _eType, Vec2 _vPos, Vec2 _vScale, Vec2 _vCenterPos)
 {
@@ -26,7 +29,22 @@ CMonster* CMonsterFactory::CreateMonster(MON_TYPE _eType, Vec2 _vPos, Vec2 _vSca
 	{
 		pMon->AddComponent(new CFixComponent(pMon, 0.f, 0.f));
 		pMon->AddComponent(new CTexComponent(pMon, L"WaveMonster", L"texture\\sasukemon.bmp", RGB(32, 168, 48)));
-		pMon->AddComponent(new CAIComponent(pMon));
+		
+		CAIComponent* pAI = new CAIComponent(pMon);
+		pAI->AddState(new CIdleState);
+		pAI->AddState(new CTraceState);
+		pAI->SetCurState(MON_STATE::IDLE);
+		pMon->AddComponent(pAI);
+
+		CStatComponent* pStat = new CStatComponent(pMon);
+		tStatInfo info = {};
+		info.fMaxHP = 10.f;
+		info.fCurHP = 10.f;
+		info.fAtt = 2.f;
+		info.fRecogRange = 200.f;
+		info.fAttRange = 10.f;
+		pStat->SetStat(info);
+		pMon->AddComponent(pStat);
 		break;
 	}
 	case MON_TYPE::LR:
@@ -35,6 +53,15 @@ CMonster* CMonsterFactory::CreateMonster(MON_TYPE _eType, Vec2 _vPos, Vec2 _vSca
 		pMon->AddComponent(new CTexComponent(pMon, L"LRMonster", L"texture\\sasuke.bmp", RGB(144, 176, 216)));
 		pMon->AddComponent(new CSpreadShoot(pMon, GROUP_TYPE::M_MISSILE, 3, 15.f, 400.f));
 		//pMon->AddComponent(new CLifeTime(pMon, 5.f));
+		CStatComponent* pStat = new CStatComponent(pMon);
+		tStatInfo info = {};
+		info.fMaxHP = 10.f;
+		info.fCurHP = 10.f;
+		info.fAtt = 2.f;
+		info.fRecogRange = 200.f;
+		info.fAttRange = 10.f;
+		pStat->SetStat(info);
+		pMon->AddComponent(pStat);
 		break;
 	}
 	case MON_TYPE::WAVE:
@@ -43,6 +70,15 @@ CMonster* CMonsterFactory::CreateMonster(MON_TYPE _eType, Vec2 _vPos, Vec2 _vSca
 		pMon->AddComponent(new CTexComponent(pMon, L"WaveMonster", L"texture\\sasukemon.bmp", RGB(32, 168, 48)));
 		pMon->AddComponent(new CSpreadShoot(pMon, GROUP_TYPE::M_MISSILE, 1, 0.f, 500.f));
 		pMon->AddComponent(new COutOfBound(pMon, CCore::GetInstance()->GetResolution()));
+		CStatComponent* pStat = new CStatComponent(pMon);
+		tStatInfo info = {};
+		info.fMaxHP = 10.f;
+		info.fCurHP = 10.f;
+		info.fAtt = 2.f;
+		info.fRecogRange = 200.f;
+		info.fAttRange = 10.f;
+		pStat->SetStat(info);
+		pMon->AddComponent(pStat);
 		break;
 	}
 	case MON_TYPE::CIRCLE:
@@ -50,6 +86,15 @@ CMonster* CMonsterFactory::CreateMonster(MON_TYPE _eType, Vec2 _vPos, Vec2 _vSca
 		pMon->AddComponent(new CCircleComponent(pMon, _vCenterPos, 75.f, 100.f, 1.f));
 		pMon->AddComponent(new CTexComponent(pMon, L"CircleMonster", L"texture\\sasukegrow.bmp", RGB(128, 128, 255)));
 		pMon->AddComponent(new CSpreadShoot(pMon, GROUP_TYPE::M_MISSILE, 5, 20.f, 300.f));
+		CStatComponent* pStat = new CStatComponent(pMon);
+		tStatInfo info = {};
+		info.fMaxHP = 10.f;
+		info.fCurHP = 10.f;
+		info.fAtt = 2.f;
+		info.fRecogRange = 200.f;
+		info.fAttRange = 10.f;
+		pStat->SetStat(info);
+		pMon->AddComponent(pStat);
 		//pMon->AddComponent(new CLifeTime(pMon, 10.f));
 		break;
 	}

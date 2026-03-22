@@ -8,24 +8,27 @@
 #include "CSelectGDI.h"
 #include "CCollider.h"
 #include "CCamera.h"
+#include "CStatComponent.h"
 
 CMissile::CMissile()
 	: m_fTheta{ 0 },
 	  m_vDir{ 0.f, 1.f },
 	  m_fSpeed{ 500.f },
 	  m_iID{},
-	  m_eMissileGroup{}
+	  m_eMissileGroup{},
+		m_fDamage{}
 {
 	m_ptResolution = CCore::GetInstance()->GetResolution();
 	this->AddComponent(new CCollider(this, Vec2(0.f, 0.f), Vec2(12.f, 12.f)));
 }
 
-CMissile::CMissile(GROUP_TYPE _eMissileGroup, float _fTheta, Vec2 _vDir, float _fSpeed, int _mID)
+CMissile::CMissile(GROUP_TYPE _eMissileGroup, float _fDmg, float _fTheta, Vec2 _vDir, float _fSpeed, int _mID)
 	: m_fTheta{ _fTheta },
 	  m_vDir{ _vDir },
 	  m_fSpeed{ _fSpeed },
 	  m_iID{ _mID },
-	  m_eMissileGroup{ _eMissileGroup }
+	  m_eMissileGroup{ _eMissileGroup },
+		m_fDamage{_fDmg}
 {
 	m_ptResolution = CCore::GetInstance()->GetResolution();
 	this->AddComponent(new CCollider(this, Vec2(0.f, 0.f), Vec2(12.f, 12.f)));
@@ -38,7 +41,8 @@ CMissile::CMissile(const CMissile& _other)
 	m_fSpeed{ _other.m_fSpeed },
 	m_eMissileGroup{ _other.m_eMissileGroup },
 	m_iID{ _other.m_iID },
-	m_ptResolution{_other.m_ptResolution}
+	m_ptResolution{_other.m_ptResolution},
+	m_fDamage{ _other.m_fDamage }
 {
 }
  
@@ -46,7 +50,7 @@ CMissile::~CMissile()
 {
 }
 
-void CMissile::init(GROUP_TYPE _eMissileGroup, Vec2 _vPos, Vec2 _vScale, float _fTheta, Vec2 _vDir, float _fSpeed)
+void CMissile::init(GROUP_TYPE _eMissileGroup, float _fDmg, Vec2 _vPos, Vec2 _vScale, float _fTheta, Vec2 _vDir, float _fSpeed)
 {
 	SetPos(_vPos);
 	SetScale(_vScale);
@@ -54,7 +58,7 @@ void CMissile::init(GROUP_TYPE _eMissileGroup, Vec2 _vPos, Vec2 _vScale, float _
 	m_vDir = _vDir;
 	m_fSpeed = _fSpeed;
 	m_eMissileGroup = _eMissileGroup;
-
+	m_fDamage = _fDmg;
 	// 오브젝트 풀링은 component까지 그대로 재사용하므로 삭제가 안됨
 	// this->AddComponent(new CCollider(this, Vec2(0.f, 0.f), Vec2(12.f, 12.f)));
 }
@@ -81,7 +85,6 @@ void CMissile::update()
 	}
 
 	SetPos(vPos);
-
 }
 
 void CMissile::render(HDC _dc)
@@ -116,7 +119,15 @@ void CMissile::render(HDC _dc)
 
 	SelectObject(_dc, hOldBrush);
 	DeleteObject(hNewBrush);
+}
 
+void CMissile::OnCollisionEnter(CCollider* _pOther)
+{
+	CObject* pAttackedObj = _pOther->GetOwner();
+	CStatComponent* pStat = (CStatComponent*)pAttackedObj->GetComponent(COMP_TYPE::STAT);
+	pStat->TakeDamage(m_fDamage);
+
+	EvReturnMissile(this);
 }
 
 void CMissile::DeleteObj()

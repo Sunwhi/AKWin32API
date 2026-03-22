@@ -5,13 +5,13 @@
 #include "CCamera.h"
 
 CCollider::CCollider(CObject* _pOwner, Vec2 _vOffsetPos, Vec2 _vScale)
-	: CComponent(_pOwner), m_vOffsetPos{ _vOffsetPos }, m_vScale{ _vScale },
+	: CComponent(_pOwner, COMP_TYPE::COLLIDER), m_vOffsetPos{ _vOffsetPos }, m_vScale{ _vScale },
 	  m_iID{ g_iNextID++ }, m_iColCount{ 0 }
 {
 }
 
 CCollider::CCollider(const CCollider& _origin)
-	:	CComponent{ nullptr },
+	:	CComponent{ _origin.m_pOwner ,COMP_TYPE::COLLIDER},
 		m_vOffsetPos{ _origin.m_vOffsetPos },
 		m_vScale{ _origin.m_vScale },
 		m_iID{ g_iNextID++ },

@@ -94,3 +94,17 @@ enum class MON_STATE
 	RUN,
 	DEAD,
 };
+
+enum class COMP_TYPE
+{
+	AI,
+	COLLIDER,
+	PLAYER_CONTROL,
+	SPAWN,
+	SHOOT,
+	DELETE_TYPE,
+	MOVEMENT,
+	STAT,
+	RENDER,
+	END,
+};

@@ -6,7 +6,7 @@
 #include "CMovementComponent.h"
 
 CLRComponent::CLRComponent(CObject* _pOwner, Vec2 _vCenterPos, float _fMaxDist, float _fSpeed, float _fDir)
-	: CMovementComponent(_pOwner, _fSpeed, _fDir), m_fMaxDistance{ _fMaxDist }, m_vCenterPos{_vCenterPos}
+	: CMovementComponent(_pOwner, COMP_TYPE::MOVEMENT, _fSpeed, _fDir), m_fMaxDistance{ _fMaxDist }, m_vCenterPos{_vCenterPos}
 {
 }
 

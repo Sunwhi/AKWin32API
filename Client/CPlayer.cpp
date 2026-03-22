@@ -18,6 +18,7 @@
 #include "CCollider.h"
 #include "CAnimator.h"
 #include "CAnimation.h"
+#include "CStatComponent.h"
 
 //CObject* CPlayer::ObjClone()
 //{
@@ -28,21 +29,32 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 {
 	DontDestroyOnLoad();
 	SetName(L"Player");
-	AddComponent(new CTexComponent(this, L"PlayerTex", L"texture\\naruto.bmp", RGB(144, 176, 216)));
+	//AddComponent(new CTexComponent(this, L"PlayerTex", L"texture\\naruto.bmp", RGB(144, 176, 216)));
 	AddComponent(new CSpreadShoot(this, GROUP_TYPE::P_MISSILE, 1, 0.f, 400.f));
-	AddComponent(new CPlayerController(this, 200.f));
+	AddComponent(new CPlayerController(this, COMP_TYPE::PLAYER_CONTROL, 200.f));
 	AddComponent(new CCollider(this, Vec2(0.f, 0.f), Vec2(30.f, 40.f)));
-	//CAnimator* pAnimator = new CAnimator(this);
-	//CTexture* pTex = CResMgr::GetInstance()->LoadTexture(L"player_idle", L"texture\\naruto_idle.bmp");
-	//pAnimator->CreateAnimation(L"player_idle", pTex, Vec2(0.f, 0.f), Vec2(49.f, 60.f), Vec2(49.f,0.f), 0.1f, 6);
-	//pAnimator->Play(L"player_idle", true);
-	//CAnimation* pAnim = pAnimator->FindAnimation(L"player_idle");
-	//
-	//for (int i = 0; i < pAnim->GetMaxFrame(); i++)
-	//{
-	//	pAnim->GetFrame(i).vOffset = Vec2(0.f, -20.f);
-	//}
-	//AddComponent(pAnimator);
+	CAnimator* pAnimator = new CAnimator(this);
+	CTexture* pTex = CResMgr::GetInstance()->LoadTexture(L"player_idle", L"texture\\naruto_idle.bmp", RGB(144, 176, 216));
+	pAnimator->CreateAnimation(L"player_idle", pTex, Vec2(0.f, 0.f), Vec2(49.f, 60.f), Vec2(49.f,0.f), 0.1f, 6);
+	pAnimator->Play(L"player_idle", true);
+	CAnimation* pAnim = pAnimator->FindAnimation(L"player_idle");
+	
+	for (int i = 0; i < pAnim->GetMaxFrame(); i++)
+	{
+		pAnim->GetFrame(i).vOffset = Vec2(0.f, -20.f);
+	}
+	AddComponent(pAnimator);
+
+	CStatComponent* pStat = new CStatComponent(this);
+	tStatInfo info = {};
+	info.fMaxHP = 10.f;
+	info.fCurHP = 10.f;
+	info.fAttRange = 10.f;
+	info.fAtt = 2.f;
+	info.fRecogRange = 0.f;
+	pStat->SetStat(info);
+	AddComponent(pStat);
+
 	EvCreateObject(this, GROUP_TYPE::PLAYER);
 }
 

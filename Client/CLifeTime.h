@@ -1,9 +1,10 @@
 #pragma once
 #include "CComponent.h"
+#include "CDeleteComp.h"
 
 class CObject;
 class CLifeTime :
-    public CComponent
+    public CDeleteComp
 {
 
 private:

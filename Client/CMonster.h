@@ -3,16 +3,11 @@
 
 class AI;
 class CCollider;
+class CStatComponent;
 class CMonster :
     public CObject
 {
-private:
-    int     m_iHp = 5;
-
 public:
-    virtual void OnCollisionEnter(CCollider* _pOther) override;
-    //virtual void OnCollisionExit(CCollider* _pOther) override;
-
     virtual CObject* CloneObj() override;
 
 public:

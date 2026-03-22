@@ -10,7 +10,7 @@ CCircleComponent::CCircleComponent(CObject* _pOwner, Vec2 _vCenterPos, float _Ra
 	  m_fOverAngle{ 0 },
       m_fRadius{ _Radius },
 	  m_vCenterPos{ _vCenterPos },
-	  CMovementComponent(_pOwner, _fSpeed, _fDir)
+	  CMovementComponent(_pOwner, COMP_TYPE::MOVEMENT, _fSpeed, _fDir)
 {
 }
 

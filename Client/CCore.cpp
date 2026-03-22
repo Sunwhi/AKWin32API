@@ -12,12 +12,13 @@
 #include "CUIMgr.h"
 #include "CTexture.h"
 #include "CResMgr.h"
-
+#include "CSelectGDI.h"
+#include "Client.h"
 
 CCore::CCore()
 	: m_hWnd{ nullptr }, m_ptResolution({}), m_hDC{ nullptr },
 	  m_pBackBuffTex{ nullptr },
-	  m_arrBrush{}, m_arrPen{}
+	  m_arrBrush{}, m_arrPen{}, m_hMenu{ nullptr }
 {
 }
 
@@ -43,6 +44,8 @@ HRESULT CCore::Init(HWND _hWnd, POINT _ptResolution)
 	SetWindowPos(m_hWnd, nullptr, 300, 300, rt.right - rt.left, rt.bottom - rt.top, 0);
 
 	m_hDC = GetDC(m_hWnd);
+
+	m_hMenu = GetMenu(m_hWnd);
 
 	// 이중 버퍼링 용도의 텍스처를 만든다.
 	m_pBackBuffTex = CResMgr::GetInstance()->CreateTexture(L"BackBuffer", (UINT)m_ptResolution.x, (UINT)m_ptResolution.y);
@@ -89,15 +92,17 @@ void CCore::progress()
 	// Rendering
 	// ==========
 	// 화면 clear
-	Rectangle(m_pBackBuffTex->GetDC(), -1, -1, m_ptResolution.x + 1, m_ptResolution.y + 1);
-
+	{
+		CSelectGDI gdi(m_pBackBuffTex->GetDC(), BRUSH_TYPE::BLACK);
+		Rectangle(m_pBackBuffTex->GetDC(), -1, -1, m_ptResolution.x + 1, m_ptResolution.y + 1);
+	}
+	
 	CSceneMgr::GetInstance()->render(m_pBackBuffTex->GetDC());
 	CTimeMgr::GetInstance()->render(m_pBackBuffTex->GetDC());
 	CCamera::GetInstance()->render(m_pBackBuffTex->GetDC());
 
 	BitBlt(m_hDC, 0, 0, m_ptResolution.x, m_ptResolution.y,
 		m_pBackBuffTex->GetDC(), 0, 0, SRCCOPY);
-
 
 
 
@@ -108,11 +113,32 @@ void CCore::progress()
 
 }
 
+void CCore::DockMenu()
+{
+	SetMenu(m_hWnd, m_hMenu);
+	ChangeWindowSize(true);
+}
+
+void CCore::DivideMenu()
+{
+	SetMenu(m_hWnd, nullptr);
+	ChangeWindowSize(false);
+	//DestroyMenu(m_hMenu);
+}
+
+void CCore::ChangeWindowSize(bool _bMenu)
+{
+	// 해상도에 맞게 윈도우 크기 조정
+	RECT rt = { 0, 0, m_ptResolution.x, m_ptResolution.y };
+	AdjustWindowRect(&rt, WS_OVERLAPPEDWINDOW, _bMenu);
+	SetWindowPos(m_hWnd, nullptr, 300, 300, rt.right - rt.left, rt.bottom - rt.top, 0);
+}
+
 void CCore::CreateBrushPen()
 {
 	// hollow brush
 	m_arrBrush[(UINT)BRUSH_TYPE::HOLLOW] = (HBRUSH)GetStockObject(HOLLOW_BRUSH);
-	m_arrBrush[(UINT)BRUSH_TYPE::BLACK] = (HBRUSH)CreateSolidBrush(RGB(0, 0, 0));
+	m_arrBrush[(UINT)BRUSH_TYPE::BLACK] = (HBRUSH)GetStockObject(BLACK_BRUSH);
 	m_arrBrush[(UINT)BRUSH_TYPE::RED] = (HBRUSH)CreateSolidBrush(RGB(255, 0, 0));
 
 	// red blue green pen

@@ -3,14 +3,14 @@
 #include "CState.h"
 
 CAIComponent::CAIComponent(CObject* _pOwner)
-	: CComponent(_pOwner),
-	  m_eCurState{ MON_STATE::IDLE }
+	: CComponent(_pOwner, COMP_TYPE::AI),
+	  m_pCurState{ nullptr }
 {
 }
 
 CAIComponent::CAIComponent(const CAIComponent& _origin)
-	: CComponent(_origin.m_pOwner)
-	, m_eCurState{ _origin.m_eCurState }
+	: CComponent(_origin.m_pOwner, COMP_TYPE::AI)
+	, m_pCurState{ _origin.m_pCurState }
 {
 	// const_iterator로 순회해야 함
 	std::map<MON_STATE, CState*>::const_iterator iter = _origin.m_mapState.begin();
@@ -32,10 +32,34 @@ CAIComponent::~CAIComponent()
 
 void CAIComponent::update()
 {
-
+	m_pCurState->update();
 }
 
 CComponent* CAIComponent::Clone()
 {
 	return new CAIComponent(*this);
+}
+
+void CAIComponent::AddState(CState* _pState)
+{
+	CState* pState = GetState(_pState->GetType());
+	assert(!pState);
+
+	m_mapState.insert(make_pair(_pState->GetType(), _pState));
+	_pState->SetAI(this);
+}
+
+CState* CAIComponent::GetState(MON_STATE _eState)
+{
+	map<MON_STATE, CState*>::iterator iter =  m_mapState.find(_eState);
+	if (iter != m_mapState.end())
+		return iter->second;
+
+	return nullptr;
+}
+
+void CAIComponent::SetCurState(MON_STATE _eState)
+{
+	m_pCurState = GetState(_eState);
+	assert(m_pCurState);
 }
