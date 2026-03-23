@@ -24,8 +24,12 @@
 #include "CAnimation.h"
 #include "CCamera.h"
 #include "CGameObject.h"
+#include "CSelectGDI.h"
+#include "CTimeMgr.h"
+#include "CRigidBody.h"
 
 CScene_Start::CScene_Start()
+	: m_bForceOn{}, m_vCenterPos{}, m_fCurRadius{ 0.f }, m_fMaxRadius{ 200.f }, m_fForce{ 200.f }
 {
 }
 
@@ -37,16 +41,71 @@ void CScene_Start::update()
 {
 	CScene::update();
 
+	if (KEY_HOLD(KEY::LBTN))
+	{
+		m_bForceOn = true;
+		CreateForce();
+	}
+	else
+	{
+		m_bForceOn = false;
+		m_fCurRadius = 0.f;
+	}
+
+	for (size_t i = 0; i < (UINT)GROUP_TYPE::END; i++)
+	{
+		const vector<CObject*>& vecObj = GetGroupObject((GROUP_TYPE)i);
+		for (size_t j = 0; j < vecObj.size(); j++)
+		{
+			CRigidBody* pRb = static_cast<CRigidBody*>(vecObj[j]->GetComponent(COMP_TYPE::RIGIDBODY));
+			if (m_bForceOn && pRb)
+			{
+				Vec2 vDiff = vecObj[j]->GetPos() - m_vCenterPos;
+				Vec2 vDir = vDiff;
+				vDir.SetNormalized();
+				if(vDiff.GetLength() < m_fMaxRadius)
+				{
+					float fRatio = 1.f - (vDiff.GetLength() / m_fMaxRadius);
+					pRb->AddForce(vDir * m_fForce * fRatio);
+				}
+			}
+		}
+	}
+
 	if (KEY_TAP(KEY::ENTER))
 	{
 		EvChangeScene(SCENE_TYPE::TOOL);
 	}
 
-	if (KEY_TAP(KEY::LBTN))
+	/*if (KEY_TAP(KEY::LBTN))
 	{
 		Vec2 vMousePos = MOUSE_POS;
 		Vec2 vLookAt = CCamera::GetInstance()->GetRealPos(vMousePos);
 		CCamera::GetInstance()->SetLookAt(vLookAt);
+	}*/
+}
+
+void CScene_Start::render(HDC _dc)
+{
+	CScene::render(_dc);
+
+	if (m_bForceOn)
+	{
+		m_fCurRadius += 200.f * fDT;
+		if (m_fMaxRadius < m_fCurRadius)
+		{
+			m_fCurRadius = 0.f;
+		}
+
+		CSelectGDI gdi(_dc, BRUSH_TYPE::HOLLOW);
+		CSelectGDI gdi2(_dc, PEN_TYPE::GREEN);
+		
+		Vec2 vCenterPos = CCamera::GetInstance()->GetRenderPos(m_vCenterPos);
+		Ellipse(_dc,
+			(int)(vCenterPos.x - m_fCurRadius),
+			(int)(vCenterPos.y - m_fCurRadius),
+			(int)(vCenterPos.x + m_fCurRadius),
+			(int)(vCenterPos.y + m_fCurRadius));
 	}
 }
 
@@ -95,8 +154,6 @@ void CScene_Start::Enter()
 	CCamera::GetInstance()->SetPrevLookAt(vInitLook);
 
 	CCamera::GetInstance()->FadeIn(1.f);
-	CCamera::GetInstance()->FadeOut(1.f);
-	CCamera::GetInstance()->FadeIn(1.f);
 }
 
 void CScene_Start::Exit()
@@ -104,4 +161,10 @@ void CScene_Start::Exit()
 	StoreLoadObj();
 	DeleteObjSceneChange();
 	CCollisionMgr::GetInstance()->Reset();
+}
+
+void CScene_Start::CreateForce()
+{
+	m_vCenterPos = CCamera::GetInstance()->GetRealPos(MOUSE_POS);
+
 }

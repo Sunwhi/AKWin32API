@@ -17,6 +17,7 @@
 #include "CIdleState.h"
 #include "CTraceState.h"
 #include "CStatComponent.h"
+#include "CRigidBody.h"
 
 CMonster* CMonsterFactory::CreateMonster(MON_TYPE _eType, Vec2 _vPos, Vec2 _vScale, Vec2 _vCenterPos)
 {
@@ -41,10 +42,14 @@ CMonster* CMonsterFactory::CreateMonster(MON_TYPE _eType, Vec2 _vPos, Vec2 _vSca
 		info.fMaxHP = 10.f;
 		info.fCurHP = 10.f;
 		info.fAtt = 2.f;
-		info.fRecogRange = 200.f;
+		info.fRecogRange = 150.f;
 		info.fAttRange = 10.f;
+		info.fSpeed = 150.f;
 		pStat->SetStat(info);
 		pMon->AddComponent(pStat);
+
+		CRigidBody* pRb = new CRigidBody(pMon);
+		pMon->AddComponent(pRb);
 		break;
 	}
 	case MON_TYPE::LR:
@@ -58,7 +63,7 @@ CMonster* CMonsterFactory::CreateMonster(MON_TYPE _eType, Vec2 _vPos, Vec2 _vSca
 		info.fMaxHP = 10.f;
 		info.fCurHP = 10.f;
 		info.fAtt = 2.f;
-		info.fRecogRange = 200.f;
+		info.fRecogRange = 100.f;
 		info.fAttRange = 10.f;
 		pStat->SetStat(info);
 		pMon->AddComponent(pStat);

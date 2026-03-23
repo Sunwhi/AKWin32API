@@ -24,9 +24,17 @@ public:
 	void AddComponent(CComponent* _pComponent);
 
 	// COMP_TYPE에 컴포넌트가 하나만 있을 때
-	const CComponent* GetComponent(COMP_TYPE _eType)
+	const CComponent* GetComponent(COMP_TYPE _eType) const
 	{
-		vector<CComponent*> vecComp = m_arrComp[(UINT)_eType];
+		const vector<CComponent*>& vecComp = m_arrComp[(UINT)_eType];
+		if (vecComp.empty()) return nullptr;
+		if (vecComp.size() == 1) return vecComp[0];
+		return nullptr;
+	}
+	// 수정 가능버전
+	CComponent* GetComponent(COMP_TYPE _eType) 
+	{
+		const vector<CComponent*>& vecComp = m_arrComp[(UINT)_eType];
 		if (vecComp.empty()) return nullptr;
 		if (vecComp.size() == 1) return vecComp[0];
 		return nullptr;

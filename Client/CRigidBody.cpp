@@ -1,0 +1,69 @@
+#include "pch.h"
+#include "CRigidBody.h"
+#include "CObject.h"
+#include "CComponent.h"
+#include "CTimeMgr.h"
+
+
+CRigidBody::CRigidBody(CObject* _pOwner)
+	: CComponent(_pOwner, COMP_TYPE::RIGIDBODY)
+	, m_vForce{}, m_vAccel{}, m_vVelocity{}, m_fMass{1.f}
+	, m_fFricCoeff{ 100.f }, m_fMaxSpeed{ 200.f }
+{
+}
+
+CRigidBody::~CRigidBody()
+{
+}
+
+void CRigidBody::finalupdate()
+{
+	if (m_vForce.GetLength() != 0)
+	{
+		int a = 3;
+	}
+	m_vAccel = m_vForce / m_fMass;
+
+	m_vVelocity += m_vAccel * fDT;
+
+	Vec2 vDir = m_vVelocity;
+	if (vDir.GetLength() != 0)
+	{
+		vDir.SetNormalized();
+	}
+
+	// 속도의 반대 방향
+	Vec2 vFriction = -vDir * m_fFricCoeff * fDT;
+	if (m_vVelocity.GetLength() < vFriction.GetLength())
+	{
+		m_vVelocity = Vec2(0.f, 0.f);
+	}
+	else
+	{
+		m_vVelocity += vFriction;
+	}
+
+	if (m_fMaxSpeed < m_vVelocity.GetLength())
+	{
+		m_vVelocity.SetNormalized();
+		m_vVelocity *= m_fMaxSpeed;
+	}
+
+	Move();
+
+	m_vForce = Vec2(0.f, 0.f);
+}
+
+void CRigidBody::Move()
+{
+	Vec2 vPos = m_pOwner->GetPos();
+
+	vPos += m_vVelocity * fDT;
+
+	m_pOwner->SetPos(vPos);
+}
+
+CComponent* CRigidBody::Clone()
+{
+	return new CRigidBody(*this);
+}

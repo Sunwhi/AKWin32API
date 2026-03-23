@@ -18,11 +18,8 @@ CIdleState::~CIdleState()
 
 void CIdleState::update()
 {
-	const vector<CObject*>& vecPlayer = CSceneMgr::GetInstance()->GetCurScene()->GetGroupObject(GROUP_TYPE::PLAYER);
-	if (vecPlayer.empty()) return;
-
 	// player 추적
-	CPlayer* pPlayer = (CPlayer*)vecPlayer[0];
+	CPlayer* pPlayer = CSceneMgr::GetInstance()->GetCurPlayer();
 	CMonster* pMon = (CMonster*)GetAI()->GetOwner();
 
 	CStatComponent* pMonState = (CStatComponent*)pMon->GetComponent(COMP_TYPE::STAT);
@@ -33,7 +30,7 @@ void CIdleState::update()
 	// 범위 안에 player 들어오면 추적 상태로 전환
 	if (fDist < fRecogRange)
 	{
-		GetAI()->SetCurState(MON_STATE::TRACE);
+		EvChangeAIState(GetAI(), MON_STATE::TRACE);
 	}
 }
 

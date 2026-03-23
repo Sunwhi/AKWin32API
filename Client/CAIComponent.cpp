@@ -63,3 +63,16 @@ void CAIComponent::SetCurState(MON_STATE _eState)
 	m_pCurState = GetState(_eState);
 	assert(m_pCurState);
 }
+
+void CAIComponent::ChangeState(MON_STATE _eState)
+{
+	CState* pState = GetState(_eState);
+	assert(pState);
+	assert(pState != m_pCurState);
+
+	m_pCurState->Exit();
+
+	m_pCurState = pState;
+
+	m_pCurState->Enter();
+}

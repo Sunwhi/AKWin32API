@@ -181,6 +181,7 @@
     <ClInclude Include="CPanelUI.h" />
     <ClInclude Include="CPlayer.h" />
     <ClInclude Include="CPlayerController.h" />
+    <ClInclude Include="CRigidBody.h" />
     <ClInclude Include="CScene_Tool.h" />
     <ClInclude Include="CSelectGDI.h" />
     <ClInclude Include="CShootComponent.h" />
@@ -242,6 +243,7 @@
     <ClCompile Include="CPanelUI.cpp" />
     <ClCompile Include="CPlayer.cpp" />
     <ClCompile Include="CPlayerController.cpp" />
+    <ClCompile Include="CRigidBody.cpp" />
     <ClCompile Include="CScene_Tool.cpp" />
     <ClCompile Include="CSelectGDI.cpp" />
     <ClCompile Include="CShootComponent.cpp" />

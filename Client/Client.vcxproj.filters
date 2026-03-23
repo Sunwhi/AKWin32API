@@ -176,6 +176,9 @@
     <Filter Include="Engine\07. Component\Monster\Delete\Interface">
       <UniqueIdentifier>{ff55247e-debf-4f6e-83cd-a42973e6b8a0}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Engine\07. Component\RigidBody">
+      <UniqueIdentifier>{2e9796c5-564f-43cf-ae5d-8555d6f03f42}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CCore.h">
@@ -351,6 +354,7 @@
     <ClInclude Include="CTraceState.h">
       <Filter>Engine\07. Component\AI\State\Trace</Filter>
     </ClInclude>
+    <ClInclude Include="CRigidBody.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CCore.cpp">
@@ -509,6 +513,7 @@
     <ClCompile Include="CTraceState.cpp">
       <Filter>Engine\07. Component\AI\State\Trace</Filter>
     </ClCompile>
+    <ClCompile Include="CRigidBody.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">

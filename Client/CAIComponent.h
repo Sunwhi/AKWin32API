@@ -19,6 +19,8 @@ public:
 	CState* GetState(MON_STATE _eState);
 
 	void SetCurState(MON_STATE _eState);
+	
+	void ChangeState(MON_STATE _eState);
 
 public:
 	CAIComponent(CObject* _pOwner);

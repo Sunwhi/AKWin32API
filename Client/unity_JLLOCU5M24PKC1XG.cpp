@@ -8,6 +8,9 @@
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CPlayerController.cpp"
 
 
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CRigidBody.cpp"
+
+
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CScene_Tool.cpp"
 
 
@@ -27,7 +30,4 @@
 
 
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CPathMgr.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CRandomMgr.cpp"
 

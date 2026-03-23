@@ -19,7 +19,7 @@
 #include "CAnimator.h"
 #include "CAnimation.h"
 #include "CStatComponent.h"
-
+#include "CRigidBody.h"
 //CObject* CPlayer::ObjClone()
 //{
 //	return new CPlayer(*this);
@@ -44,6 +44,8 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 		pAnim->GetFrame(i).vOffset = Vec2(0.f, -20.f);
 	}
 	AddComponent(pAnimator);
+
+	AddComponent(new CRigidBody(this));
 
 	CStatComponent* pStat = new CStatComponent(this);
 	tStatInfo info = {};

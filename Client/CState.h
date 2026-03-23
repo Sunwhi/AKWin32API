@@ -15,7 +15,7 @@ public:
 
 public:
 	virtual CState* Clone() = 0;
-
+	
 	MON_STATE GetType() { return m_eState; }
 	CAIComponent* GetAI() { return m_pAI; }
 	void SetAI(CAIComponent* _pAI) { m_pAI = _pAI; }
