@@ -7,7 +7,7 @@
 #include "CMissile.h"
 #include "CUIMgr.h"
 #include "CState.h"
-#include "CAIComponent.h"
+#include "CStateMachine.h"
 
 CEventMgr::CEventMgr()
 {
@@ -106,10 +106,10 @@ void CEventMgr::Execute(const tEvent& _eve)
 	case EVENT_TYPE::CHANGE_AI_STATE:
 	{
 		// lParam : AI
-		// rParam : Next AI State
-		CAIComponent* pAI = (CAIComponent*)_eve.lParam;
-		MON_STATE eType = (MON_STATE)_eve.rParam;
-		pAI->ChangeState(eType);
+		// strParam : Next AI State
+		CStateMachine* pFSM = (CStateMachine*)_eve.lParam;
+		wstring strState = _eve.strParam;
+		pFSM->ChangeState(strState);
 	}
 		break;
 	

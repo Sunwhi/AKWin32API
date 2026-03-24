@@ -6,6 +6,7 @@ struct tEvent
 	EVENT_TYPE		eEven;
 	DWORD_PTR		lParam;
 	DWORD_PTR		rParam;
+	wstring			strParam;
 };
 
 class CEventMgr

@@ -86,19 +86,9 @@ enum class EVENT_TYPE
 	END,
 };
 
-enum class MON_STATE
-{
-	IDLE,
-	PATROL,
-	TRACE,
-	ATT,
-	RUN,
-	DEAD,
-};
-
 enum class COMP_TYPE
 {
-	AI,
+	FSM,
 	COLLIDER,
 	RIGIDBODY,
 	PLAYER_CONTROL,

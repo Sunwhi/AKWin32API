@@ -179,6 +179,15 @@
     <Filter Include="Engine\07. Component\RigidBody">
       <UniqueIdentifier>{2e9796c5-564f-43cf-ae5d-8555d6f03f42}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Engine\07. Component\AI\State\Walk">
+      <UniqueIdentifier>{eedec0ae-2eba-4a54-b025-b370426e80f8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component\AI\State\Run">
+      <UniqueIdentifier>{952f5570-565d-4f1e-bb17-95d35fbc6305}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\07. Component\AI\State\Jump">
+      <UniqueIdentifier>{3548bd7d-54d7-42fa-9229-91bf8de7b70f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CCore.h">
@@ -336,13 +345,13 @@
     <ClInclude Include="CGameObject.h">
       <Filter>Engine\04. Object\GameObj</Filter>
     </ClInclude>
-    <ClInclude Include="CAIComponent.h">
+    <ClInclude Include="CStateMachine.h">
       <Filter>Engine\07. Component\AI</Filter>
     </ClInclude>
     <ClInclude Include="CState.h">
       <Filter>Engine\07. Component\AI\State</Filter>
     </ClInclude>
-    <ClInclude Include="CIdleState.h">
+    <ClInclude Include="CMonIdleState.h">
       <Filter>Engine\07. Component\AI\State\Idle</Filter>
     </ClInclude>
     <ClInclude Include="CStatComponent.h">
@@ -351,10 +360,21 @@
     <ClInclude Include="CDeleteComp.h">
       <Filter>Engine\07. Component\Monster\Delete\Interface</Filter>
     </ClInclude>
-    <ClInclude Include="CTraceState.h">
+    <ClInclude Include="CMonTraceState.h">
       <Filter>Engine\07. Component\AI\State\Trace</Filter>
     </ClInclude>
-    <ClInclude Include="CRigidBody.h" />
+    <ClInclude Include="CPlayerIdleState.h">
+      <Filter>Engine\07. Component\AI\State\Idle</Filter>
+    </ClInclude>
+    <ClInclude Include="CPlayerJumpState.h">
+      <Filter>Engine\07. Component\AI\State\Jump</Filter>
+    </ClInclude>
+    <ClInclude Include="CPlayerWalkState.h">
+      <Filter>Engine\07. Component\AI\State\Walk</Filter>
+    </ClInclude>
+    <ClInclude Include="CRigidBody.h">
+      <Filter>Engine\07. Component\RigidBody</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CCore.cpp">
@@ -495,13 +515,13 @@
     <ClCompile Include="CGameObject.cpp">
       <Filter>Engine\04. Object\GameObj</Filter>
     </ClCompile>
-    <ClCompile Include="CAIComponent.cpp">
+    <ClCompile Include="CStateMachine.cpp">
       <Filter>Engine\07. Component\AI</Filter>
     </ClCompile>
     <ClCompile Include="CState.cpp">
       <Filter>Engine\07. Component\AI\State</Filter>
     </ClCompile>
-    <ClCompile Include="CIdleState.cpp">
+    <ClCompile Include="CMonIdleState.cpp">
       <Filter>Engine\07. Component\AI\State\Idle</Filter>
     </ClCompile>
     <ClCompile Include="CStatComponent.cpp">
@@ -510,10 +530,21 @@
     <ClCompile Include="CDeleteComp.cpp">
       <Filter>Engine\07. Component\Monster\Delete\Interface</Filter>
     </ClCompile>
-    <ClCompile Include="CTraceState.cpp">
+    <ClCompile Include="CMonTraceState.cpp">
       <Filter>Engine\07. Component\AI\State\Trace</Filter>
     </ClCompile>
-    <ClCompile Include="CRigidBody.cpp" />
+    <ClCompile Include="CPlayerIdleState.cpp">
+      <Filter>Engine\07. Component\AI\State\Idle</Filter>
+    </ClCompile>
+    <ClCompile Include="CPlayerJumpState.cpp">
+      <Filter>Engine\07. Component\AI\State\Jump</Filter>
+    </ClCompile>
+    <ClCompile Include="CPlayerWalkState.cpp">
+      <Filter>Engine\07. Component\AI\State\Walk</Filter>
+    </ClCompile>
+    <ClCompile Include="CRigidBody.cpp">
+      <Filter>Engine\07. Component\RigidBody</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">

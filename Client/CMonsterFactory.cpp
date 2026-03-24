@@ -13,9 +13,9 @@
 #include "CLifeTime.h"
 #include "CCollider.h"
 #include "CFixComponent.h"
-#include "CAIComponent.h"
-#include "CIdleState.h"
-#include "CTraceState.h"
+#include "CStateMachine.h"
+#include "CMonIdleState.h"
+#include "CMonTraceState.h"
 #include "CStatComponent.h"
 #include "CRigidBody.h"
 
@@ -31,10 +31,10 @@ CMonster* CMonsterFactory::CreateMonster(MON_TYPE _eType, Vec2 _vPos, Vec2 _vSca
 		pMon->AddComponent(new CFixComponent(pMon, 0.f, 0.f));
 		pMon->AddComponent(new CTexComponent(pMon, L"WaveMonster", L"texture\\sasukemon.bmp", RGB(32, 168, 48)));
 		
-		CAIComponent* pAI = new CAIComponent(pMon);
-		pAI->AddState(new CIdleState);
-		pAI->AddState(new CTraceState);
-		pAI->SetCurState(MON_STATE::IDLE);
+		CStateMachine* pAI = new CStateMachine(pMon);
+		pAI->AddState(new CMonIdleState);
+		pAI->AddState(new CMonTraceState);
+		pAI->SetCurState(L"Idle");
 		pMon->AddComponent(pAI);
 
 		CStatComponent* pStat = new CStatComponent(pMon);

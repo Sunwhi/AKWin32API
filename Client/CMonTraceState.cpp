@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "CTraceState.h"
-#include "CAIComponent.h"
+#include "CMonTraceState.h"
+#include "CStateMachine.h"
 #include "CPlayer.h"
 #include "CMonster.h"
 #include "CSceneMgr.h"
@@ -8,19 +8,19 @@
 #include "CTimeMgr.h"
 #include "CStatComponent.h"
 
-CTraceState::CTraceState()
-	: CState(MON_STATE::TRACE)
+CMonTraceState::CMonTraceState()
+	: CState(L"Trace")
 {
 }
 
-CTraceState::~CTraceState()
+CMonTraceState::~CMonTraceState()
 {
 }
 
-void CTraceState::update()
+void CMonTraceState::update()
 {
 	// 타게팅 된 Player를 쫓아간다.
-	CAIComponent* pAI = GetAI();
+	CStateMachine* pAI = GetFSM();
 	CPlayer* pPlayer = CSceneMgr::GetInstance()->GetCurPlayer();
 	CMonster* pMon = (CMonster*)pAI->GetOwner();
 
@@ -39,18 +39,18 @@ void CTraceState::update()
 	pMon->SetPos(vMonPos);
 }
 
-void CTraceState::Enter()
+void CMonTraceState::Enter()
 {
 
 }
 
-void CTraceState::Exit()
+void CMonTraceState::Exit()
 {
 }
 
-CState* CTraceState::Clone()
+CState* CMonTraceState::Clone()
 {
-	return new CTraceState();
+	return new CMonTraceState();
 }
 
 

@@ -2,13 +2,13 @@
 #include "pch.h"
 
 class CMissile;
-class CAIComponent;
+class CStateMachine;
 class CObject;
 void EvCreateObject(CObject* _pObj, GROUP_TYPE _eGroup);
 void EvDeleteObject(CObject* _pObj);
 void EvReturnMissile(CMissile* _pObj);
 void EvChangeScene(SCENE_TYPE _eNext);
-void EvChangeAIState(CAIComponent* _pAI, MON_STATE _eNext);
+void EvChangeAIState(CStateMachine* _pAI, const wstring& _eNext);
 
 template<typename T>
 void Safe_Delete_Vec(vector<T*>& _vecObj)

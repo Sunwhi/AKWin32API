@@ -21,6 +21,7 @@ public:
 public:
     void AddForce(Vec2 _vForce) { m_vForce += _vForce; }
     void AddVelocity(Vec2 _vVel) { m_vVelocity += _vVel; }
+    void SetFricCoeff(float _f) { m_fFricCoeff = _f; }
     void Move();
 
 public:

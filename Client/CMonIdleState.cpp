@@ -1,26 +1,26 @@
 #include "pch.h"
-#include "CIdleState.h"
+#include "CMonIdleState.h"
 #include "CMonster.h"
-#include "CAIComponent.h"
+#include "CStateMachine.h"
 #include "CSceneMgr.h"
 #include "CScene.h"
 #include "CPlayer.h"
 #include "CStatComponent.h"
 
-CIdleState::CIdleState()
-	: CState(MON_STATE::IDLE)
+CMonIdleState::CMonIdleState()
+	: CState(L"Idle")
 {
 }
 
-CIdleState::~CIdleState()
+CMonIdleState::~CMonIdleState()
 {
 }
 
-void CIdleState::update()
+void CMonIdleState::update()
 {
 	// player 추적
 	CPlayer* pPlayer = CSceneMgr::GetInstance()->GetCurPlayer();
-	CMonster* pMon = (CMonster*)GetAI()->GetOwner();
+	CMonster* pMon = (CMonster*)GetFSM()->GetOwner();
 
 	CStatComponent* pMonState = (CStatComponent*)pMon->GetComponent(COMP_TYPE::STAT);
 
@@ -30,19 +30,19 @@ void CIdleState::update()
 	// 범위 안에 player 들어오면 추적 상태로 전환
 	if (fDist < fRecogRange)
 	{
-		EvChangeAIState(GetAI(), MON_STATE::TRACE);
+		EvChangeAIState(GetFSM(), L"Trace");
 	}
 }
 
-void CIdleState::Enter()
+void CMonIdleState::Enter()
 {
 }
 
-void CIdleState::Exit()
+void CMonIdleState::Exit()
 {
 }
 
-CState* CIdleState::Clone()
+CState* CMonIdleState::Clone()
 {
-	return new CIdleState();
+	return new CMonIdleState();
 }

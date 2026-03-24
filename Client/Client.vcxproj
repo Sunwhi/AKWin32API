@@ -156,7 +156,10 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="CAIComponent.h" />
+    <ClInclude Include="CPlayerIdleState.h" />
+    <ClInclude Include="CPlayerJumpState.h" />
+    <ClInclude Include="CPlayerWalkState.h" />
+    <ClInclude Include="CStateMachine.h" />
     <ClInclude Include="CAnimation.h" />
     <ClInclude Include="CAnimator.h" />
     <ClInclude Include="CBtnUI.h" />
@@ -169,7 +172,7 @@
     <ClInclude Include="CDeleteComp.h" />
     <ClInclude Include="CFixComponent.h" />
     <ClInclude Include="CGameObject.h" />
-    <ClInclude Include="CIdleState.h" />
+    <ClInclude Include="CMonIdleState.h" />
     <ClInclude Include="CKeyMgr.h" />
     <ClInclude Include="Client.h" />
     <ClInclude Include="CLifeTime.h" />
@@ -204,7 +207,7 @@
     <ClInclude Include="CTexture.h" />
     <ClInclude Include="CTile.h" />
     <ClInclude Include="CTimeMgr.h" />
-    <ClInclude Include="CTraceState.h" />
+    <ClInclude Include="CMonTraceState.h" />
     <ClInclude Include="CUI.h" />
     <ClInclude Include="CWaveComponent.h" />
     <ClInclude Include="define.h" />
@@ -218,7 +221,10 @@
     <ClInclude Include="CUIMgr.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="CAIComponent.cpp" />
+    <ClCompile Include="CPlayerIdleState.cpp" />
+    <ClCompile Include="CPlayerJumpState.cpp" />
+    <ClCompile Include="CPlayerWalkState.cpp" />
+    <ClCompile Include="CStateMachine.cpp" />
     <ClCompile Include="CAnimation.cpp" />
     <ClCompile Include="CAnimator.cpp" />
     <ClCompile Include="CBtnUI.cpp" />
@@ -231,7 +237,7 @@
     <ClCompile Include="CDeleteComp.cpp" />
     <ClCompile Include="CFixComponent.cpp" />
     <ClCompile Include="CGameObject.cpp" />
-    <ClCompile Include="CIdleState.cpp" />
+    <ClCompile Include="CMonIdleState.cpp" />
     <ClCompile Include="CKeyMgr.cpp" />
     <ClCompile Include="Client.cpp" />
     <ClCompile Include="CLifeTime.cpp" />
@@ -266,7 +272,7 @@
     <ClCompile Include="CTexture.cpp" />
     <ClCompile Include="CTile.cpp" />
     <ClCompile Include="CTimeMgr.cpp" />
-    <ClCompile Include="CTraceState.cpp" />
+    <ClCompile Include="CMonTraceState.cpp" />
     <ClCompile Include="CUI.cpp" />
     <ClCompile Include="CWaveComponent.cpp" />
     <ClCompile Include="CEventMgr.cpp" />

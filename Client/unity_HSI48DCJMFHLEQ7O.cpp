@@ -1,7 +1,4 @@
 
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CTexComponent.cpp"
-
-
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CTexture.cpp"
 
 
@@ -11,7 +8,7 @@
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CTimeMgr.cpp"
 
 
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CTraceState.cpp"
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CMonTraceState.cpp"
 
 
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CUI.cpp"

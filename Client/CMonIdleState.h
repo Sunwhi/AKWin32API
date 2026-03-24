@@ -1,7 +1,7 @@
 #pragma once
 #include "CState.h"
 
-class CIdleState :
+class CMonIdleState :
     public CState
 {
 
@@ -11,8 +11,9 @@ public:
     virtual void Exit() override;
 
     virtual CState* Clone() override;
+
 public:
-    CIdleState();
-    ~CIdleState();
+    CMonIdleState();
+    ~CMonIdleState();
 };
 

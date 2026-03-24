@@ -20,10 +20,12 @@
 #include "CAnimation.h"
 #include "CStatComponent.h"
 #include "CRigidBody.h"
-//CObject* CPlayer::ObjClone()
-//{
-//	return new CPlayer(*this);
-//}
+#include "CStateMachine.h"
+#include "CPlayerIdleState.h"
+#include "CPlayerWalkState.h"
+#include "CPlayerJumpState.h"
+
+
 CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	: CObject(_vPos, _vScale)
 {
@@ -33,6 +35,8 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	AddComponent(new CSpreadShoot(this, GROUP_TYPE::P_MISSILE, 1, 0.f, 400.f));
 	AddComponent(new CPlayerController(this, COMP_TYPE::PLAYER_CONTROL, 200.f));
 	AddComponent(new CCollider(this, Vec2(0.f, 0.f), Vec2(30.f, 40.f)));
+
+
 	CAnimator* pAnimator = new CAnimator(this);
 	CTexture* pTex = CResMgr::GetInstance()->LoadTexture(L"player_idle", L"texture\\naruto_idle.bmp", RGB(144, 176, 216));
 	pAnimator->CreateAnimation(L"player_idle", pTex, Vec2(0.f, 0.f), Vec2(49.f, 60.f), Vec2(49.f,0.f), 0.1f, 6);
@@ -45,7 +49,10 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	}
 	AddComponent(pAnimator);
 
-	AddComponent(new CRigidBody(this));
+	CRigidBody* pRb = new CRigidBody(this);
+	//pRb->SetFricCoeff(0.f);
+	AddComponent(pRb);
+
 
 	CStatComponent* pStat = new CStatComponent(this);
 	tStatInfo info = {};
@@ -57,13 +64,16 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	pStat->SetStat(info);
 	AddComponent(pStat);
 
+
+	CStateMachine* pFSM = new CStateMachine(this);
+	pFSM->AddState(new CPlayerIdleState);
+	pFSM->AddState(new CPlayerWalkState);
+	pFSM->AddState(new CPlayerJumpState);
+	pFSM->SetCurState(L"Idle");
+	AddComponent(pFSM);
+
 	EvCreateObject(this, GROUP_TYPE::PLAYER);
 }
-
-//CPlayer::CPlayer(const CPlayer& _other)
-//	: CObject(_other)
-//{
-//}
 
 CPlayer::~CPlayer()
 {

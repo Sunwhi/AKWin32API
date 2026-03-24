@@ -45,13 +45,14 @@ void EvChangeScene(SCENE_TYPE _eNext)
 	CEventMgr::GetInstance()->AddEvent(tEve);
 }
 
-void EvChangeAIState(CAIComponent* _pAI, MON_STATE _eNext)
+void EvChangeAIState(CStateMachine* _pAI, const wstring& _strState)
 {
 	tEvent tEve =
 	{
 		EVENT_TYPE::CHANGE_AI_STATE,
 		(DWORD_PTR)_pAI,
-		(DWORD_PTR)_eNext
+		(DWORD_PTR)nullptr,
+		_strState
 	};
 	CEventMgr::GetInstance()->AddEvent(tEve);
 }

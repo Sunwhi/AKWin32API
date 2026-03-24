@@ -1,12 +1,11 @@
 #pragma once
 
-class CAIComponent;
-class CAIComponent;
+class CStateMachine;
 class CState
 {
 private:
-	CAIComponent*			m_pAI;
-	MON_STATE				m_eState;
+	CStateMachine*			m_pFSM;
+	wstring					m_strState;
 	
 public:
 	virtual void update() = 0;
@@ -16,12 +15,12 @@ public:
 public:
 	virtual CState* Clone() = 0;
 	
-	MON_STATE GetType() { return m_eState; }
-	CAIComponent* GetAI() { return m_pAI; }
-	void SetAI(CAIComponent* _pAI) { m_pAI = _pAI; }
+	wstring& GetStateStr() { return m_strState; }
+	CStateMachine* GetFSM() { return m_pFSM; }
+	void SetFSM(CStateMachine* _pAI) { m_pFSM = _pAI; }
 
 public:
-	CState(MON_STATE _eState);
+	CState(const wstring& _strState);
 	virtual ~CState();
 };
 

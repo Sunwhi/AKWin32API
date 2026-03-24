@@ -1,6 +1,7 @@
 #pragma once
 #include "CState.h"
-class CTraceState :
+
+class CMonTraceState :
     public CState
 {
 public:
@@ -11,7 +12,7 @@ public:
     virtual CState* Clone() override;
 
 public:
-    CTraceState();
-    ~CTraceState();
+    CMonTraceState();
+    ~CMonTraceState();
 };
 
