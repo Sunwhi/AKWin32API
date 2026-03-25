@@ -6,6 +6,7 @@
 #include "CSpreadShoot.h"
 #include "CRigidBody.h"
 #include "CStateMachine.h"
+#include "CStatComponent.h"
 
 CPlayerController::CPlayerController(CObject* _pOwner, COMP_TYPE _eType, float _fSpeed)
 	: CComponent(_pOwner, _eType), m_fSpeed{ _fSpeed }
@@ -18,25 +19,38 @@ void CPlayerController::update()
 
 	CRigidBody* pRb = (CRigidBody*)m_pOwner->GetComponent(COMP_TYPE::RIGIDBODY);
 	CStateMachine* pFSM = (CStateMachine*)m_pOwner->GetComponent(COMP_TYPE::FSM);
+	CStatComponent* pStat = (CStatComponent*)m_pOwner->GetComponent(COMP_TYPE::STAT);
 
 	if (KEY_HOLD(KEY::W))
 	{
-		pRb->AddForce(Vec2(0.f, -200.f));
+		Vec2 vPos = m_pOwner->GetPos();
+		vPos += Vec2(0.f, -1.f) * pStat->GetStat().fSpeed * fDT;
+		m_pOwner->SetPos(vPos);
+		//pRb->AddForce(Vec2(0.f, -200.f));
 		pFSM->ChangeState(L"Walk");
 	}
 	if (KEY_HOLD(KEY::S))
 	{
-		pRb->AddForce(Vec2(0.f, 200.f));
+		Vec2 vPos = m_pOwner->GetPos();
+		vPos += Vec2(0.f, 1.f) * pStat->GetStat().fSpeed * fDT;
+		m_pOwner->SetPos(vPos);
+		//pRb->AddForce(Vec2(0.f, 200.f));
 		pFSM->ChangeState(L"Walk");
 	}
 	if (KEY_HOLD(KEY::A))
 	{
-		pRb->AddForce(Vec2(-200.f, 0.f));
+		Vec2 vPos = m_pOwner->GetPos();
+		vPos += Vec2(-1.f, 0.f) * pStat->GetStat().fSpeed * fDT;
+		m_pOwner->SetPos(vPos);
+		//pRb->AddForce(Vec2(-200.f, 0.f));
 		pFSM->ChangeState(L"Walk");
 	}
 	if (KEY_HOLD(KEY::D))
 	{
-		pRb->AddForce(Vec2(200.f, 0.f));
+		Vec2 vPos = m_pOwner->GetPos();
+		vPos += Vec2(1.f, 0.f) * pStat->GetStat().fSpeed * fDT;
+		m_pOwner->SetPos(vPos);
+		//pRb->AddForce(Vec2(200.f, 0.f));
 		pFSM->ChangeState(L"Walk");
 	}
 	if (KEY_TAP(KEY::M))

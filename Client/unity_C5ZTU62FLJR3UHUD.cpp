@@ -1,16 +1,4 @@
 
-#include "C:\Users\sunwh\Documents\AKWin32API\Client\CScene_Start.cpp"
-
-
-#include "C:\Users\sunwh\Documents\AKWin32API\Client\CSpawnComponent.cpp"
-
-
-#include "C:\Users\sunwh\Documents\AKWin32API\Client\CSpreadShoot.cpp"
-
-
-#include "C:\Users\sunwh\Documents\AKWin32API\Client\CTexComponent.cpp"
-
-
 #include "C:\Users\sunwh\Documents\AKWin32API\Client\CTexture.cpp"
 
 
@@ -18,6 +6,9 @@
 
 
 #include "C:\Users\sunwh\Documents\AKWin32API\Client\CTimeMgr.cpp"
+
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Client\CMonTraceState.cpp"
 
 
 #include "C:\Users\sunwh\Documents\AKWin32API\Client\CUI.cpp"
@@ -33,4 +24,7 @@
 
 
 #include "C:\Users\sunwh\Documents\AKWin32API\Client\CUIMgr.cpp"
+
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Client\Dummy_CUIMgr.cpp"
 
