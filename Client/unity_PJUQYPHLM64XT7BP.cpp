@@ -1,4 +1,10 @@
 
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CMissileMgr.cpp"
+
+
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CMonsterFactory.cpp"
+
+
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\COutOfBound.cpp"
 
 
@@ -27,10 +33,4 @@
 
 
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CMovementComponent.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CObject.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CPathMgr.cpp"
 

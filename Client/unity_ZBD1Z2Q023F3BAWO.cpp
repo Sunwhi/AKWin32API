@@ -1,4 +1,10 @@
 
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CCollisionMgr.cpp"
+
+
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CComponent.cpp"
+
+
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CCore.cpp"
 
 
@@ -27,10 +33,4 @@
 
 
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CMissile.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CMissileMgr.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CMonsterFactory.cpp"
 

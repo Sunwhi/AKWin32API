@@ -25,6 +25,8 @@ public:
     Vec2 GetFinalPos() const { return m_vFinalPos; };
 	Vec2 GetScale() const { return m_vScale; };
 
+    void SetScale(Vec2 _vScale) { m_vScale = _vScale; }
+
 public:
     CCollider& operator=(const CCollider& _other) = delete;
     virtual CComponent* Clone() override;

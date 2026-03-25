@@ -18,11 +18,11 @@ CRigidBody::~CRigidBody()
 
 void CRigidBody::finalupdate()
 {
-	if (m_vForce.GetLength() != 0)
+	if (m_vForce.GetLength() != 0.f)
 	{
-		int a = 3;
+		m_vAccel = m_vForce / m_fMass;
 	}
-	m_vAccel = m_vForce / m_fMass;
+	m_vAccel += m_vAccelA;
 
 	m_vVelocity += m_vAccel * fDT;
 
@@ -32,7 +32,7 @@ void CRigidBody::finalupdate()
 		vDir.SetNormalized();
 	}
 
-	// 속도의 반대 방향
+	// 속도의 반대 방향으로 마찰력 작용
 	Vec2 vFriction = -vDir * m_fFricCoeff * fDT;
 	if (m_vVelocity.GetLength() < vFriction.GetLength())
 	{
@@ -49,9 +49,14 @@ void CRigidBody::finalupdate()
 		m_vVelocity *= m_fMaxSpeed;
 	}
 
+	// Velocity만큼 이동
 	Move();
 
+	// 힘 초기화
 	m_vForce = Vec2(0.f, 0.f);
+	// 가속도 초기화
+	// 누적되는 속도는 저장되므로 매 frame마다 더하는 Accel은 초기화해도 된다.
+	m_vAccel = Vec2(0.f, 0.f);
 }
 
 void CRigidBody::Move()

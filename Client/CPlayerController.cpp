@@ -27,46 +27,37 @@ void CPlayerController::update_move()
 	Vec2 vDir = Vec2(0.f, 0.f);
 
 	CStatComponent* pStat = (CStatComponent*)m_pOwner->GetComponent(COMP_TYPE::STAT);
+	CRigidBody* pRb = (CRigidBody*)m_pOwner->GetComponent(COMP_TYPE::RIGIDBODY);
 
 	m_bKeyPressed = false;
 
-	if (KEY_HOLD(KEY::W))
+	/*if (KEY_HOLD(KEY::W))
 	{
-		vDir += Vec2(0.f, -1.f);
-
+		pRb->AddForce(Vec2(0.f, -100.f));
 		m_bKeyPressed = true;
 	}
 	if (KEY_HOLD(KEY::S))
 	{
-		vDir += Vec2(0.f, 1.f);
-
+		pRb->AddForce(Vec2(0.f, 100.f));
 		m_bKeyPressed = true;
-	}
+	}*/
 	if (KEY_HOLD(KEY::A))
 	{
-		vDir += Vec2(-1.f, 0.f);
-
+		pRb->AddForce(Vec2(-150.f, 0.f));
 		m_bKeyPressed = true;
 	}
 	if (KEY_HOLD(KEY::D))
 	{
-		vDir += Vec2(1.f, 0.f);
-
+		pRb->AddForce(Vec2(150.f, 0.f));
 		m_bKeyPressed = true;
 	}
-
-	// 방향 크기는 항상 1로 (대각선 예외 처리)
-	if(vDir.GetLength() != 0)	vDir.SetNormalized();
-
-	vCurPos += vDir * pStat->GetStat().fSpeed * fDT;
-	m_pOwner->SetPos(vCurPos);
-
 }
 
 void CPlayerController::update_state()
 {
 	CStateMachine* pFSM = (CStateMachine*)m_pOwner->GetComponent(COMP_TYPE::FSM);
 	CAnimator* pAnim = (CAnimator*)m_pOwner->GetComponent(COMP_TYPE::RENDER);
+	CRigidBody* pRb = (CRigidBody*)m_pOwner->GetComponent(COMP_TYPE::RIGIDBODY);
 
 	if (KEY_HOLD(KEY::W))
 	{
@@ -89,7 +80,8 @@ void CPlayerController::update_state()
 		pFSM->ChangeState(L"Walk");
 	}
 
-	if (!m_bKeyPressed)
+	float speed = pRb->GetSpeed();
+	if (!m_bKeyPressed && pRb->GetSpeed() < 10.f)
 	{
 		pFSM->ChangeState(L"Idle");
 	}

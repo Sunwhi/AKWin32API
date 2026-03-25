@@ -27,6 +27,7 @@
 #include "CSelectGDI.h"
 #include "CTimeMgr.h"
 #include "CRigidBody.h"
+#include "CGround.h"
 
 CScene_Start::CScene_Start()
 	: m_bForceOn{}, m_vCenterPos{}, m_fCurRadius{ 0.f }, m_fMaxRadius{ 200.f }, m_fForce{ 200.f }
@@ -41,6 +42,8 @@ void CScene_Start::update()
 {
 	CScene::update();
 
+
+	// 마우스 클릭으로 Force 나타내기
 	if (KEY_HOLD(KEY::LBTN))
 	{
 		m_bForceOn = true;
@@ -71,6 +74,8 @@ void CScene_Start::update()
 			}
 		}
 	}
+
+
 
 	if (KEY_TAP(KEY::ENTER))
 	{
@@ -116,7 +121,7 @@ void CScene_Start::Enter()
 	if (!LoadStoredObj())
 	{
 		// Player Object 추가
-		Vec2 vPos(640.f, 600.f);
+		Vec2 vPos(640.f, 400.f);
 		Vec2 vScale(50.f, 50.f);
 		CPlayer* pPlayer = new CPlayer(vPos, vScale);
 		//CCamera::GetInstance()->SetTarget(pPlayer);
@@ -137,14 +142,23 @@ void CScene_Start::Enter()
 	{
 		CObject* pSpawner = new CGameObject(arrInfo[i].vPos, Vec2(50.f, 50.f));
 		pSpawner->AddComponent(new CSpawnComponent(pSpawner, arrInfo[i].eMonType, arrInfo[i].vCenterPos, arrInfo[i].iMaxNum));
-		EvCreateObject(pSpawner, GROUP_TYPE::SPAWNER);
-		//AddObject(pSpawner, GROUP_TYPE::SPAWNER);
+		//EvCreateObject(pSpawner, GROUP_TYPE::SPAWNER);
+		AddObject(pSpawner, GROUP_TYPE::SPAWNER);
 	}
+
+
+	// 땅 물체 배치
+	CGround* pGround = new CGround();
+	pGround->SetPos(Vec2(640.f, 660.f));
+	pGround->SetScale(Vec2(200.f, 60.f));
+ 	//EvCreateObject(pGround, GROUP_TYPE::GROUND);
+	AddObject(pGround, GROUP_TYPE::GROUND);
 
 	// 충돌 지정
 	// Player그룹과 Monster그룹 간의 충돌체크
 	CCollisionMgr::GetInstance()->CheckGroup(GROUP_TYPE::PLAYER, GROUP_TYPE::MONSTER);
 	CCollisionMgr::GetInstance()->CheckGroup(GROUP_TYPE::P_MISSILE, GROUP_TYPE::MONSTER);
+	CCollisionMgr::GetInstance()->CheckGroup(GROUP_TYPE::PLAYER, GROUP_TYPE::GROUND);
 
 	// Camera LookAt 지정
 	Vec2 vResolution = CCore::GetInstance()->GetResolution();
@@ -154,6 +168,10 @@ void CScene_Start::Enter()
 	CCamera::GetInstance()->SetPrevLookAt(vInitLook);
 
 	CCamera::GetInstance()->FadeIn(1.f);
+
+	// 바로 m_arrObj를 통해 오브젝트들의 start를 호출해야하므로, 위의 object들은 AddObject를 해야한다.
+	// Event로 미루면 start에서 비어있는 m_arrObj 배열을 순환한다.
+	CScene::start(); 
 }
 
 void CScene_Start::Exit()

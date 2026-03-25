@@ -32,6 +32,17 @@ void CScene::AddObject(CObject* _pObj, GROUP_TYPE _eType)
 	m_arrObj[(UINT)_eType].push_back(_pObj);
 }
 
+void CScene::start()
+{
+	for (UINT i = 0; i < (UINT)GROUP_TYPE::END; i++)
+	{
+		for (size_t j = 0; j < m_arrObj[i].size(); j++)
+		{
+			m_arrObj[i][j]->start();
+		}
+	}
+}
+
 void CScene::update()
 {
 	//ClearDeadObj();

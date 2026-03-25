@@ -67,6 +67,7 @@ private:
 	void SetDead() { m_bIsAlive = false; }
 
 public:
+	virtual void start() {}	// 씬 시작 직전에 호출
 	virtual void update();
 	virtual void finalupdate();
 	virtual void render(HDC _dc);

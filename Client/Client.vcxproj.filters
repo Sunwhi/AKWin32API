@@ -188,6 +188,12 @@
     <Filter Include="Engine\07. Component\AI\State\Jump">
       <UniqueIdentifier>{3548bd7d-54d7-42fa-9229-91bf8de7b70f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Engine\07. Component\Gravity">
+      <UniqueIdentifier>{0f1c4a40-63c4-4b01-a206-58ad1b1e40a6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\04. Object\Ground">
+      <UniqueIdentifier>{4864c708-e396-4570-ad53-d28c483b6ce2}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CCore.h">
@@ -375,6 +381,8 @@
     <ClInclude Include="CRigidBody.h">
       <Filter>Engine\07. Component\RigidBody</Filter>
     </ClInclude>
+    <ClInclude Include="CGravity.h" />
+    <ClInclude Include="CGround.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CCore.cpp">
@@ -545,6 +553,8 @@
     <ClCompile Include="CRigidBody.cpp">
       <Filter>Engine\07. Component\RigidBody</Filter>
     </ClCompile>
+    <ClCompile Include="CGravity.cpp" />
+    <ClCompile Include="CGround.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">

@@ -5,9 +5,12 @@ class CObject;
 class CRenderComponent
 	:public CComponent
 {
+public:
+	virtual void render(HDC _dc) override;
+	virtual CComponent* Clone() override;
 
 public:
-	CRenderComponent(CObject* _pOwner, COMP_TYPE _eType);
+	CRenderComponent(CObject* _pOwner);
 	virtual ~CRenderComponent();
 };
 

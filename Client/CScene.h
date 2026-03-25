@@ -18,6 +18,7 @@ public:
 	void SetTileCount(Vec2 _vCount) { m_vTileCount = _vCount; }
 	
 public:
+	virtual void start();
 	virtual void update();
 	virtual void finalupdate();
 	virtual void render(HDC _dc);

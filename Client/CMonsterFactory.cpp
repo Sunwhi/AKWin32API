@@ -35,7 +35,7 @@ CMonster* CMonsterFactory::CreateMonster(MON_TYPE _eType, Vec2 _vPos, Vec2 _vSca
 		pAI->AddState(new CMonIdleState);
 		pAI->AddState(new CMonTraceState);
 		pAI->SetCurState(L"Idle");
-		pMon->AddComponent(pAI);
+		//pMon->AddComponent(pAI);
 
 		CStatComponent* pStat = new CStatComponent(pMon);
 		tStatInfo info = {};

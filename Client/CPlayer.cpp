@@ -24,7 +24,7 @@
 #include "CPlayerIdleState.h"
 #include "CPlayerWalkState.h"
 #include "CPlayerJumpState.h"
-
+#include "CGravity.h"
 
 CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	: CObject(_vPos, _vScale)
@@ -34,22 +34,15 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	//AddComponent(new CTexComponent(this, L"PlayerTex", L"texture\\naruto.bmp", RGB(144, 176, 216)));
 	AddComponent(new CSpreadShoot(this, GROUP_TYPE::P_MISSILE, 1, 0.f, 400.f));
 	AddComponent(new CPlayerController(this, COMP_TYPE::PLAYER_CONTROL, 200.f));
-	AddComponent(new CCollider(this, Vec2(0.f, 0.f), Vec2(30.f, 40.f)));
+	AddComponent(new CCollider(this, Vec2(0.f, 8.f), Vec2(25.f, 40.f)));
 
 
 	CAnimator* pAnimator = new CAnimator(this);
 	CTexture* pTex = CResMgr::GetInstance()->LoadTexture(L"player", L"texture\\naruto_full_right.bmp", RGB(144, 176, 216));
-	pAnimator->CreateAnimation(L"player_idle", pTex, Vec2(25.f, 0.f), Vec2(49.f, 60.f), Vec2(49.f,0.f), Vec2(0.f, -20.f), 0.1f, 6);
-	pAnimator->CreateAnimation(L"player_walk", pTex, Vec2(25.f, 70.f), Vec2(38.f, 60.f), Vec2(40.f,0.f), Vec2(0.f, -20.f), 0.1f, 6);
-	pAnimator->CreateAnimation(L"player_jump", pTex, Vec2(24.f, 331.f), Vec2(49.f, 60.f), Vec2(49.f, 0.f), Vec2(0.f, -20.f), 0.1f, 8);
-	//pAnimator->Play(L"player_idle", true);
+	pAnimator->CreateAnimation(L"player_idle", pTex, Vec2(25.f, 0.f), Vec2(49.f, 60.f), Vec2(49.f,0.f), Vec2(0.f, 0.f), 0.1f, 6);
+	pAnimator->CreateAnimation(L"player_walk", pTex, Vec2(25.f, 70.f), Vec2(38.f, 54.f), Vec2(40.f,0.f), Vec2(0.f, 0.f), 0.1f, 6);
+	pAnimator->CreateAnimation(L"player_jump", pTex, Vec2(24.f, 331.f), Vec2(49.f, 60.f), Vec2(49.f, 0.f), Vec2(0.f, 0.f), 0.1f, 8);
 
-	/*CAnimation* pAnim = pAnimator->FindAnimation(L"player_idle");
-	
-	for (int i = 0; i < pAnim->GetMaxFrame(); i++)
-	{
-		pAnim->GetFrame(i).vOffset = Vec2(0.f, -20.f);
-	}*/
 	AddComponent(pAnimator);
 
 
@@ -76,6 +69,11 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	pFSM->AddState(new CPlayerJumpState);
 	pFSM->SetCurState(L"Idle");
 	AddComponent(pFSM);
+
+
+	CGravity* pGrav = new CGravity(this);
+	AddComponent(pGrav);
+
 
 	EvCreateObject(this, GROUP_TYPE::PLAYER);
 }

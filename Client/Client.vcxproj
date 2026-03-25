@@ -156,6 +156,8 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="CGravity.h" />
+    <ClInclude Include="CGround.h" />
     <ClInclude Include="CPlayerIdleState.h" />
     <ClInclude Include="CPlayerJumpState.h" />
     <ClInclude Include="CPlayerWalkState.h" />
@@ -221,6 +223,8 @@
     <ClInclude Include="CUIMgr.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="CGravity.cpp" />
+    <ClCompile Include="CGround.cpp" />
     <ClCompile Include="CPlayerIdleState.cpp" />
     <ClCompile Include="CPlayerJumpState.cpp" />
     <ClCompile Include="CPlayerWalkState.cpp" />

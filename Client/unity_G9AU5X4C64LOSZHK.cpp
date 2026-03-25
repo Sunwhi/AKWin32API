@@ -1,4 +1,10 @@
 
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CGravity.cpp"
+
+
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CGround.cpp"
+
+
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CPlayerIdleState.cpp"
 
 
@@ -27,10 +33,4 @@
 
 
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CCollider.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CCollisionMgr.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CComponent.cpp"
 

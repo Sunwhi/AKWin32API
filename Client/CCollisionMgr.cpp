@@ -133,8 +133,8 @@ bool CCollisionMgr::IsCollision(CCollider* _pLeftCol, CCollider* _pRightCol)
 	Vec2 vLScale = _pLeftCol->GetScale();
 	Vec2 vRScale = _pRightCol->GetScale();
 
-	if (abs(vLPos.x - vRPos.x) < (vLScale.x / 2 + vRScale.x / 2) &&
-		abs(vLPos.y - vRPos.y) < (vRScale.y / 2 + vRScale.y / 2))
+	if (abs(vLPos.x - vRPos.x) < (vLScale.x / 2.f + vRScale.x / 2.f) &&
+		abs(vLPos.y - vRPos.y) < (vLScale.y / 2.f + vRScale.y / 2.f))
 	{
 		return true;
 	}
