@@ -10,12 +10,12 @@ CAnimator::~CAnimator()
 }
 
 CAnimator::CAnimator(CObject* _pOwner)
-	: CComponent(_pOwner, COMP_TYPE::RENDER), m_mapAnim{}, m_pCurAnim{}, m_bRepeat{ false }
+	: CComponent(_pOwner, COMP_TYPE::RENDER), m_mapAnim{}, m_pCurAnim{}, m_bRepeat{ false }, m_iDir{1}
 {
 }
 
 CAnimator::CAnimator(const CAnimator& _other)
-	:CComponent(_other.m_pOwner, COMP_TYPE::RENDER)
+	:CComponent(_other.m_pOwner, COMP_TYPE::RENDER), m_iDir{ _other.m_iDir }
 {
 	m_mapAnim = _other.m_mapAnim;
 
@@ -46,15 +46,15 @@ void CAnimator::render(HDC _dc)
 	}
 }
 
-void CAnimator::CreateAnimation(const wstring& _strAnimName, CTexture* _pTex, Vec2 _vLT, Vec2 _vSliceSize, 
-								Vec2 _vStep, float _fDuration, int _iFrameCount)
+void CAnimator::CreateAnimation(const wstring& _strAnimName, CTexture* _pTex, Vec2 _vLT, Vec2 _vSliceSize,
+	Vec2 _vStep, Vec2 _vOffset, float _fDuration, int _iFrameCount)
 {
 	CAnimation* pAnim = FindAnimation(_strAnimName);
 	assert(pAnim == nullptr);
 	
 	pAnim = new CAnimation(_strAnimName, this);
 
-	pAnim->Create(_pTex, _vLT, _vSliceSize, _vStep, _fDuration, _iFrameCount);
+	pAnim->Create(_pTex, _vLT, _vSliceSize, _vStep, _vOffset, _fDuration, _iFrameCount);
 
 	m_mapAnim.insert(make_pair(_strAnimName, pAnim));
 }

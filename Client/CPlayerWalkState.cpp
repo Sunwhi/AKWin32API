@@ -22,6 +22,7 @@ void CPlayerWalkState::Enter()
 {
 	CStateMachine* pFSM = GetFSM();
 	CAnimator* pAnim = (CAnimator*)pFSM->GetOwner()->GetComponent(COMP_TYPE::RENDER);
+ 	int dir = pAnim->GetDir();
 	pAnim->Play(L"player_walk", true);
 }
 

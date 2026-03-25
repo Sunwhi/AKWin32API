@@ -62,6 +62,8 @@ void CStateMachine::SetCurState(const wstring& _strState)
 {
 	m_pCurState = GetState(_strState);
 	assert(m_pCurState);
+
+	m_pCurState->Enter();
 }
 
 void CStateMachine::ChangeState(const wstring& _strState)
@@ -78,4 +80,4 @@ void CStateMachine::ChangeState(const wstring& _strState)
 
 		m_pCurState->Enter();
 	}
-}
+ }

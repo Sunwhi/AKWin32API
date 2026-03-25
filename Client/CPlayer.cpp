@@ -39,17 +39,17 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 
 	CAnimator* pAnimator = new CAnimator(this);
 	CTexture* pTex = CResMgr::GetInstance()->LoadTexture(L"player", L"texture\\naruto_full_right.bmp", RGB(144, 176, 216));
-	pAnimator->CreateAnimation(L"player_idle", pTex, Vec2(25.f, 0.f), Vec2(49.f, 60.f), Vec2(49.f,0.f), 0.1f, 6);
-	pAnimator->CreateAnimation(L"player_walk", pTex, Vec2(25.f, 70.f), Vec2(38.f, 60.f), Vec2(40.f,0.f), 0.1f, 6);
-	pAnimator->CreateAnimation(L"player_jump", pTex, Vec2(24.f, 331.f), Vec2(49.f, 60.f), Vec2(49.f, 0.f), 0.1f, 8);
+	pAnimator->CreateAnimation(L"player_idle", pTex, Vec2(25.f, 0.f), Vec2(49.f, 60.f), Vec2(49.f,0.f), Vec2(0.f, -20.f), 0.1f, 6);
+	pAnimator->CreateAnimation(L"player_walk", pTex, Vec2(25.f, 70.f), Vec2(38.f, 60.f), Vec2(40.f,0.f), Vec2(0.f, -20.f), 0.1f, 6);
+	pAnimator->CreateAnimation(L"player_jump", pTex, Vec2(24.f, 331.f), Vec2(49.f, 60.f), Vec2(49.f, 0.f), Vec2(0.f, -20.f), 0.1f, 8);
 	//pAnimator->Play(L"player_idle", true);
 
-	CAnimation* pAnim = pAnimator->FindAnimation(L"player_idle");
+	/*CAnimation* pAnim = pAnimator->FindAnimation(L"player_idle");
 	
 	for (int i = 0; i < pAnim->GetMaxFrame(); i++)
 	{
 		pAnim->GetFrame(i).vOffset = Vec2(0.f, -20.f);
-	}
+	}*/
 	AddComponent(pAnimator);
 
 
