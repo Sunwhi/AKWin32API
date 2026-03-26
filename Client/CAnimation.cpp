@@ -5,6 +5,7 @@
 #include "CObject.h"
 #include "CTimeMgr.h"
 #include "CCamera.h"
+#include "CPathMgr.h"
 
 CAnimation::CAnimation()
 	: m_strName{}, m_pAnimator{}, m_vecFrm{}, m_pTex{}, m_iCurFrm{ 0 },
@@ -131,4 +132,42 @@ void CAnimation::Create(CTexture* _pTex, Vec2 _vLT, Vec2 _vSliceSize, Vec2 _vSte
 
 		m_vecFrm.push_back(frm);
 	}
+}
+
+void CAnimation::Save(const wstring& _strRelativePath)
+{
+	wstring strFilePath = CPathMgr::GetInstance()->GetContentPath();
+	strFilePath += _strRelativePath;
+
+	FILE* pFile = nullptr;
+	
+	_wfopen_s(&pFile, strFilePath.c_str(), L"wb");
+
+	assert(pFile);
+	
+	// Animation의 이름을 저장
+	m_strName;
+	const wchar_t* pstrName;
+	m_strName.length();
+	wchar_t pstrNameStore;
+	vector<wchar_t> vecName;
+	for (size_t i = 0; i < m_strName.length(); i++)
+	{
+		vecName.push_back(m_strName[i]);
+	}
+	size_t len = m_strName.length();
+
+
+	wstring				m_strName;
+	CAnimator* m_pAnimator;
+	CTexture* m_pTex;			// Animation이 사용하는 texture
+
+	vector<tAnimFrm>	m_vecFrm;		// 프레임 별 정보 모은 vector
+	int					m_iCurFrm;		// 현재 프레임
+
+	float				m_fAcc;			// 시간 누적
+
+	bool				m_bFinish;		// Animation이 끝났는가
+
+	fclose(pFile);
 }

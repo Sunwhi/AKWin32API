@@ -55,7 +55,7 @@ enum class KEY
 struct tKeyInfo
 {
 	//KEY			eKey;
-	KEY_STATE	eKeyState;	// 키의 상태값
+	KEY_STATE	eKeyState;		// 키의 상태값
 	bool		bPrevPush;		// 이전 프레임에서 눌렸는지 여부
 };
 
@@ -66,11 +66,13 @@ class CKeyMgr
 private:
 	vector<tKeyInfo> m_vecKey; 
 	Vec2			 m_vCurMousePos;
+	bool			 m_bKeyPressed;	// 이번 프레임에 어떠한 키라도 눌린적 있는지 여부
 
 public:
 	void Init();
 	void update();
 	KEY_STATE GetKeyState(KEY eKey) { return m_vecKey[(int)eKey].eKeyState; }
 	Vec2 GetMousePos() const { return m_vCurMousePos; } 
+	bool GetKeyPressed() const { return m_bKeyPressed; }
 };
 

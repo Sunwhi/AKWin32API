@@ -121,7 +121,7 @@ void CScene_Start::Enter()
 	if (!LoadStoredObj())
 	{
 		// Player Object 추가
-		Vec2 vPos(640.f, 400.f);
+		Vec2 vPos(640.f, 200.f);
 		Vec2 vScale(50.f, 50.f);
 		CPlayer* pPlayer = new CPlayer(vPos, vScale);
 		//CCamera::GetInstance()->SetTarget(pPlayer);
@@ -130,8 +130,8 @@ void CScene_Start::Enter()
 	
 	m_tSpawnerInfo arrInfo[] =
 	{
-		{MON_TYPE::FIX, Vec2(640.f, 300.f), Vec2(), 1},
-		{MON_TYPE::FIX, Vec2(640.f, 340.f), Vec2(), 1},
+		//{MON_TYPE::FIX, Vec2(640.f, 300.f), Vec2(), 1},
+		//{MON_TYPE::FIX, Vec2(640.f, 340.f), Vec2(), 1},
 		{MON_TYPE::WAVE, Vec2(), Vec2(-25.f,200.f), 3},
 		{MON_TYPE::LR, Vec2(0.f,200.f), Vec2(640.f, 0.f), 1},
 		{MON_TYPE::CIRCLE, Vec2(), Vec2(320.f, 320.f), 2},
@@ -149,8 +149,8 @@ void CScene_Start::Enter()
 
 	// 땅 물체 배치
 	CGround* pGround = new CGround();
-	pGround->SetPos(Vec2(640.f, 660.f));
-	pGround->SetScale(Vec2(200.f, 60.f));
+	pGround->SetPos(Vec2(640.f, 400.f));
+	pGround->SetScale(Vec2(400.f, 60.f));
  	//EvCreateObject(pGround, GROUP_TYPE::GROUND);
 	AddObject(pGround, GROUP_TYPE::GROUND);
 

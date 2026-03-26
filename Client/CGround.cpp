@@ -63,7 +63,7 @@ void CGround::OnCollision(CCollider* _pOther)
 		CObject* pOtherObj = _pOther->GetOwner();
 
 		CGravity* pGravity = (CGravity*)pOtherObj->GetComponent(COMP_TYPE::GRAVITY);
-		pGravity->SetGround(true);
+		//pGravity->SetGround(true);
 
 		Vec2 vObjPos = _pOther->GetFinalPos();//_pOther->GetOwner()->GetPos();
 		Vec2 vObjScale = _pOther->GetScale();//_pOther->GetOwner()->GetScale();
@@ -88,17 +88,18 @@ void CGround::OnCollision(CCollider* _pOther)
 		-> 다음 frame의 collider 계산 때 obj의 위치 + offset이므로 offset만큼 collider가 다시 내려감
 		-> 그러므로 기존 Obj를 겹친만큼 올려줘야함.
 		*/
-		pOtherObj->SetPos(Vec2(vObjPos.x, vObjPos.y - fDiff + 1));
+
+		// 충돌을 바닥과 접한 상태로 유지하기 위해 일부러 1픽샐 덜 올림.
+		pOtherObj->SetPos(Vec2(vObjPos.x, vObjPos.y - fDiff));
 	}
 }
 
 void CGround::OnCollisionExit(CCollider* _pOther)
 {
 	CObject* pObj = _pOther->GetOwner();
+	CGravity* pGravity = (CGravity*)pObj->GetComponent(COMP_TYPE::GRAVITY);
 	if (pObj->GetGroup() == GROUP_TYPE::PLAYER)
 	{
-		CGravity* pGrav = (CGravity*)pObj->GetComponent(COMP_TYPE::GRAVITY);
-		pGrav->SetGround(false);
+		pGravity->SetGround(false);
 	}
-
 }

@@ -35,6 +35,7 @@ public:
 	void render(HDC _dc);
 
 	void Create(CTexture* _pTex, Vec2 _vLT, Vec2 _vSliceSize, Vec2 _vStep, Vec2 _vOffset, float _fDuration, int _iFrameCount);
+	void Save(const wstring& _strRelativePath);
 
 public:
 	CAnimation();

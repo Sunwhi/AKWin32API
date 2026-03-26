@@ -38,6 +38,7 @@ int g_arrVK[(int)KEY::LAST] =
 	VK_RBUTTON,//우 클릭
 };
 CKeyMgr::CKeyMgr()
+	:m_bKeyPressed{false}
 {
 }
 CKeyMgr::~CKeyMgr()
@@ -56,6 +57,7 @@ void CKeyMgr::update()
 {
 	//HWND hMainWnd = CCore::GetInstance()->GetMainWindow();
 	HWND hWnd = GetFocus();
+	m_bKeyPressed = false;
 
 	if (hWnd != nullptr)
 	{
@@ -64,6 +66,8 @@ void CKeyMgr::update()
 			// 눌려있을 때
 			if (GetAsyncKeyState(g_arrVK[i]) & 0x8000)
 			{
+				m_bKeyPressed = true;
+
 				if (m_vecKey[i].bPrevPush)
 				{
 					m_vecKey[i].eKeyState = KEY_STATE::HOLD;

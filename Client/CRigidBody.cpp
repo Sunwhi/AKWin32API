@@ -8,7 +8,7 @@
 CRigidBody::CRigidBody(CObject* _pOwner)
 	: CComponent(_pOwner, COMP_TYPE::RIGIDBODY)
 	, m_vForce{}, m_vAccel{}, m_vVelocity{}, m_fMass{1.f}
-	, m_fFricCoeff{ 100.f }, m_fMaxSpeed{ 200.f }
+	, m_fFricCoeff{ 180.f }, m_fMaxSpeedX{ 200.f }, m_fMaxSpeedY{ 500.f }
 {
 }
 
@@ -18,20 +18,21 @@ CRigidBody::~CRigidBody()
 
 void CRigidBody::finalupdate()
 {
+	m_pOwner;
 	if (m_vForce.GetLength() != 0.f)
 	{
-		m_vAccel = m_vForce / m_fMass;
+ 		m_vAccel = m_vForce / m_fMass;
 	}
 	m_vAccel += m_vAccelA;
 
 	m_vVelocity += m_vAccel * fDT;
+
 
 	Vec2 vDir = m_vVelocity;
 	if (vDir.GetLength() != 0)
 	{
 		vDir.SetNormalized();
 	}
-
 	// 속도의 반대 방향으로 마찰력 작용
 	Vec2 vFriction = -vDir * m_fFricCoeff * fDT;
 	if (m_vVelocity.GetLength() < vFriction.GetLength())
@@ -43,10 +44,20 @@ void CRigidBody::finalupdate()
 		m_vVelocity += vFriction;
 	}
 
-	if (m_fMaxSpeed < m_vVelocity.GetLength())
+	// 속도 제한 검사
+	if (m_fMaxSpeedX < abs(m_vVelocity.x))
 	{
-		m_vVelocity.SetNormalized();
-		m_vVelocity *= m_fMaxSpeed;
+		Vec2 vVel = m_vVelocity;
+		vVel.SetNormalized();
+		// x축 이동만 최대속도 조정
+		m_vVelocity.x = vVel.x * m_fMaxSpeedX;
+	}
+	if (m_fMaxSpeedY < abs(m_vVelocity.y))
+	{
+		Vec2 vVel = m_vVelocity;
+		vVel.SetNormalized();
+		// x축 이동만 최대속도 조정
+		m_vVelocity.y = vVel.y * m_fMaxSpeedY;
 	}
 
 	// Velocity만큼 이동

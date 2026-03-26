@@ -11,7 +11,8 @@ private:
     Vec2    m_vVelocity;    // 최종 속도
 
     float   m_fMass;        // 질량
-    float   m_fMaxSpeed;    // 최대 속도
+    float   m_fMaxSpeedX;   // 최대 속도 x
+    float   m_fMaxSpeedY;   // 최대 속도 y
     float   m_fFricCoeff;   // 마찰 계수
     // F = M * A , V += A * DT
 

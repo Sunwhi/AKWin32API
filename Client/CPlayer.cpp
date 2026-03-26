@@ -26,6 +26,7 @@
 #include "CPlayerJumpState.h"
 #include "CGravity.h"
 
+
 CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	: CObject(_vPos, _vScale)
 {

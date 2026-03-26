@@ -4,6 +4,9 @@
 #include "CStateMachine.h"
 #include "CObject.h"
 #include "CPlayer.h"
+#include "CKeyMgr.h"
+#include "CGravity.h"
+#include "CRigidBody.h"
 
 CPlayerIdleState::CPlayerIdleState()
 	: CState(L"Idle")
@@ -16,7 +19,41 @@ CPlayerIdleState::~CPlayerIdleState()
 
 void CPlayerIdleState::update()
 {
-	
+	CStateMachine* pFSM = GetFSM();
+	CObject* pOwner = pFSM->GetOwner();
+	CGravity* pGravity = (CGravity*)pOwner->GetComponent(COMP_TYPE::GRAVITY);
+	CAnimator* pAnim = (CAnimator*)pOwner->GetComponent(COMP_TYPE::RENDER);
+	CRigidBody* pRb = (CRigidBody*)pOwner->GetComponent(COMP_TYPE::RIGIDBODY);
+
+	// space바 누르면 무조건 jump state
+	if (KEY_TAP(KEY::SPACE))
+	{
+		pFSM->ChangeState(L"Jump");
+		pRb->SetVelocity(Vec2(pRb->GetVelocity().x, -300.f));
+		return;
+	}
+
+	if (KEY_HOLD(KEY::A))
+	{
+		if (pAnim->GetDir() == 1)	pAnim->SetDir(-1);
+
+		pFSM->ChangeState(L"Walk");
+	}
+	if (KEY_HOLD(KEY::D))
+	{
+		if (pAnim->GetDir() == -1)	pAnim->SetDir(1);
+
+		pFSM->ChangeState(L"Walk");
+	}
+
+	if (KEY_TAP(KEY::A))
+	{
+		pRb->SetVelocity(Vec2(-100.f, pRb->GetVelocity().y));
+	}
+	if (KEY_TAP(KEY::D))
+	{
+		pRb->SetVelocity(Vec2(100.f, pRb->GetVelocity().y));
+	}
 }
 
 void CPlayerIdleState::Enter()
