@@ -146,28 +146,78 @@ void CAnimation::Save(const wstring& _strRelativePath)
 	assert(pFile);
 	
 	// Animation의 이름을 저장
-	m_strName;
-	const wchar_t* pstrName;
-	m_strName.length();
-	wchar_t pstrNameStore;
-	vector<wchar_t> vecName;
-	for (size_t i = 0; i < m_strName.length(); i++)
+	size_t nameSize = m_strName.length();
+	fwrite(&nameSize, sizeof(size_t), 1, pFile);
+
+	const wchar_t* pstrName = m_strName.c_str();
+	fwrite(pstrName, sizeof(wchar_t) * m_strName.length(), m_strName.length(), pFile);
+	
+
+
+	// tAnimFrm vector 저장
+	size_t frmSize = m_vecFrm.size();
+	fwrite(&frmSize, sizeof(size_t), 1, pFile);
+
+	for (size_t i = 0; i < m_vecFrm.size(); i++)
 	{
-		vecName.push_back(m_strName[i]);
+		tAnimFrm& tFrm = m_vecFrm[i];
+		fwrite(&tFrm, sizeof(tAnimFrm), 1, pFile);
 	}
-	size_t len = m_strName.length();
 
 
-	wstring				m_strName;
-	CAnimator* m_pAnimator;
-	CTexture* m_pTex;			// Animation이 사용하는 texture
 
-	vector<tAnimFrm>	m_vecFrm;		// 프레임 별 정보 모은 vector
-	int					m_iCurFrm;		// 현재 프레임
+	const wstring& strTexRelativePath = m_pTex->GetRelativePath();
+	wstring strFilePath = CPathMgr::GetInstance()->GetContentPath();
+	strFilePath += strTexRelativePath;
 
-	float				m_fAcc;			// 시간 누적
+	size_t strLen = strFilePath.length();
+	fwrite(&strLen, sizeof(size_t), 1, pFile);
 
-	bool				m_bFinish;		// Animation이 끝났는가
+	pstrName = strFilePath.c_str();
+	fwrite(&pstrName, sizeof(wchar_t) * strLen, strLen, pFile);
+
+
+
+	fclose(pFile);
+}
+
+void CAnimation::Load(const wstring& _strRelativePath)
+{
+	wstring strFilePath = CPathMgr::GetInstance()->GetContentPath();
+	strFilePath += _strRelativePath;
+
+	FILE* pFile = nullptr;
+
+	_wfopen_s(&pFile, strFilePath.c_str(), L"rb");
+
+	assert(pFile);
+
+	size_t nameSize;
+	fread(&nameSize, sizeof(size_t), 1, pFile);
+
+	wchar_t szName = {};
+	fread(&szName, sizeof(wchar_t) * nameSize, nameSize, pFile);
+	m_strName = szName;
+
+
+	size_t frmSize = 0;
+	fread(&frmSize, sizeof(size_t), 1, pFile);
+
+	m_vecFrm.resize(frmSize);
+	// tAnimFrm vector 불러오기
+	for (size_t i = 0; i < m_vecFrm.size(); i++)
+	{
+		fread(&m_vecFrm[i], sizeof(tAnimFrm), 1, pFile);
+	}
+
+	size_t pathLen;
+	fread(&pathLen, sizeof(size_t), 1, pFile);
+
+	wchar_t szPath = {};
+	fread(&szPath, sizeof(wchar_t) * pathLen, pathLen, pFile);
+
+
+
 
 	fclose(pFile);
 }
