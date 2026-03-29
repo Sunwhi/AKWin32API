@@ -30,17 +30,22 @@ public:
 	tAnimFrm& GetFrame(int _iFrameIdx) { return m_vecFrm[_iFrameIdx]; }
 	size_t GetMaxFrame() { return m_vecFrm.size(); }
 
+	void SetAnimator(CAnimator* _pAnim) { m_pAnimator = _pAnim; }
+	wstring& GetName() { return m_strName; }
+
 public:
 	void update();
 	void render(HDC _dc);
 
 	void Create(CTexture* _pTex, Vec2 _vLT, Vec2 _vSliceSize, Vec2 _vStep, Vec2 _vOffset, float _fDuration, int _iFrameCount);
 	void Save(const wstring& _strRelativePath);
-	void Load(const wstring& _strRelativePath);
+	void Load(const wstring& _strRelativePath, COLORREF _tTransparent);
 
 public:
 	CAnimation();
 	CAnimation(const wstring& _strName, CAnimator* _pAnimator);
 	~CAnimation();
+
+	friend class CAnimator;
 };
 

@@ -59,6 +59,7 @@ void CAnimator::CreateAnimation(const wstring& _strAnimName, CTexture* _pTex, Ve
 	m_mapAnim.insert(make_pair(_strAnimName, pAnim));
 }
 
+
 CAnimation* CAnimator::FindAnimation(const wstring& _strName)
 {
 	map<wstring, CAnimation*>::iterator iter = m_mapAnim.find(_strName);
@@ -70,6 +71,7 @@ CAnimation* CAnimator::FindAnimation(const wstring& _strName)
 	return iter->second;
 }
 
+
 void CAnimator::Play(const wstring& _strName, bool _bRepeat)
 {
 	m_bRepeat = _bRepeat;
@@ -79,6 +81,16 @@ void CAnimator::Play(const wstring& _strName, bool _bRepeat)
 	{
 		m_pCurAnim = pAnim;
 	}
+}
+
+
+void CAnimator::LoadAnimation(const wstring& _strRelativePath, COLORREF _tTransparent)
+{
+	CAnimation* pAnim = new CAnimation();
+	pAnim->Load(_strRelativePath, _tTransparent);
+	pAnim->SetAnimator(this);
+
+	m_mapAnim.insert(make_pair(pAnim->GetName(), pAnim));
 }
 
 CComponent* CAnimator::Clone()

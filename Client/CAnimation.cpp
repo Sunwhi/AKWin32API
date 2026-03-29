@@ -6,6 +6,7 @@
 #include "CTimeMgr.h"
 #include "CCamera.h"
 #include "CPathMgr.h"
+#include "CResMgr.h"
 
 CAnimation::CAnimation()
 	: m_strName{}, m_pAnimator{}, m_vecFrm{}, m_pTex{}, m_iCurFrm{ 0 },
@@ -145,43 +146,47 @@ void CAnimation::Save(const wstring& _strRelativePath)
 
 	assert(pFile);
 	
-	// Animation의 이름을 저장
-	size_t nameSize = m_strName.length();
-	fwrite(&nameSize, sizeof(size_t), 1, pFile);
-
+	// m_strName 이름을 저장한다. m_strName (데이터 직렬화)
+	size_t nameLen = m_strName.length();
 	const wchar_t* pstrName = m_strName.c_str();
-	fwrite(pstrName, sizeof(wchar_t) * m_strName.length(), m_strName.length(), pFile);
+
+	// 문자 길이 저장
+	fwrite(&nameLen, sizeof(size_t), 1, pFile);
+
+	// 문자열 저장
+	fwrite(pstrName, sizeof(wchar_t), nameLen, pFile);
 	
 
 
 	// tAnimFrm vector 저장
-	size_t frmSize = m_vecFrm.size();
-	fwrite(&frmSize, sizeof(size_t), 1, pFile);
+	// 프레임 개수 저장
+	size_t iFrmCount = m_vecFrm.size();
+	fwrite(&iFrmCount, sizeof(size_t), 1, pFile);
 
-	for (size_t i = 0; i < m_vecFrm.size(); i++)
-	{
-		tAnimFrm& tFrm = m_vecFrm[i];
-		fwrite(&tFrm, sizeof(tAnimFrm), 1, pFile);
-	}
+	// 모든 프레임 정보 저장
+	fwrite(m_vecFrm.data(), sizeof(tAnimFrm), iFrmCount, pFile);
 
 
 
-	const wstring& strTexRelativePath = m_pTex->GetRelativePath();
-	wstring strFilePath = CPathMgr::GetInstance()->GetContentPath();
-	strFilePath += strTexRelativePath;
+	// Texture 저장
+	wstring& strKey = m_pTex->GetKey();
+	const wchar_t* pstrKey = strKey.c_str();
+	size_t iLen = strKey.length();
+	fwrite(&iLen, sizeof(size_t), 1, pFile);
+	fwrite(pstrKey, sizeof(wchar_t), iLen, pFile);
 
-	size_t strLen = strFilePath.length();
-	fwrite(&strLen, sizeof(size_t), 1, pFile);
-
-	pstrName = strFilePath.c_str();
-	fwrite(&pstrName, sizeof(wchar_t) * strLen, strLen, pFile);
+	wstring& strPath = m_pTex->GetRelativePath();
+	const wchar_t* pstrPath = strPath.c_str();
+	iLen = strPath.length();
+	fwrite(&iLen, sizeof(size_t), 1, pFile);
+	fwrite(pstrPath, sizeof(wchar_t), iLen, pFile);
 
 
 
 	fclose(pFile);
 }
 
-void CAnimation::Load(const wstring& _strRelativePath)
+void CAnimation::Load(const wstring& _strRelativePath, COLORREF _tTransparent)
 {
 	wstring strFilePath = CPathMgr::GetInstance()->GetContentPath();
 	strFilePath += _strRelativePath;
@@ -192,30 +197,42 @@ void CAnimation::Load(const wstring& _strRelativePath)
 
 	assert(pFile);
 
-	size_t nameSize;
-	fread(&nameSize, sizeof(size_t), 1, pFile);
+	// m_strName 문자열 읽어오기
+	size_t iLen;
+	fread(&iLen, sizeof(size_t), 1, pFile);
 
-	wchar_t szName = {};
-	fread(&szName, sizeof(wchar_t) * nameSize, nameSize, pFile);
+	wchar_t szName[256] = {};
+	fread(szName, sizeof(wchar_t), iLen, pFile);
 	m_strName = szName;
 
 
-	size_t frmSize = 0;
-	fread(&frmSize, sizeof(size_t), 1, pFile);
 
-	m_vecFrm.resize(frmSize);
+
 	// tAnimFrm vector 불러오기
-	for (size_t i = 0; i < m_vecFrm.size(); i++)
-	{
-		fread(&m_vecFrm[i], sizeof(tAnimFrm), 1, pFile);
-	}
+	size_t iFrameCount = 0;
+	fread(&iFrameCount, sizeof(size_t), 1, pFile);
 
-	size_t pathLen;
-	fread(&pathLen, sizeof(size_t), 1, pFile);
+	m_vecFrm.resize(iFrameCount);
+	fread(m_vecFrm.data(), sizeof(tAnimFrm), iFrameCount, pFile);
+	assert(m_vecFrm.size() == iFrameCount);
 
-	wchar_t szPath = {};
-	fread(&szPath, sizeof(wchar_t) * pathLen, pathLen, pFile);
 
+
+	// Texture 불러오기
+	wstring strKey, strPath;
+	iLen;
+	wchar_t szKey[256] = {};
+	wchar_t szPath[256] = {};
+	fread(&iLen, sizeof(size_t), 1, pFile);
+	fread(szKey, sizeof(wchar_t), iLen, pFile);
+
+	fread(&iLen, sizeof(size_t), 1, pFile);
+	fread(szPath, sizeof(wchar_t), iLen, pFile);
+
+	strKey = szKey;
+	strPath = szPath;
+
+	m_pTex = CResMgr::GetInstance()->LoadTexture(strKey, strPath, _tTransparent);
 
 
 

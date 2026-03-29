@@ -42,6 +42,17 @@ void CPlayerJumpState::update()
 			if (pAnim->GetDir() == -1)	pAnim->SetDir(1);
 			pRb->AddForce(Vec2(200.f, 0.f));
 		}
+
+		if (KEY_TAP(KEY::A))
+		{
+			Vec2 vVel = pRb->GetVelocity();
+			pRb->SetVelocity(Vec2(-100.f, vVel.y));
+		}
+		if (KEY_TAP(KEY::D))
+		{
+			Vec2 vVel = pRb->GetVelocity();
+			pRb->SetVelocity(Vec2(100.f, vVel.y));
+		}
 	}
 	else
 	{
