@@ -1,10 +1,4 @@
 
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CObject.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CPathMgr.cpp"
-
-
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CRandomMgr.cpp"
 
 

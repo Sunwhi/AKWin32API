@@ -2,6 +2,8 @@
 #include "CResMgr.h"
 #include "CTexture.h"
 #include "CPathMgr.h"
+#include "CSound.h"
+#include "CSoundMgr.h"
 
 CResMgr::CResMgr()
 	: m_mapTex{}
@@ -22,12 +24,6 @@ CTexture* CResMgr::LoadTexture(const wstring& _strKey, const wstring& _strRelati
 	{
 		return pTex;
 	}
-
-	//auto iter = m_mapTex.find(_strKey);
-	//if (iter != m_mapTex.end())
-	//{
-	//	return (CTexture*)m_mapTex[_strKey];
-	//}
 
 	pTex = new CTexture;
 
@@ -73,3 +69,55 @@ CTexture* CResMgr::CreateTexture(const wstring& _strKey, UINT iWidth, UINT iHeig
 
 	return pTex;
 }
+
+CSound* CResMgr::LoadSound(const wstring& _strKey, const wstring& _strRelativePath)
+{
+	CSound* pSound = FindSound(_strKey);
+	if (pSound != nullptr)
+		return pSound;
+
+	pSound = new CSound;
+
+	wstring strPath = CPathMgr::GetInstance()->GetContentPath();
+	strPath += _strRelativePath;
+
+	pSound->Load(strPath);
+
+	pSound->SetKey(_strKey);
+	pSound->SetRelativePath(_strRelativePath);
+
+	m_mapSound.insert(make_pair(_strKey, pSound));
+
+	return pSound;
+}
+
+CSound* CResMgr::FindSound(const wstring& _strKey)
+{
+	map<wstring, CSound*>::iterator iter = m_mapSound.find(_strKey);
+	if (iter == m_mapSound.end())
+	{
+		return nullptr;
+	}
+	else
+	{
+		return iter->second;
+	}
+}
+
+//CSound* CResMgr::CreateSound(const wstring& _strKey)
+//{
+//	CSound* pSound = FindSound(_strKey);
+//
+//	if (pSound != nullptr)
+//	{
+//		return pSound;
+//	}
+//
+//	pSound = new CSound;
+//
+//	pSound->SetKey(_strKey);
+//
+//	m_mapSound.insert(make_pair(_strKey, pSound));
+//
+//	return pSound;
+//}

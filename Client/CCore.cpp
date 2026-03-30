@@ -14,6 +14,7 @@
 #include "CResMgr.h"
 #include "CSelectGDI.h"
 #include "Client.h"
+#include "CSoundMgr.h"
 
 CCore::CCore()
 	: m_hWnd{ nullptr }, m_ptResolution({}), m_hDC{ nullptr },
@@ -58,9 +59,10 @@ HRESULT CCore::Init(HWND _hWnd, POINT _ptResolution)
 	CTimeMgr::GetInstance()->Init();
 	CKeyMgr::GetInstance()->Init();
 	CCamera::GetInstance()->init();
+	CSoundMgr::GetInstance()->init();
+	// Scene에서 필요한 것들 위에서 init해야함.
 	CSceneMgr::GetInstance()->Init();
 	CMissileMgr::GetInstance()->init();
-
 
 	return S_OK;
 }

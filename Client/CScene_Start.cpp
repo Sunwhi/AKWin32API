@@ -28,6 +28,9 @@
 #include "CTimeMgr.h"
 #include "CRigidBody.h"
 #include "CGround.h"
+#include "CSound.h"
+#include "CSoundMgr.h"
+#include "CResMgr.h"
 
 CScene_Start::CScene_Start()
 	: m_bForceOn{}, m_vCenterPos{}, m_fCurRadius{ 0.f }, m_fMaxRadius{ 200.f }, m_fForce{ 200.f }
@@ -172,6 +175,11 @@ void CScene_Start::Enter()
 	// 바로 m_arrObj를 통해 오브젝트들의 start를 호출해야하므로, 위의 object들은 AddObject를 해야한다.
 	// Event로 미루면 start에서 비어있는 m_arrObj 배열을 순환한다.
 	CScene::start(); 
+
+
+	CSound* pSound = CResMgr::GetInstance()->LoadSound(L"TestBGM", L"sound\\TestBGM.wav");
+	pSound->PlayBGM(true);
+	pSound->SetVolume(50.f);
 }
 
 void CScene_Start::Exit()
@@ -184,5 +192,4 @@ void CScene_Start::Exit()
 void CScene_Start::CreateForce()
 {
 	m_vCenterPos = CCamera::GetInstance()->GetRealPos(MOUSE_POS);
-
 }
