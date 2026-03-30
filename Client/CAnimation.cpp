@@ -146,42 +146,48 @@ void CAnimation::Save(const wstring& _strRelativePath)
 
 	assert(pFile);
 	
-	// m_strName 이름을 저장한다. m_strName (데이터 직렬화)
-	size_t nameLen = m_strName.length();
-	const wchar_t* pstrName = m_strName.c_str();
+	string str = WStringToString(m_strName);
+	fprintf_s(pFile, "%s", "[Animation 이름]\n");
+	fprintf_s(pFile, "%s", str.c_str());
+	fprintf_s(pFile, "\n\n");
 
-	// 문자 길이 저장
-	fwrite(&nameLen, sizeof(size_t), 1, pFile);
-
-	// 문자열 저장
-	fwrite(pstrName, sizeof(wchar_t), nameLen, pFile);
-	
-
-
-	// tAnimFrm vector 저장
-	// 프레임 개수 저장
-	size_t iFrmCount = m_vecFrm.size();
-	fwrite(&iFrmCount, sizeof(size_t), 1, pFile);
-
-	// 모든 프레임 정보 저장
-	fwrite(m_vecFrm.data(), sizeof(tAnimFrm), iFrmCount, pFile);
+	wstring wstrKey = m_pTex->GetKey();
+	string strKey = WStringToString(wstrKey);
+	wstring wstrPath = m_pTex->GetRelativePath();
+	string strPath = WStringToString(wstrPath);
+	fprintf_s(pFile, "%s", "[Texture의 Key, Path]\n");
+	fprintf_s(pFile, "%s", strKey.c_str());
+	fprintf_s(pFile, "\n");
+	fprintf_s(pFile, "%s", strPath.c_str());
+	fprintf_s(pFile, "\n\n");
 
 
+	fprintf_s(pFile, "%s", "[Frame Count]\n");
+	fprintf_s(pFile, "%d", (int)m_vecFrm.size());
+	fprintf_s(pFile, "\n");
 
-	// Texture 저장
-	wstring& strKey = m_pTex->GetKey();
-	const wchar_t* pstrKey = strKey.c_str();
-	size_t iLen = strKey.length();
-	fwrite(&iLen, sizeof(size_t), 1, pFile);
-	fwrite(pstrKey, sizeof(wchar_t), iLen, pFile);
+	for (int i = 0; i < m_vecFrm.size(); i++)
+	{
+		tAnimFrm frm = m_vecFrm[i];
+		fprintf_s(pFile, "[");
+		fprintf_s(pFile, "%d%s", i, "번째 Frame]\n");
 
-	wstring& strPath = m_pTex->GetRelativePath();
-	const wchar_t* pstrPath = strPath.c_str();
-	iLen = strPath.length();
-	fwrite(&iLen, sizeof(size_t), 1, pFile);
-	fwrite(pstrPath, sizeof(wchar_t), iLen, pFile);
+		fprintf_s(pFile, "%s", "Left Top\n");
+		fprintf_s(pFile, "%d %d", (int)frm.vLT.x, (int)frm.vLT.y);
+		fprintf_s(pFile, "\n\n");
 
+		fprintf_s(pFile, "%s", "Slice Size\n");
+		fprintf_s(pFile, "%d %d", (int)frm.vSliceSize.x, (int)frm.vSliceSize.y);
+		fprintf_s(pFile, "\n\n");
+		
+		fprintf_s(pFile, "%s", "Offset\n");
+		fprintf_s(pFile, "%d %d", (int)frm.vOffset.x, (int)frm.vOffset.y);
+		fprintf_s(pFile, "\n\n");
 
+		fprintf_s(pFile, "%s", "Duration\n");
+		fprintf_s(pFile, "%f", frm.fDuration);
+		fprintf_s(pFile, "\n\n");
+	}
 
 	fclose(pFile);
 }
@@ -197,44 +203,106 @@ void CAnimation::Load(const wstring& _strRelativePath, COLORREF _tTransparent)
 
 	assert(pFile);
 
-	// m_strName 문자열 읽어오기
-	size_t iLen;
-	fread(&iLen, sizeof(size_t), 1, pFile);
-
-	wchar_t szName[256] = {};
-	fread(szName, sizeof(wchar_t), iLen, pFile);
-	m_strName = szName;
+	int enter = 0;
 
 
+	/////////////////////////////////////////
+	// [Animation 이름]
+	ReadString(pFile);
+	m_strName = StringToWString(ReadString(pFile));
 
 
-	// tAnimFrm vector 불러오기
-	size_t iFrameCount = 0;
-	fread(&iFrameCount, sizeof(size_t), 1, pFile);
+	// 빈 개행문자 처리
+	ReadString(pFile);
+
+
+	////////////////////////////////
+	// [Texture의 key, path]
+	ReadString(pFile);
+	wstring wstrKey = StringToWString(ReadString(pFile));
+	wstring wstrPath = StringToWString(ReadString(pFile));
+
+	m_pTex = CResMgr::GetInstance()->LoadTexture(wstrKey, wstrPath, _tTransparent);
+
+
+	ReadString(pFile);
+
+
+	//////////////////////////////
+	// [AnimFrm 정보]
+	StringToWString(ReadString(pFile)); // [Frame Count]
+	int iFrameCount = 0;
+ 	fscanf_s(pFile, "%d", &iFrameCount);
+
+	ReadString(pFile);
 
 	m_vecFrm.resize(iFrameCount);
-	fread(m_vecFrm.data(), sizeof(tAnimFrm), iFrameCount, pFile);
-	assert(m_vecFrm.size() == iFrameCount);
+	for (int i = 0; i < iFrameCount; i++)
+	{
+		while (true)
+		{
+			string str = ReadString(pFile);
 
-
-
-	// Texture 불러오기
-	wstring strKey, strPath;
-	iLen;
-	wchar_t szKey[256] = {};
-	wchar_t szPath[256] = {};
-	fread(&iLen, sizeof(size_t), 1, pFile);
-	fread(szKey, sizeof(wchar_t), iLen, pFile);
-
-	fread(&iLen, sizeof(size_t), 1, pFile);
-	fread(szPath, sizeof(wchar_t), iLen, pFile);
-
-	strKey = szKey;
-	strPath = szPath;
-
-	m_pTex = CResMgr::GetInstance()->LoadTexture(strKey, strPath, _tTransparent);
-
+			if (!strcmp(str.c_str(), "Left Top"))
+			{
+				fscanf_s(pFile, "%f", &m_vecFrm[i].vLT.x);
+				fscanf_s(pFile, "%f", &m_vecFrm[i].vLT.y);
+			}
+			else if (!strcmp(str.c_str(), "Slice Size"))
+			{
+				fscanf_s(pFile, "%f", &m_vecFrm[i].vSliceSize.x);
+				fscanf_s(pFile, "%f", &m_vecFrm[i].vSliceSize.y);
+			}
+			else if (!strcmp(str.c_str(), "Offset"))
+			{
+				fscanf_s(pFile, "%f", &m_vecFrm[i].vOffset.x);
+				fscanf_s(pFile, "%f", &m_vecFrm[i].vOffset.y);
+			}
+			else if (!strcmp(str.c_str(), "Duration"))
+			{
+				fscanf_s(pFile, "%f", &m_vecFrm[i].fDuration);
+				break;
+			}
+		}
+	}
 
 
 	fclose(pFile);
 }
+
+		//// [~번째 프레임]
+		//ReadString(pFile); 
+
+		//// Left Top
+		//ReadString(pFile); 
+		//fscanf_s(pFile, "%f", &m_vecFrm[i].vLT.x);
+		//fscanf_s(pFile, "%f", &m_vecFrm[i].vLT.y);
+
+		//ReadString(pFile);
+		//ReadString(pFile);
+
+
+		//// Slice Size
+		//ReadString(pFile); 
+		//fscanf_s(pFile, "%f", &m_vecFrm[i].vSliceSize.x);
+		//fscanf_s(pFile, "%f", &m_vecFrm[i].vSliceSize.y);
+
+		//ReadString(pFile);
+		//ReadString(pFile);
+
+
+		//// Offset
+		//ReadString(pFile); 
+		//fscanf_s(pFile, "%f", &m_vecFrm[i].vOffset.x);
+		//fscanf_s(pFile, "%f", &m_vecFrm[i].vOffset.y);
+
+		//ReadString(pFile);
+		//ReadString(pFile);
+
+
+		////Duration
+		//ReadString(pFile); 
+		//fscanf_s(pFile, "%f", &m_vecFrm[i].fDuration);
+
+		//ReadString(pFile);
+		//ReadString(pFile);

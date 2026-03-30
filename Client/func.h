@@ -39,3 +39,8 @@ void Safe_Delete_Map(map<T1, T2>& _map)
 	}
 	_map.clear();
 }
+
+string WStringToString(const wstring& _wstr);
+wstring StringToWString(const string& _str);
+
+string ReadString(FILE* _pFile); 

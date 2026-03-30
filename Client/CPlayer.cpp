@@ -44,6 +44,7 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	pAnimator->LoadAnimation(L"animation\\player_idle.anim", RGB(144, 176, 216));
 	pAnimator->LoadAnimation(L"animation\\player_walk.anim", RGB(144, 176, 216));
 	pAnimator->LoadAnimation(L"animation\\player_jump.anim", RGB(144, 176, 216));
+
 	/*pAnimator->CreateAnimation(L"player_idle", pTex, Vec2(25.f, 0.f), Vec2(49.f, 60.f), Vec2(49.f,0.f), Vec2(0.f, 0.f), 0.1f, 6);
 	pAnimator->CreateAnimation(L"player_walk", pTex, Vec2(25.f, 70.f), Vec2(38.f, 54.f), Vec2(40.f,0.f), Vec2(0.f, 0.f), 0.1f, 6);
 	pAnimator->CreateAnimation(L"player_jump", pTex, Vec2(24.f, 331.f), Vec2(49.f, 60.f), Vec2(49.f, 0.f), Vec2(0.f, 0.f), 0.1f, 8);
