@@ -1,7 +1,4 @@
 
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CRandomMgr.cpp"
-
-
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CRenderComponent.cpp"
 
 
@@ -27,4 +24,7 @@
 
 
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CStatComponent.cpp"
+
+
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CState.cpp"
 

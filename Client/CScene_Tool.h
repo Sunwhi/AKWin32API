@@ -1,5 +1,5 @@
 #pragma once
-#include "CScene_Tool.h"
+#include "CScene.h"
 
 class CUI;
 class CScene_Tool :

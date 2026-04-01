@@ -1,7 +1,4 @@
 
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CState.cpp"
-
-
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CTexComponent.cpp"
 
 
@@ -27,4 +24,7 @@
 
 
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\func.cpp"
+
+
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CUIMgr.cpp"
 

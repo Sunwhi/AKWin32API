@@ -13,7 +13,7 @@
 #include "CTexture.h"
 #include "CResMgr.h"
 #include "CSelectGDI.h"
-#include "Client.h"
+//#include "Engine.h"
 #include "CSoundMgr.h"
 
 CCore::CCore()

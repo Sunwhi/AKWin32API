@@ -24,6 +24,7 @@
     <ProjectGuid>{b11b9ec4-5fe6-4a5f-a793-d57910f7256c}</ProjectGuid>
     <RootNamespace>Client</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>Engine</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
@@ -40,13 +41,13 @@
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
-    <ConfigurationType>Application</ConfigurationType>
+    <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>v143</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
-    <ConfigurationType>Application</ConfigurationType>
+    <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
     <PlatformToolset>v143</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
@@ -72,12 +73,14 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <OutDir>$(SolutionDir)Output\bin_Debug\</OutDir>
+    <IntDir>$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
   </PropertyGroup>
   <PropertyGroup>
     <EnableUnitySupport>true</EnableUnitySupport>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(SolutionDir)Output\bin\</OutDir>
+    <IntDir>$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -123,6 +126,7 @@
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <UnityFilesDirectory>$(ProjectDir)</UnityFilesDirectory>
       <CustomUnityFile>false</CustomUnityFile>
+      <AdditionalIncludeDirectories>C:\Users\Sunwhi\source\repos\AKWin32API\Client</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -149,6 +153,7 @@
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <UnityFilesDirectory>$(ProjectDir)</UnityFilesDirectory>
       <CustomUnityFile>false</CustomUnityFile>
+      <AdditionalIncludeDirectories>C:\Users\Sunwhi\source\repos\AKWin32API\Client</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -178,7 +183,6 @@
     <ClInclude Include="CGameObject.h" />
     <ClInclude Include="CMonIdleState.h" />
     <ClInclude Include="CKeyMgr.h" />
-    <ClInclude Include="Client.h" />
     <ClInclude Include="CLifeTime.h" />
     <ClInclude Include="CLRComponent.h" />
     <ClInclude Include="CMissile.h" />
@@ -247,7 +251,6 @@
     <ClCompile Include="CGameObject.cpp" />
     <ClCompile Include="CMonIdleState.cpp" />
     <ClCompile Include="CKeyMgr.cpp" />
-    <ClCompile Include="Client.cpp" />
     <ClCompile Include="CLifeTime.cpp" />
     <ClCompile Include="CLRComponent.cpp" />
     <ClCompile Include="CMissile.cpp" />

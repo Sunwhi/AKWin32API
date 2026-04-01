@@ -1,7 +1,4 @@
 
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CPlayer.cpp"
-
-
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CPlayerController.cpp"
 
 
@@ -27,4 +24,7 @@
 
 
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CPathMgr.cpp"
+
+
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Client\CRandomMgr.cpp"
 
