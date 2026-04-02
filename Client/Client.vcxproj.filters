@@ -35,15 +35,6 @@
     <Filter Include="Engine\03. Manager\SceneMgr">
       <UniqueIdentifier>{a48f57a7-1108-4696-a34a-c9a3724a92f4}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Engine\05. Scene\Scene_Start">
-      <UniqueIdentifier>{a9e8651e-7015-42c8-9029-4af75164e3e5}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\05. Scene\Scene_Tool">
-      <UniqueIdentifier>{7d861772-6ef0-461d-afc7-40fd4deb03ca}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\04. Object\Player">
-      <UniqueIdentifier>{67572b2e-a222-4e47-8963-8c008f94d901}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Engine\04. Object\Monster">
       <UniqueIdentifier>{fb851afb-b9ef-4a16-b234-fc3620d2b3d5}</UniqueIdentifier>
     </Filter>
@@ -208,9 +199,6 @@
     <ClInclude Include="framework.h">
       <Filter>Default</Filter>
     </ClInclude>
-    <ClInclude Include="Resource.h">
-      <Filter>Default</Filter>
-    </ClInclude>
     <ClInclude Include="targetver.h">
       <Filter>Default</Filter>
     </ClInclude>
@@ -232,9 +220,6 @@
     </ClInclude>
     <ClInclude Include="CScene.h">
       <Filter>Engine\05. Scene</Filter>
-    </ClInclude>
-    <ClInclude Include="CScene_Start.h">
-      <Filter>Engine\05. Scene\Scene_Start</Filter>
     </ClInclude>
     <ClInclude Include="CSceneMgr.h">
       <Filter>Engine\03. Manager\SceneMgr</Filter>
@@ -317,12 +302,6 @@
     <ClInclude Include="func.h" />
     <ClInclude Include="CEventMgr.h">
       <Filter>Engine\03. Manager\EventMgr</Filter>
-    </ClInclude>
-    <ClInclude Include="CScene_Tool.h">
-      <Filter>Engine\05. Scene\Scene_Tool</Filter>
-    </ClInclude>
-    <ClInclude Include="CPlayer.h">
-      <Filter>Engine\04. Object\Player</Filter>
     </ClInclude>
     <ClInclude Include="CAnimator.h">
       <Filter>Engine\07. Component\Render\Animator</Filter>
@@ -413,9 +392,6 @@
     <ClCompile Include="CScene.cpp">
       <Filter>Engine\05. Scene</Filter>
     </ClCompile>
-    <ClCompile Include="CScene_Start.cpp">
-      <Filter>Engine\05. Scene\Scene_Start</Filter>
-    </ClCompile>
     <ClCompile Include="CSceneMgr.cpp">
       <Filter>Engine\03. Manager\SceneMgr</Filter>
     </ClCompile>
@@ -498,12 +474,6 @@
     <ClCompile Include="CEventMgr.cpp">
       <Filter>Engine\03. Manager\EventMgr</Filter>
     </ClCompile>
-    <ClCompile Include="CScene_Tool.cpp">
-      <Filter>Engine\05. Scene\Scene_Tool</Filter>
-    </ClCompile>
-    <ClCompile Include="CPlayer.cpp">
-      <Filter>Engine\04. Object\Player</Filter>
-    </ClCompile>
     <ClCompile Include="CAnimator.cpp">
       <Filter>Engine\07. Component\Render\Animator</Filter>
     </ClCompile>
@@ -577,11 +547,6 @@
     <ClCompile Include="CSoundMgr.cpp">
       <Filter>Engine\03. Manager\SoundMgr</Filter>
     </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <ResourceCompile Include="Client.rc">
-      <Filter>Default\리소스 파일</Filter>
-    </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
     <Image Include="small.ico">

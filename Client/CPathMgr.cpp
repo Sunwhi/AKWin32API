@@ -16,6 +16,7 @@ void CPathMgr::init()
 	GetCurrentDirectory(255, m_szContentPath);
 	
 	int len = (int)wcslen(m_szContentPath);
+
 	for (int i = len - 1; i >= 0; i--)
 	{
 		if (m_szContentPath[i] == '\\')
@@ -24,6 +25,7 @@ void CPathMgr::init()
 			break;
 		}
 	}
+
 	wcscat_s(m_szContentPath, 255, L"\\Output\\bin\\content\\");
 	m_szContentPath;
 	//SetWindowText(CCore::GetInstance()->GetMainHwnd(), m_szContentPath);

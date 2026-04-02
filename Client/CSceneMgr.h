@@ -13,7 +13,15 @@ private:
 
 	vector<CObject*>	m_vecLoadObjects;	// 씬 사이에 삭제되지 않고 로드 될 object들 저장
 public:
-	CScene* GetCurScene() { return m_pCurScene; }
+	CScene* GetScene(SCENE_TYPE _eType) 
+	{ 
+		CScene* pScene = m_arrScene[(UINT)_eType];
+		assert(pScene);
+		return pScene;
+	}
+	CScene* GetCurScene() { assert(m_pCurScene); return m_pCurScene; }
+	void SetCurScene(CScene* _pScene) { m_pCurScene = _pScene; }
+
 	CPlayer* GetCurPlayer();
 
 	vector<CObject*>& GetVecLoadObjects() { return m_vecLoadObjects; }
@@ -25,11 +33,14 @@ public:
 		return pObj;
 	}
 	void ClearLoadObjects() { m_vecLoadObjects.clear(); }
+
+
+	void RegisterScene(SCENE_TYPE _eSceneType, CScene* _pAddScene) { m_arrScene[(UINT)_eSceneType] = _pAddScene; }
+
 private:
 	void ChangeScene(SCENE_TYPE _eNext);
 
 public:
-	void Init();
 	void update();
 	void render(HDC _dc);
 

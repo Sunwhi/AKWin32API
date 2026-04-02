@@ -1,11 +1,9 @@
 #include "pch.h"
 #include "CSceneMgr.h"
-#include "CScene_Start.h"
-#include "CScene_Tool.h"
 #include "CScene.h"
 
 CSceneMgr::CSceneMgr()
-	: m_arrScene{}, m_pCurScene{ nullptr }
+	: m_arrScene{ nullptr }, m_pCurScene{ nullptr }
 {
 }
 
@@ -19,22 +17,6 @@ CSceneMgr::~CSceneMgr()
 			delete m_arrScene[i];
 		}
 	}
-}
-
-void CSceneMgr::Init()
-{
-	// Scene 생성
-	m_arrScene[(UINT)SCENE_TYPE::START] = new CScene_Start;
-	m_arrScene[(UINT)SCENE_TYPE::START]->SetName(L"Start Scene");
-	//m_arrScene[(UINT)SCENE_TYPE::STAGE_01] = new CScene_Stage01;
-	//m_arrScene[(UINT)SCENE_TYPE::STAGE_02] = new CScene_Stage02;
-	m_arrScene[(UINT)SCENE_TYPE::TOOL] = new CScene_Tool;
-	m_arrScene[(UINT)SCENE_TYPE::TOOL]->SetName(L"Tool Scene");
-
-
-	// 현재 씬 지정
-	m_pCurScene = m_arrScene[(UINT)SCENE_TYPE::START];
-	m_pCurScene->Enter();
 }
 
 void CSceneMgr::update()

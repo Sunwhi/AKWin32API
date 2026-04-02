@@ -38,11 +38,23 @@ HRESULT CCore::Init(HWND _hWnd, POINT _ptResolution)
 {
 	m_hWnd = _hWnd;
 	m_ptResolution = _ptResolution;
+	
+	
+	// 운영체제에게 현재 모니터의 실제 화면 크기를 물어본다.
+	int iScreenWidth = GetSystemMetrics(SM_CXSCREEN);
+	int iScreenHeight = GetSystemMetrics(SM_CYSCREEN);
+	RECT rt = { 0, 0, iScreenWidth,iScreenHeight };
+	// 타이틀 바 없애기
+	//SetWindowLong(m_hWnd, GWL_STYLE, WS_POPUP);
+
+	// 모니터 크기에 맞게 윈도우 크기설정
+	AdjustWindowRect(&rt, WS_OVERLAPPEDWINDOW, true);
+	SetWindowPos(m_hWnd, nullptr, rt.left, rt.top, rt.right - rt.left, rt.bottom - rt.top, 0);
 
 	// 해상도에 맞게 윈도우 크기 조정
-	RECT rt = { 0, 0, m_ptResolution.x, m_ptResolution.y };
-	AdjustWindowRect(&rt, WS_OVERLAPPEDWINDOW, true);
-	SetWindowPos(m_hWnd, nullptr, 300, 300, rt.right - rt.left, rt.bottom - rt.top, 0);
+	//RECT rt = { 0, 0, m_ptResolution.x, m_ptResolution.y };
+	//AdjustWindowRect(&rt, WS_OVERLAPPEDWINDOW, true);
+	//SetWindowPos(m_hWnd, nullptr, 300, 300, rt.right - rt.left, rt.bottom - rt.top, 0);
 
 	m_hDC = GetDC(m_hWnd);
 
@@ -61,7 +73,6 @@ HRESULT CCore::Init(HWND _hWnd, POINT _ptResolution)
 	CCamera::GetInstance()->init();
 	CSoundMgr::GetInstance()->init();
 	// Scene에서 필요한 것들 위에서 init해야함.
-	CSceneMgr::GetInstance()->Init();
 	CMissileMgr::GetInstance()->init();
 
 	return S_OK;
@@ -102,9 +113,18 @@ void CCore::progress()
 	CSceneMgr::GetInstance()->render(m_pBackBuffTex->GetDC());
 	CTimeMgr::GetInstance()->render(m_pBackBuffTex->GetDC());
 	CCamera::GetInstance()->render(m_pBackBuffTex->GetDC());
+	
 
-	BitBlt(m_hDC, 0, 0, m_ptResolution.x, m_ptResolution.y,
-		m_pBackBuffTex->GetDC(), 0, 0, SRCCOPY);
+	RECT rt;
+	GetClientRect(m_hWnd, &rt);
+	int iWindowWidth = rt.right - rt.left;
+	int iWindowHeight = rt.bottom - rt.top;				
+	SetStretchBltMode(m_hDC, COLORONCOLOR);
+	StretchBlt(m_hDC, 0, 0, iWindowWidth, iWindowHeight,
+		m_pBackBuffTex->GetDC(), 0, 0, m_ptResolution.x, m_ptResolution.y, SRCCOPY);
+
+	/*BitBlt(m_hDC, 0, 0, m_ptResolution.x, m_ptResolution.y,
+		m_pBackBuffTex->GetDC(), 0, 0, SRCCOPY);*/
 
 
 
@@ -113,6 +133,8 @@ void CCore::progress()
 	// ============
 	CEventMgr::GetInstance()->update();
 
+	// wheel dir 초기화
+	CKeyMgr::GetInstance()->ClearKeyState();
 }
 
 void CCore::DockMenu()
@@ -130,10 +152,25 @@ void CCore::DivideMenu()
 
 void CCore::ChangeWindowSize(bool _bMenu)
 {
-	// 해상도에 맞게 윈도우 크기 조정
-	RECT rt = { 0, 0, m_ptResolution.x, m_ptResolution.y };
-	AdjustWindowRect(&rt, WS_OVERLAPPEDWINDOW, _bMenu);
-	SetWindowPos(m_hWnd, nullptr, 300, 300, rt.right - rt.left, rt.bottom - rt.top, 0);
+	if (_bMenu)
+	{
+		// 해상도에 맞게 윈도우 크기 조정
+		RECT rt = { 0, 0, m_ptResolution.x, m_ptResolution.y };
+		AdjustWindowRect(&rt, WS_OVERLAPPEDWINDOW, _bMenu);
+		SetWindowPos(m_hWnd, nullptr, 300, 300, rt.right - rt.left, rt.bottom - rt.top, 0);
+	}
+	else
+	{
+		// 운영체제에게 현재 모니터의 실제 화면 크기를 물어본다.
+		int iScreenWidth = GetSystemMetrics(SM_CXSCREEN);
+		int iScreenHeight = GetSystemMetrics(SM_CYSCREEN);
+		RECT rt = { 0, 0, iScreenWidth, iScreenHeight };
+		//SetWindowLong(m_hWnd, GWL_STYLE, WS_POPUP);
+		AdjustWindowRect(&rt, WS_OVERLAPPEDWINDOW, _bMenu);
+
+		// 모니터 크기에 맞게 윈도우 크기설정
+		SetWindowPos(m_hWnd, nullptr, rt.left, rt.top, rt.right - rt.left, rt.bottom - rt.top, 0);
+	}
 }
 
 void CCore::CreateBrushPen()

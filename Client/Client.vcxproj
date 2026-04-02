@@ -190,10 +190,8 @@
     <ClInclude Include="CMonsterFactory.h" />
     <ClInclude Include="COutOfBound.h" />
     <ClInclude Include="CPanelUI.h" />
-    <ClInclude Include="CPlayer.h" />
     <ClInclude Include="CPlayerController.h" />
     <ClInclude Include="CRigidBody.h" />
-    <ClInclude Include="CScene_Tool.h" />
     <ClInclude Include="CSelectGDI.h" />
     <ClInclude Include="CShootComponent.h" />
     <ClInclude Include="CMonster.h" />
@@ -206,7 +204,6 @@
     <ClInclude Include="CResMgr.h" />
     <ClInclude Include="CScene.h" />
     <ClInclude Include="CSceneMgr.h" />
-    <ClInclude Include="CScene_Start.h" />
     <ClInclude Include="CSpawnComponent.h" />
     <ClInclude Include="CSpreadShoot.h" />
     <ClInclude Include="CStatComponent.h" />
@@ -223,7 +220,6 @@
     <ClInclude Include="framework.h" />
     <ClInclude Include="func.h" />
     <ClInclude Include="pch.h" />
-    <ClInclude Include="Resource.h" />
     <ClInclude Include="struct.h" />
     <ClInclude Include="targetver.h" />
     <ClInclude Include="CUIMgr.h" />
@@ -258,10 +254,8 @@
     <ClCompile Include="CMonsterFactory.cpp" />
     <ClCompile Include="COutOfBound.cpp" />
     <ClCompile Include="CPanelUI.cpp" />
-    <ClCompile Include="CPlayer.cpp" />
     <ClCompile Include="CPlayerController.cpp" />
     <ClCompile Include="CRigidBody.cpp" />
-    <ClCompile Include="CScene_Tool.cpp" />
     <ClCompile Include="CSelectGDI.cpp" />
     <ClCompile Include="CShootComponent.cpp" />
     <ClCompile Include="CMonster.cpp" />
@@ -274,7 +268,6 @@
     <ClCompile Include="CResMgr.cpp" />
     <ClCompile Include="CScene.cpp" />
     <ClCompile Include="CSceneMgr.cpp" />
-    <ClCompile Include="CScene_Start.cpp" />
     <ClCompile Include="CSpawnComponent.cpp" />
     <ClCompile Include="CSpreadShoot.cpp" />
     <ClCompile Include="CStatComponent.cpp" />
@@ -290,9 +283,6 @@
     <ClCompile Include="func.cpp" />
     <ClCompile Include="CUIMgr.cpp" />
     <ClCompile Include="Dummy_CUIMgr.cpp" />
-  </ItemGroup>
-  <ItemGroup>
-    <ResourceCompile Include="Client.rc" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico" />

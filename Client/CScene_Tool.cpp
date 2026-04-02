@@ -8,13 +8,13 @@
 #include "CCore.h"
 #include "CResMgr.h"
 #include "CTexture.h"
-#include "resource.h"
 #include "CTimeMgr.h"
 #include "CUI.h"
 #include "CPanelUI.h"
 #include "CBtnUI.h"
 #include "CUIMgr.h"
 #include "CPathMgr.h"
+#include "Resource.h"
 
 CScene_Tool::CScene_Tool()
 	: m_pUI{ nullptr }
@@ -90,25 +90,25 @@ void CScene_Tool::update()
 		Vec2 vLookAt = CCamera::GetInstance()->GetRealPos(vMousePos);
 		CCamera::GetInstance()->SetLookAt(vLookAt);
 	}*/
-	if (KEY_HOLD(KEY::LEFT))
+	if (KEY_HOLD(KEY::A))
 	{
 		Vec2 vLookAt = CCamera::GetInstance()->GetLookAt();
 		vLookAt.x -= 300.f * fDT;
 		CCamera::GetInstance()->SetLookAt(vLookAt);
 	}
-	if (KEY_HOLD(KEY::UP))
+	if (KEY_HOLD(KEY::W))
 	{
 		Vec2 vLookAt = CCamera::GetInstance()->GetLookAt();
 		vLookAt.y -= 300.f * fDT;
 		CCamera::GetInstance()->SetLookAt(vLookAt);
 	}
-	if (KEY_HOLD(KEY::RIGHT))
+	if (KEY_HOLD(KEY::D))
 	{
 		Vec2 vLookAt = CCamera::GetInstance()->GetLookAt();
 		vLookAt.x += 300.f * fDT;
 		CCamera::GetInstance()->SetLookAt(vLookAt);
 	}
-	if (KEY_HOLD(KEY::DOWN))
+	if (KEY_HOLD(KEY::S))
 	{
 		Vec2 vLookAt = CCamera::GetInstance()->GetLookAt();
 		vLookAt.y += 300.f * fDT;

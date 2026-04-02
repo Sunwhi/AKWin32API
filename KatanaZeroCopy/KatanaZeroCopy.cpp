@@ -4,6 +4,11 @@
 #include "framework.h"
 #include "Engine.h"
 #include "CCore.h"
+#include "CKeyMgr.h"
+#include "Resource.h"
+#include "CScene_Start.h"
+#include "CScene_Tool.h"
+#include "CSceneMgr.h"
 
 #define MAX_LOADSTRING 100
 
@@ -19,6 +24,9 @@ BOOL                InitInstance(HINSTANCE, int);
 LRESULT CALLBACK    WndProc(HWND, UINT, WPARAM, LPARAM);
 INT_PTR CALLBACK    About(HWND, UINT, WPARAM, LPARAM);
 
+////////////
+// Main 함수
+////////////
 int APIENTRY wWinMain(_In_ HINSTANCE hInstance, // 실행된 프로세스의 시작 주소, 가상 메모리 사용(모두 같은 가상 메모리 할당)
     _In_opt_ HINSTANCE hPrevInstance,
     _In_ LPWSTR    lpCmdLine,
@@ -35,7 +43,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, // 실행된 프로세스의 시
 
     // 전역 문자열을 초기화합니다.
     LoadStringW(hInstance, IDS_APP_TITLE, szTitle, MAX_LOADSTRING);
-    LoadStringW(hInstance, IDC_CLIENT, szWindowClass, MAX_LOADSTRING);
+    LoadStringW(hInstance, IDC_KATANAZEROCOPY, szWindowClass, MAX_LOADSTRING);
 
     // 윈도우 정보 등록
     MyRegisterClass(hInstance);
@@ -48,7 +56,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, // 실행된 프로세스의 시
     }
 
     // 단축키 테이블 정보 로딩
-    HACCEL hAccelTable = LoadAccelerators(hInstance, MAKEINTRESOURCE(IDC_CLIENT));
+    HACCEL hAccelTable = LoadAccelerators(hInstance, MAKEINTRESOURCE(IDC_KATANAZEROCOPY));
 
     MSG msg;
 
@@ -58,6 +66,20 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, // 실행된 프로세스의 시
 
         return FALSE;
     }
+
+
+
+    // Scene 등록 및 시작
+    CSceneMgr::GetInstance()->RegisterScene(SCENE_TYPE::START, new CScene_Start);
+    CSceneMgr::GetInstance()->RegisterScene(SCENE_TYPE::TOOL, new CScene_Tool);
+
+    CScene* pToolScene = CSceneMgr::GetInstance()->GetScene(SCENE_TYPE::TOOL);
+    CSceneMgr::GetInstance()->SetCurScene(pToolScene);
+
+    pToolScene->Enter();
+
+
+
 
     // 기본 메시지 루프입니다:
 
@@ -127,10 +149,10 @@ ATOM MyRegisterClass(HINSTANCE hInstance)
     wcex.cbClsExtra = 0;
     wcex.cbWndExtra = 0;
     wcex.hInstance = hInstance;
-    wcex.hIcon = LoadIcon(hInstance, MAKEINTRESOURCE(IDI_CLIENT));
+    wcex.hIcon = LoadIcon(hInstance, MAKEINTRESOURCE(IDC_KATANAZEROCOPY));
     wcex.hCursor = LoadCursor(nullptr, IDC_ARROW);
     wcex.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
-    wcex.lpszMenuName = MAKEINTRESOURCEW(IDC_CLIENT);
+    wcex.lpszMenuName = MAKEINTRESOURCEW(IDC_KATANAZEROCOPY);
     wcex.lpszClassName = szWindowClass; // 이 클래스(설계도)의 이름, key값
     wcex.hIconSm = LoadIcon(wcex.hInstance, MAKEINTRESOURCE(IDI_SMALL));
 
@@ -223,23 +245,12 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
     }
     break;
 
-    case WM_KEYDOWN:
-
-        break;
-
-    case WM_LBUTTONDOWN:
-
-
-        break;
-
-    case WM_LBUTTONUP:
-
-        break;
-
-    case WM_MOUSEMOVE:
-
-        break;
-
+    case WM_MOUSEWHEEL:
+    {
+        int iScroll = GET_WHEEL_DELTA_WPARAM(wParam);
+        CKeyMgr::GetInstance()->SetWheelDir(iScroll);
+    }
+    break;
 
     case WM_DESTROY:
         PostQuitMessage(0);

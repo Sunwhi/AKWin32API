@@ -36,6 +36,8 @@ int g_arrVK[(int)KEY::LAST] =
 
 	VK_LBUTTON,//좌 클릭
 	VK_RBUTTON,//우 클릭
+
+	VK_SCROLL,//스크롤
 };
 CKeyMgr::CKeyMgr()
 	:m_bKeyPressed{false}
@@ -119,4 +121,10 @@ void CKeyMgr::update()
 		}
 	}
 
+}
+
+// wheel dir 초기화
+void CKeyMgr::ClearKeyState()
+{
+	m_iWheelDir = 0;
 }

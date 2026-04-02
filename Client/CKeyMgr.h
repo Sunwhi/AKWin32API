@@ -49,6 +49,8 @@ enum class KEY
 	LBTN,
 	RBTN,
 
+	SCROLL,
+
 	LAST,
 };
 
@@ -67,12 +69,17 @@ private:
 	vector<tKeyInfo> m_vecKey; 
 	Vec2			 m_vCurMousePos;
 	bool			 m_bKeyPressed;	// 이번 프레임에 어떠한 키라도 눌린적 있는지 여부
+	int				 m_iWheelDir; // 휠 방향 (+ : 위 / - : 아래)
 
 public:
 	void Init();
 	void update();
+	void ClearKeyState();
 	KEY_STATE GetKeyState(KEY eKey) { return m_vecKey[(int)eKey].eKeyState; }
 	Vec2 GetMousePos() const { return m_vCurMousePos; } 
 	bool GetKeyPressed() const { return m_bKeyPressed; }
+
+	int GetWheelDir() const { return m_iWheelDir; }
+	void SetWheelDir(int _iDir) { m_iWheelDir = _iDir; }
 };
 

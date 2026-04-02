@@ -1,54 +1,96 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="리소스 파일">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
-    </Filter>
     <Filter Include="KatanaZero">
       <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
       <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
-    <Filter Include="KatanaZero\01.Header">
-      <UniqueIdentifier>{42cb0206-64c2-41f3-b8ac-44b732fe6e51}</UniqueIdentifier>
+    <Filter Include="Default">
+      <UniqueIdentifier>{215e14a0-fdbf-4046-8baf-37f0219cb061}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Default\리소스 파일">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="KatanaZero\pch">
+      <UniqueIdentifier>{6b4cbb83-e4fc-4773-a9df-090cfceb61fb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KatanaZero\Main">
+      <UniqueIdentifier>{0799e61f-7c2e-40e8-8df7-d9b0d24d0dad}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KatanaZero\01.Object">
+      <UniqueIdentifier>{c77f7325-c790-40ce-8cb4-0fe68c7da55b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KatanaZero\02.Component">
+      <UniqueIdentifier>{ba86eada-ecef-4eb3-bca7-2888545d19c7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KatanaZero\03.Scene">
+      <UniqueIdentifier>{b16b1cd8-ab13-41e3-a371-1ae851f6cc16}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KatanaZero\01.Object\Player">
+      <UniqueIdentifier>{7797b292-1f42-47fd-a2d4-7ca0ddb1a6fc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KatanaZero\03.Scene\Scene_Start">
+      <UniqueIdentifier>{8f98d155-c805-4ea3-851c-1ba14a606732}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KatanaZero\03.Scene\Scene_Tool">
+      <UniqueIdentifier>{908ed764-2d01-46ad-870d-ed1cdfe0b609}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="KatanaZeroCopy.h">
-      <Filter>KatanaZero</Filter>
-    </ClInclude>
-    <ClInclude Include="pch.h">
-      <Filter>KatanaZero</Filter>
+    <ClInclude Include="framework.h">
+      <Filter>Default</Filter>
     </ClInclude>
     <ClInclude Include="Resource.h">
-      <Filter>KatanaZero\01.Header</Filter>
+      <Filter>Default</Filter>
     </ClInclude>
     <ClInclude Include="targetver.h">
-      <Filter>KatanaZero\01.Header</Filter>
+      <Filter>Default</Filter>
     </ClInclude>
-    <ClInclude Include="framework.h">
-      <Filter>KatanaZero\01.Header</Filter>
+    <ClInclude Include="KatanaZeroCopy.h">
+      <Filter>KatanaZero\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="pch.h">
+      <Filter>KatanaZero\pch</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Client\CPlayer.h">
+      <Filter>KatanaZero\01.Object\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="CScene_Start.h">
+      <Filter>KatanaZero\03.Scene\Scene_Start</Filter>
+    </ClInclude>
+    <ClInclude Include="CScene_Tool.h">
+      <Filter>KatanaZero\03.Scene\Scene_Tool</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="KatanaZeroCopy.cpp">
-      <Filter>KatanaZero</Filter>
+      <Filter>KatanaZero\Main</Filter>
     </ClCompile>
     <ClCompile Include="pch.cpp">
-      <Filter>KatanaZero</Filter>
+      <Filter>KatanaZero\pch</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Client\CPlayer.cpp">
+      <Filter>KatanaZero\01.Object\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="CScene_Start.cpp">
+      <Filter>KatanaZero\03.Scene\Scene_Start</Filter>
+    </ClCompile>
+    <ClCompile Include="CScene_Tool.cpp">
+      <Filter>KatanaZero\03.Scene\Scene_Tool</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="KatanaZeroCopy.rc">
-      <Filter>리소스 파일</Filter>
+      <Filter>Default\리소스 파일</Filter>
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
     <Image Include="small.ico">
-      <Filter>리소스 파일</Filter>
+      <Filter>Default\리소스 파일</Filter>
     </Image>
     <Image Include="KatanaZeroCopy.ico">
-      <Filter>리소스 파일</Filter>
+      <Filter>Default\리소스 파일</Filter>
     </Image>
   </ItemGroup>
 </Project>
