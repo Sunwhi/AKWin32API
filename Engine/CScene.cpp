@@ -74,12 +74,6 @@ void CScene::render(HDC _dc)
 {
 	for (UINT i = 0; i < (UINT)GROUP_TYPE::END; i++)
 	{
-		if (i == (UINT)GROUP_TYPE::TILE)
-		{
-			//render_tile(_dc);
-			continue;
-		}
-
 		vector<CObject*>& vec = m_arrObj[i];
 		for (int j = 0; j < vec.size(); j++)
 		{

@@ -60,7 +60,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, // 실행된 프로세스의 시
 
     MSG msg;
 
-    if (FAILED(CCore::GetInstance()->Init(g_hWnd, POINT{ 1280,720 })))
+    if (FAILED(CCore::GetInstance()->Init(g_hWnd, POINT{ 1700,1080 })))
     {
         MessageBox(nullptr, L"core init 실패!", L"확인", MB_OK);
 
@@ -235,9 +235,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         // DC의 펜은 기본펜(Black)
         // DC의 브러쉬는 기본 브러쉬(White)
         //hdc->unused = 10; 실제로 존재하지 않는 주소 hdc
-
-
-        //Rectangle(hdc, 1180, 620, 1280, 720);
 
 
         // 그리기 종료

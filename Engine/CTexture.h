@@ -23,5 +23,6 @@ private:
     ~CTexture();
 
     friend class CResMgr;
+    friend class CScene_Tool; // 1회성 복붙 Tex를 Creat할 것이기 때문에 friend로
 };
 

@@ -15,9 +15,12 @@
 #include "CPathMgr.h"
 #include "Resource.h"
 #include "CSelectGDI.h"
+#include "CTileMap.h"
 
 CScene_Tool::CScene_Tool()
-	: m_pUI{ nullptr }, m_vGrid{}, m_pTex{nullptr}
+	: m_pUI{ nullptr }, m_vGrid{}, m_pOriginTex{ nullptr },
+	m_pTileMap{ nullptr }, m_iTileSize{ 36 }, m_bIsDraging{ false },
+	m_pSelectedTex{nullptr}
 {
 }
 
@@ -30,35 +33,8 @@ void CScene_Tool::Enter()
 {
 	CCore::GetInstance()->DockMenu();
 
-	//CreateTile(5, 5, 5);
-
-	/*CUI* pPanelUI = new CPanelUI(false);
-	pPanelUI->SetPos(Vec2(960.f, 0.f));
-	pPanelUI->SetScale(Vec2(320.f, 300.f));
-	pPanelUI->SetName(L"Panel");
-	EvCreateObject(pPanelUI, GROUP_TYPE::UI);
-
-	CBtnUI* pBtnUI = new CBtnUI(false);
-	pBtnUI->SetPos(Vec2(0.f, 0.f));
-	pBtnUI->SetScale(Vec2(100.f, 50.f));
-	pBtnUI->SetClickedCallBack(ChangeScene, 0, 0);
-
-	CBtnUI* pBabyBtn = new CBtnUI(false);
-	pBabyBtn->SetPos(Vec2(0.f, 0.f));
-	pBabyBtn->SetScale(Vec2(50.f, 30.f));
-	pBabyBtn->SetClickedCallBack((SCENE_MEMFUNC)&CScene_Tool::SaveTileData, this);
-
-	pPanelUI->AddChildUI(pBtnUI);
-	pBtnUI->AddChildUI(pBabyBtn);*/
-
-	/*CUI* pPanelUI2 = (CUI*)pPanelUI->CloneObj();
-	pPanelUI2->SetPos(pPanelUI->GetPos() - Vec2(100.f, -50.f));
-	EvCreateObject(pPanelUI2, GROUP_TYPE::UI);
-
-	m_pUI = pPanelUI2;*/
-
+	EnterUISet();
 	LoadStoredObj();
-
 
 	Vec2 vResolution = CCore::GetInstance()->GetResolution();
 	Vec2 vInitLook = vResolution / 2;
@@ -76,35 +52,6 @@ void CScene_Tool::Exit()
 	CCore::GetInstance()->DivideMenu();
 }
 
-void CScene_Tool::render(HDC _dc)
-{
-	CScene::render(_dc);
-
-	CSelectGDI gdi = CSelectGDI(_dc, PEN_TYPE::RED);
-	CSelectGDI gdi2 = CSelectGDI(_dc, BRUSH_TYPE::HOLLOW);
-
-
-	float fLeft = 0.f;
-	float fTop = 0.f;
-	float fRight = 0.f;
-	float fBottom = 0.f;
-
-
-	for (int i = 0; i < m_vGrid.y; i++)
-	{
-		for (int j = 0; j < m_vGrid.x; j++)
-		{
-			fLeft = (float)j * 32;
-			fTop = (float)i * 32;
-			fRight = (float)(j + 1) * 32;
-			fBottom = (float)(i + 1) * 32;
-			Vec2 vLeftTop = CCamera::GetInstance()->GetRenderPos(Vec2(fLeft, fTop));
-			Vec2 vRightBottom = CCamera::GetInstance()->GetRenderPos(Vec2(fRight, fBottom));
-
-			Rectangle(_dc, (int)vLeftTop.x, (int)vLeftTop.y, (int)vRightBottom.x, (int)vRightBottom.y);
-		}
-	}
-}
 
 void CScene_Tool::update()
 {
@@ -119,25 +66,25 @@ void CScene_Tool::update()
 	if (KEY_HOLD(KEY::A))
 	{
 		Vec2 vLookAt = CCamera::GetInstance()->GetLookAt();
-		vLookAt.x -= 300.f * fDT;
+		vLookAt.x -= 400.f * fDT;
 		CCamera::GetInstance()->SetLookAt(vLookAt);
 	}
 	if (KEY_HOLD(KEY::W))
 	{
 		Vec2 vLookAt = CCamera::GetInstance()->GetLookAt();
-		vLookAt.y -= 300.f * fDT;
+		vLookAt.y -= 400.f * fDT;
 		CCamera::GetInstance()->SetLookAt(vLookAt);
 	}
 	if (KEY_HOLD(KEY::D))
 	{
 		Vec2 vLookAt = CCamera::GetInstance()->GetLookAt();
-		vLookAt.x += 300.f * fDT;
+		vLookAt.x += 400.f * fDT;
 		CCamera::GetInstance()->SetLookAt(vLookAt);
 	}
 	if (KEY_HOLD(KEY::S))
 	{
 		Vec2 vLookAt = CCamera::GetInstance()->GetLookAt();
-		vLookAt.y += 300.f * fDT;
+		vLookAt.y += 400.f * fDT;
 		CCamera::GetInstance()->SetLookAt(vLookAt);
 	}
 
@@ -148,11 +95,132 @@ void CScene_Tool::update()
 
 	if (KEY_TAP(KEY::CTRL))
 	{
-		LoadTileTex();
+		LoadResTileMap();
+	}
+
+
+
+	// 타일 드래그해서 옮기기
+	if (KEY_TAP(KEY::LBTN))
+	{
+		m_bIsDraging = true;
+
+		int iWidth = m_pOriginTex->Width();
+		int iHeight = m_pOriginTex->Height();
+
+		// originTex의 시작 위치
+		Vec2 vLeftTop = Vec2(-1 * iWidth, 0);
+
+		Vec2 vMousePos = MOUSE_POS;
+		vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
+		// 0,0으로 조정된 위치
+		Vec2 vOrgMousePos = vMousePos + Vec2((float)iWidth, 0.f);
+
+		Vec2 vTileCount = m_vGrid;	// 이미지의 타일 가로세로 총 개수
+		int iXIdx = (int)vOrgMousePos.x / m_iTileSize;
+		int iYIdx = (int)vOrgMousePos.y / m_iTileSize;
+
+		m_iSelectedImgIdx = iYIdx * (int)vTileCount.x + iXIdx; // 전체 타일 이미지의 몇번째 인덱스를 클릭했는가?
+	}
+
+
+	if (KEY_AWAY(KEY::LBTN))
+	{
+		m_bIsDraging = false;
 	}
 }
 
-void CScene_Tool::LoadTileTex()
+void CScene_Tool::render(HDC _dc)
+{
+	if (m_pOriginTex != nullptr)
+	{
+		render_tex(_dc);
+	}
+	render_selected_tile(_dc);
+
+	CScene::render(_dc);
+}
+
+// 원본 텍스쳐맵 관련 그리기
+void CScene_Tool::render_tex(HDC _dc)
+{
+	// Texture 그리기
+	Vec2 vResolution = CCore::GetInstance()->GetResolution();
+	UINT iHeight = m_pOriginTex->Height();
+	UINT iWidth = m_pOriginTex->Width();
+
+	Vec2 vLeftTop = Vec2((float)(-1) * iWidth, 0.f);
+
+	Vec2 vRenderPos = CCamera::GetInstance()->GetRenderPos(vLeftTop);
+	TransparentBlt(_dc
+		, (int)vRenderPos.x, (int)vRenderPos.y, iWidth, iHeight
+		, m_pOriginTex->GetDC()
+		, 0, 0, iWidth, iHeight
+		, RGB(255, 255, 255));
+
+
+	// 격자 그리기
+	CSelectGDI gdi = CSelectGDI(_dc, PEN_TYPE::BLUE);
+	CSelectGDI gdi2 = CSelectGDI(_dc, BRUSH_TYPE::HOLLOW);
+
+	float fLeft = 0.f;
+	float fTop = 0.f;
+	float fRight = 0.f;
+	float fBottom = 0.f;
+
+	for (int i = 0; i < m_vGrid.y; i++)
+	{
+		for (int j = 0; j < m_vGrid.x; j++)
+		{
+			fLeft = (float)j * 36 + vLeftTop.x;
+			fTop = (float)i * 36 + vLeftTop.y;
+			fRight = (float)(j + 1) * 36 + vLeftTop.x;
+			fBottom = (float)(i + 1) * 36 + vLeftTop.y;
+			Vec2 vLeftTop = CCamera::GetInstance()->GetRenderPos(Vec2(fLeft, fTop));
+			Vec2 vRightBottom = CCamera::GetInstance()->GetRenderPos(Vec2(fRight, fBottom));
+
+			Rectangle(_dc, (int)vLeftTop.x, (int)vLeftTop.y, (int)vRightBottom.x, (int)vRightBottom.y);
+		}
+	}
+}
+
+// 선택된 Drag중인 타일이 그려지는 과정
+void CScene_Tool::render_selected_tile(HDC _dc)
+{
+	if (m_bIsDraging)
+	{
+		if (KEY_HOLD(KEY::LBTN))
+		{
+			Vec2 vMousePos = MOUSE_POS;
+			vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
+			Vec2 vSelectedLT = Vec2(vMousePos.x - m_iTileSize / 2, vMousePos.y - m_iTileSize / 2);		// 현재 선택된 텍스처의 왼쪽 위
+			vSelectedLT = CCamera::GetInstance()->GetRenderPos(vSelectedLT);
+
+			//m_pSelectedTex = new CTexture;
+			//m_pSelectedTex->Create(m_iTileSize, m_iTileSize);
+			Vec2 vTileCount = m_vGrid;
+			int iYIdx = m_iSelectedImgIdx / (int)m_vGrid.x;
+			int iXIdx = m_iSelectedImgIdx % (int)m_vGrid.x;
+
+			int iSelectedX = iXIdx * m_iTileSize;
+			int iSelectedY = iYIdx * m_iTileSize;
+
+			TransparentBlt(_dc
+				, vSelectedLT.x
+				, vSelectedLT.y
+				, m_iTileSize, m_iTileSize
+				, m_pOriginTex->GetDC()
+				, iSelectedX
+				, iSelectedY
+				, m_iTileSize, m_iTileSize
+				, RGB(255, 255, 255));
+		}
+	}
+
+}
+
+// 원본 타일맵 이미지 로드
+void CScene_Tool::LoadResTileMap()
 {
 	wchar_t szName[256] = {};
 
@@ -183,116 +251,49 @@ void CScene_Tool::LoadTileTex()
 
 void CScene_Tool::LoadTex(wstring& _strRelativePath)
 {
+	m_pOriginTex = CResMgr::GetInstance()->LoadTexture(L"bg_haunted", _strRelativePath, RGB(0, 0, 0));
 
+	float fGridX = (float)m_pOriginTex->Width() / m_iTileSize;
+	float fGridY = (float)m_pOriginTex->Height() / m_iTileSize;
+	SetGridIdx(Vec2(fGridX, fGridY));
 }
 
-//void CScene_Tool::SetTileIdx()
-//{
-//	if (KEY_TAP(KEY::LBTN))
-//	{
-//		Vec2 vMousePos = MOUSE_POS;
-//		vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
-//
-//		int iXCol = (int)vMousePos.x / TILE_SIZE;
-//		int iYRow = (int)vMousePos.y / TILE_SIZE;
-//
-//		int iXCount = (int)GetTileCount().x;
-//		int iYCount = (int)GetTileCount().y;
-//
-//		const vector<CObject*>& vecTileObj = GetGroupObject(GROUP_TYPE::TILE);
-//		int iTileIdx = iYRow * iXCount + iXCol;
-//
-//		if (vMousePos.x > iXCount * TILE_SIZE || vMousePos.y > iYCount * TILE_SIZE
-//			|| vMousePos.x < 0.f || vMousePos.y < 0.f)
-//			return;
-//
-//		static_cast<CTile*>(vecTileObj[iTileIdx])->PlusTileIdx();
-//	}
-//}
-//
-//void CScene_Tool::SaveTileData()
-//{
-//	wchar_t szName[256] = {};
-//
-//	OPENFILENAME ofn = {};
-//
-//	ofn.lStructSize = sizeof(OPENFILENAME);
-//	ofn.hwndOwner = CCore::GetInstance()->GetMainHwnd();
-//	ofn.lpstrFile = szName;
-//	ofn.nMaxFile = sizeof(szName);
-//	ofn.lpstrFilter = L"ALL\0*.*\0Tile\0*.tile\0";
-//	ofn.nFilterIndex = 0;
-//	ofn.lpstrFileTitle = nullptr;
-//	ofn.nMaxFileTitle = 0;
-//
-//	wstring strTileFolder = CPathMgr::GetInstance()->GetContentPath();
-//	strTileFolder += L"tile";
-//
-//	ofn.lpstrInitialDir = strTileFolder.c_str();
-//	ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST;
-//
-//	// Modal
-//	if (GetSaveFileName(&ofn))
-//	{
-//		SaveTile(szName);
-//	}
-//}
-//
-//void CScene_Tool::SaveTile(const wstring& _strFilePath)
-//{
-//	// 커널 오브젝트
-//	FILE* pFile = nullptr;
-//
-//	_wfopen_s(&pFile, _strFilePath.c_str(), L"wb");
-//	assert(pFile);
-//
-//	// 데이터 저장
-//	Vec2 vTileCount = GetTileCount();
-//	UINT iXCount = (UINT)vTileCount.x;
-//	UINT iYCount = (UINT)vTileCount.y;
-//	
-//	// 타일의 가로 세로 개수 저장
-//	fwrite(&iXCount, sizeof(UINT), 1, pFile);
-//	fwrite(&iYCount, sizeof(UINT), 1, pFile);
-//
-//	// 타일들의 데이터를 각자 개별로 저장함
-//	const vector<CObject*>& vecTile = GetGroupObject(GROUP_TYPE::TILE);
-//	for (size_t i = 0; i < vecTile.size(); i++)
-//	{
-//		((CTile*)vecTile[i])->SaveTile(pFile);
-//	}
-//
-//	fclose(pFile);
-//}
-//
-//void CScene_Tool::LoadTileData()
-//{
-//	wchar_t szName[256] = {};
-//
-//	OPENFILENAME ofn = {};
-//
-//	ofn.lStructSize = sizeof(OPENFILENAME);
-//	ofn.hwndOwner = CCore::GetInstance()->GetMainHwnd();
-//	ofn.lpstrFile = szName;
-//	ofn.nMaxFile = sizeof(szName);
-//	ofn.lpstrFilter = L"ALL\0*.*\0Tile\0*.tile\0";
-//	ofn.nFilterIndex = 0;
-//	ofn.lpstrFileTitle = nullptr;
-//	ofn.nMaxFileTitle = 0;
-//
-//	wstring strTileFolder = CPathMgr::GetInstance()->GetContentPath();
-//	strTileFolder += L"tile";
-//
-//	ofn.lpstrInitialDir = strTileFolder.c_str();
-//	ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST;
-//
-//	// Modal
-//	if (GetOpenFileName(&ofn))
-//	{
-//		wstring strRelativePath = CPathMgr::GetInstance()->GetRelativePath(szName);
-//		//LoadTile(strRelativePath);
-//	}
-//}
+void CScene_Tool::SaveTileMap()
+{
+}
+
+void CScene_Tool::EnterUISet()
+{
+	Vec2 vResolution = CCore::GetInstance()->GetResolution();
+
+	// 부모 패널
+	CUI* pPanelUI = new CPanelUI(false);
+	pPanelUI->SetPos(Vec2(vResolution.x - 200, 0.f));
+	pPanelUI->SetScale(Vec2(200.f, 50.f));
+	pPanelUI->SetName(L"Panel");
+	EvCreateObject(pPanelUI, GROUP_TYPE::UI);
+
+	// 버튼 1 (Save)
+	CBtnUI* pBtnUI = new CBtnUI(false);
+	pBtnUI->SetPos(Vec2(20.f, 12.5f));
+	pBtnUI->SetScale(Vec2(70.f, 25.f));
+	pBtnUI->SetClickedCallBack(ChangeScene, 0, 0);
+
+	// 버튼 2 (Load)
+	CBtnUI* pBtnUI2 = new CBtnUI(false);
+	pBtnUI2->SetPos(Vec2(110.f, 12.5f));
+	pBtnUI2->SetScale(Vec2(70.f, 25.f));
+	pBtnUI2->SetClickedCallBack(ChangeScene, 0, 0);
+
+
+	pPanelUI->AddChildUI(pBtnUI);
+	pPanelUI->AddChildUI(pBtnUI2);
+
+
+	m_pUI = pPanelUI;
+}
+
+
 
 void ChangeScene(DWORD_PTR, DWORD_PTR)
 {
@@ -323,9 +324,9 @@ INT_PTR CALLBACK TileCountProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lP
 			CScene_Tool* pToolScene = dynamic_cast<CScene_Tool*>(pCurScene);
 			assert(pToolScene);
 
-			//pToolScene->DeleteGroup(GROUP_TYPE::TILE); -> CreateTile로 옮김.
-			pToolScene->SetGridIdx(Vec2((float)iXCount, (float)iYCount)); 
-			//pToolScene->CreateTile(iXCount, iYCount, 5);
+			// Tilemap 생성
+			CTileMap* pTilemap = new CTileMap(Vec2((float)iXCount, (float)iYCount), 36, pToolScene->GetOriginTex());
+			pToolScene->AddObject(pTilemap, GROUP_TYPE::TILEMAP);
 
 			EndDialog(hDlg, LOWORD(wParam));
 			return (INT_PTR)TRUE;

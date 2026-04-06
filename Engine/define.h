@@ -30,7 +30,7 @@
 enum class GROUP_TYPE
 {
 	DEFAULT,
-	TILE,
+	TILEMAP,
 	GROUND,
 	MONSTER,
 	PLAYER,
