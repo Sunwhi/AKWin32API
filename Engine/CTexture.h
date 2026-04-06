@@ -18,7 +18,7 @@ public:
 
     HDC GetDC() { return m_dc; }
 
-private :
+private:
     CTexture();
     ~CTexture();
 

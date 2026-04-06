@@ -36,6 +36,9 @@
     <Filter Include="KatanaZero\03.Scene\Scene_Tool">
       <UniqueIdentifier>{908ed764-2d01-46ad-870d-ed1cdfe0b609}</UniqueIdentifier>
     </Filter>
+    <Filter Include="KatanaZero\01.Object\Tilemap">
+      <UniqueIdentifier>{8b412f0c-f097-4b15-8d7e-e5a9aa4b1d9c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -53,14 +56,17 @@
     <ClInclude Include="pch.h">
       <Filter>KatanaZero\pch</Filter>
     </ClInclude>
-    <ClInclude Include="..\Client\CPlayer.h">
-      <Filter>KatanaZero\01.Object\Player</Filter>
-    </ClInclude>
     <ClInclude Include="CScene_Start.h">
       <Filter>KatanaZero\03.Scene\Scene_Start</Filter>
     </ClInclude>
     <ClInclude Include="CScene_Tool.h">
       <Filter>KatanaZero\03.Scene\Scene_Tool</Filter>
+    </ClInclude>
+    <ClInclude Include="CPlayer.h">
+      <Filter>KatanaZero\01.Object\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="CTileMap.h">
+      <Filter>KatanaZero\01.Object\Tilemap</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -70,14 +76,17 @@
     <ClCompile Include="pch.cpp">
       <Filter>KatanaZero\pch</Filter>
     </ClCompile>
-    <ClCompile Include="..\Client\CPlayer.cpp">
-      <Filter>KatanaZero\01.Object\Player</Filter>
-    </ClCompile>
     <ClCompile Include="CScene_Start.cpp">
       <Filter>KatanaZero\03.Scene\Scene_Start</Filter>
     </ClCompile>
     <ClCompile Include="CScene_Tool.cpp">
       <Filter>KatanaZero\03.Scene\Scene_Tool</Filter>
+    </ClCompile>
+    <ClCompile Include="CPlayer.cpp">
+      <Filter>KatanaZero\01.Object\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="CTileMap.cpp">
+      <Filter>KatanaZero\01.Object\Tilemap</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

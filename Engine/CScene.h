@@ -22,7 +22,6 @@ public:
 	virtual void update();
 	virtual void finalupdate();
 	virtual void render(HDC _dc);
-	void render_tile(HDC _dc);
 
 	virtual void Enter() = 0;	// 해당 씬에 진입시 호출
 	virtual void Exit() = 0;	// 해당 씬 나올 때 호출
@@ -38,9 +37,6 @@ public:
 		return m_arrObj[(UINT)GROUP_TYPE::UI];
 	}
 
-	
-	void CreateTile(UINT _iXCount, UINT _iYCount, int _iMaxTileIdx);
-	void LoadTile(const wstring& _strRelativePath);
 
 public:
 	void StoreLoadObj();	// 다음 씬으로 가져갈 obj들 저장

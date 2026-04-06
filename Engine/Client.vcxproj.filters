@@ -131,9 +131,6 @@
     <Filter Include="Engine\07. Component\Render\Texture">
       <UniqueIdentifier>{44a247da-c847-49f1-8879-1b26936bccb5}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Engine\04. Object\Tile">
-      <UniqueIdentifier>{82ae5ffd-f444-41ed-b839-29aa7fb31330}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Engine\04. Object\UI">
       <UniqueIdentifier>{ccb181e7-80b6-4720-bc2c-b0a7dd9a97ad}</UniqueIdentifier>
     </Filter>
@@ -312,9 +309,6 @@
     <ClInclude Include="CTexComponent.h">
       <Filter>Engine\07. Component\Render\Texture</Filter>
     </ClInclude>
-    <ClInclude Include="CTile.h">
-      <Filter>Engine\04. Object\Tile</Filter>
-    </ClInclude>
     <ClInclude Include="CUIMgr.h">
       <Filter>Engine\03. Manager\UIMgr</Filter>
     </ClInclude>
@@ -482,9 +476,6 @@
     </ClCompile>
     <ClCompile Include="CTexComponent.cpp">
       <Filter>Engine\07. Component\Render\Texture</Filter>
-    </ClCompile>
-    <ClCompile Include="CTile.cpp">
-      <Filter>Engine\04. Object\Tile</Filter>
     </ClCompile>
     <ClCompile Include="CUIMgr.cpp">
       <Filter>Engine\03. Manager\UIMgr</Filter>
