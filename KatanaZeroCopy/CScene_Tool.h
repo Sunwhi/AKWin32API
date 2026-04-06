@@ -10,15 +10,16 @@ class CScene_Tool :
 private:
     CUI*        m_pUI;
 
-    Vec2        m_vGrid;            // 네모 격자 개수
+    Vec2        m_vGridCount;            // 네모 격자 개수
     CTexture*   m_pOriginTex;       // 배치할 원본 타일맵 이미지 텍스처
-    CTileMap*   m_pTileMap;         // 타일을 배치할 전체 타일맵
     int         m_iTileSize;        // 타일 하나 가로세로 크기 36x36
+
+    CTileMap*   m_pTileMap;         // 옮길 타일을 배치할 새로운 타일맵
+                                    // 현재 메뉴바에 타일생성하면 new 할당됨
     
     // Drag 구현
     bool        m_bIsDraging;       // 마우스를 드래그중인가?
-    int         m_iSelectedImgIdx;           // 선택한 타일의 인덱스
-    CTexture*   m_pSelectedTex;     // 선택한 타일을 복사해온다.
+    int         m_iSelectedImgIdx;  // 선택한 타일의 인덱스
 
 public:
     virtual void update() override; 
@@ -33,7 +34,9 @@ public:
     void render_selected_tile(HDC _dc);
 
 public:
-    void SetGridIdx(Vec2 _vGrid) { m_vGrid = _vGrid; }
+    void SetGridIdx(Vec2 _vGrid) { m_vGridCount = _vGrid; }
+
+    void SetTileMap(CTileMap* _pTM) { m_pTileMap = _pTM; }
 
     void LoadResTileMap();
     void LoadTex(wstring& _strRelativePath);
