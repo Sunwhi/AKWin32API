@@ -165,6 +165,7 @@ void CScene_Tool::render(HDC _dc)
 // 원본 텍스쳐맵 관련 그리기
 void CScene_Tool::render_tex(HDC _dc)
 {
+	////////////////
 	// Texture 그리기
 	Vec2 vResolution = CCore::GetInstance()->GetResolution();
 	UINT iHeight = m_pOriginTex->Height();
@@ -180,6 +181,7 @@ void CScene_Tool::render_tex(HDC _dc)
 		, RGB(255, 255, 255));
 
 
+	/////////////
 	// 격자 그리기
 	CSelectGDI gdi = CSelectGDI(_dc, PEN_TYPE::BLUE);
 	CSelectGDI gdi2 = CSelectGDI(_dc, BRUSH_TYPE::HOLLOW);
@@ -188,6 +190,14 @@ void CScene_Tool::render_tex(HDC _dc)
 	float fTop = 0.f;
 	float fRight = 0.f;
 	float fBottom = 0.f;
+	
+	// 절두체 최적화
+	Vec2 vCurLook = CCamera::GetInstance()->GetCurLookAt();
+
+	float fLeftBound = vCurLook.x - vResolution.x / 2;
+	float fTopBound = vCurLook.y - vResolution.y / 2;
+	float fRightBound = vCurLook.x + vResolution.x / 2;
+	float fBottomBound = vCurLook.y + vResolution.y / 2;
 
 	for (int i = 0; i < m_vGridCount.y; i++)
 	{
@@ -197,10 +207,15 @@ void CScene_Tool::render_tex(HDC _dc)
 			fTop = (float)i * 36 + vLeftTop.y;
 			fRight = (float)(j + 1) * 36 + vLeftTop.x;
 			fBottom = (float)(i + 1) * 36 + vLeftTop.y;
-			Vec2 vLeftTop = CCamera::GetInstance()->GetRenderPos(Vec2(fLeft, fTop));
-			Vec2 vRightBottom = CCamera::GetInstance()->GetRenderPos(Vec2(fRight, fBottom));
 
-			Rectangle(_dc, (int)vLeftTop.x, (int)vLeftTop.y, (int)vRightBottom.x, (int)vRightBottom.y);
+			if (!(fRight < fLeftBound || fBottom < fTopBound
+				|| fLeft > fRightBound || fTop > fBottomBound))
+			{
+				Vec2 vLeftTop = CCamera::GetInstance()->GetRenderPos(Vec2(fLeft, fTop));
+				Vec2 vRightBottom = CCamera::GetInstance()->GetRenderPos(Vec2(fRight, fBottom));
+
+				Rectangle(_dc, (int)vLeftTop.x, (int)vLeftTop.y, (int)vRightBottom.x, (int)vRightBottom.y);
+			}
 		}
 	}
 }
@@ -284,10 +299,6 @@ void CScene_Tool::LoadTex(wstring& _strRelativePath)
 	//}
 }
 
-void CScene_Tool::SaveTileMap()
-{
-}
-
 void CScene_Tool::EnterUISet()
 {
 	Vec2 vResolution = CCore::GetInstance()->GetResolution();
@@ -303,7 +314,7 @@ void CScene_Tool::EnterUISet()
 	CBtnUI* pBtnUI = new CBtnUI(false);
 	pBtnUI->SetPos(Vec2(20.f, 12.5f));
 	pBtnUI->SetScale(Vec2(70.f, 25.f));
-	pBtnUI->SetClickedCallBack(ChangeScene, 0, 0);
+	pBtnUI->SetClickedCallBack(m_pTileMap->SaveTileMap(), 0, 0);
 
 	// 버튼 2 (Load)
 	CBtnUI* pBtnUI2 = new CBtnUI(false);
@@ -318,7 +329,6 @@ void CScene_Tool::EnterUISet()
 
 	m_pUI = pPanelUI;
 }
-
 
 
 void ChangeScene(DWORD_PTR, DWORD_PTR)

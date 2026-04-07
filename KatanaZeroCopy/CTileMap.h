@@ -46,6 +46,12 @@ public:
     }
 
 public:
+    void SaveTileMap(const wstring& _strRelativePath, DWORD_PTR);
+    void OpenTileMap(const wstring& _strRelativePath, DWORD_PTR);
+    void LoadTileMap(wstring& _strRelativePath);
+
+public:
+    CTileMap();
     CTileMap(Vec2 _vGrid, int _iPixelSize, CTexture* _pTex);
     ~CTileMap();
 };

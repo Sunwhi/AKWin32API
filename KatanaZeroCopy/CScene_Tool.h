@@ -18,7 +18,7 @@ private:
                                     // 현재 메뉴바에 타일생성하면 new 할당됨
     
     // Drag 구현
-    bool        m_bIsDraging;       // 마우스를 드래그중인가?
+    bool        m_bIsDraging;       // 마우스를 드래그중인가?    
     int         m_iSelectedImgIdx;  // 선택한 타일의 인덱스
 
 public:
@@ -41,7 +41,6 @@ public:
     void LoadResTileMap();
     void LoadTex(wstring& _strRelativePath);
 
-    void SaveTileMap();
 
     CTexture* GetOriginTex() { return m_pOriginTex; }
 public:

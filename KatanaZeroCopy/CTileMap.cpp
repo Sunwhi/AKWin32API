@@ -4,6 +4,13 @@
 #include "CTexture.h"
 #include "CResMgr.h"
 #include "CCore.h"
+#include "CPathMgr.h"
+
+
+CTileMap::CTileMap()
+	:	m_pOriginTex{}, m_vGridCount{}, m_iTileSize{}, m_vecTile{}
+{
+}
 
 CTileMap::CTileMap(Vec2 _vGrid, int _iPixelSize, CTexture* _pTex)
 	: m_pOriginTex{ _pTex }, m_vGridCount{ _vGrid }, m_iTileSize{ _iPixelSize }, m_vecTile{}
@@ -18,8 +25,7 @@ CTileMap::~CTileMap()
 void CTileMap::render(HDC _dc)
 {
 	render_grid(_dc);
-	if(m_pOriginTex != nullptr)
-		render_tile(_dc);
+	if(m_pOriginTex != nullptr)	render_tile(_dc);
 }
 
 void CTileMap::render_grid(HDC _dc)
@@ -113,6 +119,134 @@ void CTileMap::render_tile(HDC _dc)
 			}
 		}
 	}
+}
+
+
+
+
+
+
+void CTileMap::SaveTileMap(const wstring& _strRelativePath, DWORD_PTR)
+{
+	wstring strFilePath = CPathMgr::GetInstance()->GetContentPath();
+	strFilePath += _strRelativePath;
+
+	FILE* pFile = nullptr;
+
+	_wfopen_s(&pFile, strFilePath.c_str(), L"wb");
+	assert(pFile);
+
+	// m_pOriginTex
+	wstring strOrgKey = m_pOriginTex->GetKey();
+	wstring strOrgRelativePath = m_pOriginTex->GetRelativePath();
+	size_t iKeyLen = strOrgKey.length();
+	size_t iPathLen = strOrgRelativePath.length();
+
+	const wchar_t* szBuffer = strOrgKey.c_str();
+	fwrite(&iKeyLen, sizeof(size_t), 1, pFile);
+	fwrite(szBuffer, sizeof(wchar_t), strOrgKey.length(), pFile);
+
+	szBuffer = strOrgRelativePath.c_str();
+	fwrite(&iPathLen, sizeof(size_t), 1, pFile);
+	fwrite(szBuffer, sizeof(wchar_t), strOrgRelativePath.length(), pFile);
+
+	// m_vGridCount
+	fwrite(&m_vGridCount, sizeof(float), 2, pFile);
+
+	// m_iTileSize
+	fwrite(&m_iTileSize, sizeof(int), 1, pFile);
+
+	// m_vecTile
+	for (size_t i = 0; i < m_vecTile.size(); i++)
+	{
+		tTile curTile = m_vecTile[i];
+		int imgIdx = curTile.iImgIdx;
+		bool isSolid = curTile.bSolid;
+
+		fwrite(&imgIdx, sizeof(int), 1, pFile);
+		fwrite(&isSolid, sizeof(bool), 1, pFile);
+	}
+
+	fclose(pFile);
+}
+
+void CTileMap::OpenTileMap(const wstring& _strRelativePath, DWORD_PTR)
+{
+	wchar_t szName[256] = {};
+
+	OPENFILENAME ofn = {};
+
+	ofn.lStructSize = sizeof(OPENFILENAME);
+	ofn.hwndOwner = CCore::GetInstance()->GetMainHwnd();
+	ofn.lpstrFile = szName;
+	ofn.nMaxFile = sizeof(szName);
+	ofn.lpstrFilter = L"ALL\0*.*\0Tile\0*.tile\0";
+	ofn.nFilterIndex = 0;
+	ofn.lpstrFileTitle = nullptr;
+	ofn.nMaxFileTitle = 0;
+
+	wstring strTileFolder = CPathMgr::GetInstance()->GetContentPath();
+	strTileFolder += L"tilemap";
+
+	ofn.lpstrInitialDir = strTileFolder.c_str();
+	ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST;
+
+	// Modal
+	if (GetOpenFileName(&ofn))
+	{
+		wstring strRelativePath = CPathMgr::GetInstance()->GetRelativePath(szName);
+		LoadTileMap(strRelativePath);
+	}
+}
+
+void CTileMap::LoadTileMap(wstring& _strRelativePath)
+{
+	wstring& strFilePath = _strRelativePath;
+	strFilePath += CPathMgr::GetInstance()->GetContentPath();
+
+	FILE* pFile = nullptr;
+
+	_wfopen_s(&pFile, strFilePath.c_str(), L"rb");
+	assert(pFile);
+
+	// m_pOriginTex
+	wchar_t* szBuffer = {};
+	size_t iKeyLen = 0;
+	size_t iPathLen = 0;
+	fread(&iKeyLen, sizeof(size_t), 1, pFile);
+	fread(szBuffer, sizeof(wchar_t), iKeyLen, pFile);
+	wstring strKey = szBuffer;
+
+	szBuffer = {};
+	fread(&iPathLen, sizeof(size_t), 1, pFile);
+	fread(szBuffer, sizeof(wchar_t), iPathLen, pFile);
+	wstring strRelativePath = szBuffer;
+
+	m_pOriginTex = CResMgr::GetInstance()->LoadTexture(strKey, strRelativePath, RGB(255, 255, 255));
+
+	// m_vGridCount
+	fread(&m_vGridCount, sizeof(float), 2, pFile);
+
+	// m_iTileSize
+	fread(&m_iTileSize, sizeof(int), 1, pFile);
+
+	// m_vecTile
+	size_t iVecSize = m_vGridCount.x * m_vGridCount.y;
+	for (size_t i = 0; i < iVecSize; i++)
+	{
+		tTile newTile = {};
+		int iImgIdx = 0;
+		bool isSolid = false;
+		fread(&iImgIdx, sizeof(int), 1, pFile);
+		fread(&isSolid, sizeof(bool), 1, pFile);
+
+		newTile.iImgIdx = iImgIdx;
+		newTile.bSolid = isSolid;
+
+		m_vecTile.push_back(newTile);
+	}
+
+	fclose(pFile);
 }
 
 CObject* CTileMap::CloneObj()
