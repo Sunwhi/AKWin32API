@@ -157,7 +157,7 @@ void CCore::ChangeWindowSize(bool _bMenu)
 		// 해상도에 맞게 윈도우 크기 조정
 		RECT rt = { 0, 0, m_ptResolution.x, m_ptResolution.y };
 		AdjustWindowRect(&rt, WS_OVERLAPPEDWINDOW, _bMenu);
-		SetWindowPos(m_hWnd, nullptr, 300, 300, rt.right - rt.left, rt.bottom - rt.top, 0);
+		SetWindowPos(m_hWnd, nullptr, 300, 200, rt.right - rt.left, rt.bottom - rt.top, 0);
 	}
 	else
 	{

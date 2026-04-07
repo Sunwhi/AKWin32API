@@ -40,7 +40,7 @@ void CScene_Tool::Enter()
 	Vec2 vInitLook = vResolution / 2;
 	CCamera::GetInstance()->SetLookAt(vInitLook);
 	CCamera::GetInstance()->SetCurLookAt(vInitLook);
-	CCamera::GetInstance()->SetPrevLookAt(vInitLook);
+	//CCamera::GetInstance()->SetPrevLookAt(vInitLook);
 }
 
 void CScene_Tool::Exit()

@@ -24,7 +24,7 @@ class CCamera
 private:
 	Vec2			 m_vLookAt;			// 카메라가 보는 위치
 	Vec2			 m_vCurLookAt;		// 이전 위치와 현재 위치 보정 위치
-	Vec2			 m_vPrevLookAt;		// 이전 프레임에서 카메라가 보던 위치
+	//Vec2			 m_vPrevLookAt;		// 이전 프레임에서 카메라가 보던 위치
 	CObject*		 m_pTargetObj;		// 카메라 타겟 오브젝트
 					 
 	Vec2			 m_vDiff;			// 카메라 중앙위치와, 카메라 LookAt 간의 차이값
@@ -39,17 +39,17 @@ private:
 	list<tCamEffect> m_listCamEffect;	// 순차적으로 적용시킬 cameffect모음 list
 
 public:
+
 	// 카메라를 새로운 클릭 위치로 변경
 	void SetLookAt(Vec2 _vLook)
 	{ 
 		m_vLookAt = _vLook; 
-		m_fMoveDIst = (m_vLookAt - m_vPrevLookAt).GetLength();
+		m_fMoveDIst = (m_vLookAt - m_vCurLookAt).GetLength();
 		m_fStartSpeed = 2 * m_fMoveDIst / m_fTime;
-		//m_fSpeed = 2 * m_fMoveDIst / m_fTime;
 		m_fMoveAccTime = 0;
 	}
 	void SetCurLookAt(Vec2 _vLook) { m_vCurLookAt = _vLook; }
-	void SetPrevLookAt(Vec2 _vLook) { m_vPrevLookAt = _vLook; }
+	//void SetPrevLookAt(Vec2 _vLook) { m_vPrevLookAt = _vLook; }
 	void SetTarget(CObject* _pTarget) {m_pTargetObj = _pTarget; } 
 
 	Vec2 GetLookAt() { return m_vLookAt; }

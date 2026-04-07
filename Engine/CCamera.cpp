@@ -8,7 +8,7 @@
 #include "CTexture.h"
 
 CCamera::CCamera()
-	: m_vLookAt{}, m_vCurLookAt{}, m_vPrevLookAt{},
+	: m_vLookAt{}, m_vCurLookAt{},
 	m_pTargetObj{}, m_vDiff{}, m_fMoveDIst{ 0 }, m_fMoveAccTime{ 0 },
 	m_fTime{ 1.f }, m_fSpeed{ 0 }, m_fStartSpeed{ 0 },
 	m_pVeilTex{ nullptr }
@@ -100,31 +100,41 @@ void CCamera::render(HDC _dc)
 
 void CCamera::CalDiff()
 {
-	// Vec2 vLookDir = m_vLookAt - m_vPrevLookAt;
+	float fDistance = 0.f;
+	if(m_vLookAt != m_vCurLookAt)	fDistance = (m_vLookAt - m_vCurLookAt).GetLength();
+
 	// m_vLookAt이 바뀌었을 때만 이동 수행
-	if (m_vLookAt != m_vCurLookAt)
+	if (fDistance > 1.f) //m_vLookAt != m_vCurLookAt 부동소수점끼리 비교연산 금물
 	{
 		m_fMoveAccTime += fDT;
 
 		// y = -x + a 형태로 속도를 계산한다. 서서히 느려짐.
 		m_fSpeed = ((-1) * m_fStartSpeed / m_fTime) * m_fMoveAccTime + m_fStartSpeed;
+		// 속도 음수 방어
+		if (m_fSpeed < 0.f) m_fSpeed = 0.f;
+
+		// 시간 지나면 강제로 맞춘다.
 		if (m_fTime < m_fMoveAccTime)
 		{
 			m_vCurLookAt = m_vLookAt;
 		}
 		else
 		{
-			Vec2 vLookDir = m_vLookAt - m_vPrevLookAt;
-			m_vCurLookAt = m_vPrevLookAt + vLookDir.SetNormalized() * m_fSpeed * fDT;
+			Vec2 vLookDir = m_vLookAt - m_vCurLookAt;
+			m_vCurLookAt = m_vCurLookAt + vLookDir.SetNormalized() * m_fSpeed * fDT;
 		}
+	}
+	else
+	{
+		m_vCurLookAt = m_vLookAt;
+		m_fMoveAccTime = 0.f;
 	}
 
 	Vec2 vResolution = CCore::GetInstance()->GetResolution();
 	Vec2 vCenter = vResolution / 2;
 	m_vDiff = m_vCurLookAt - vCenter;
-	m_vPrevLookAt = m_vCurLookAt; 
-
 }
+
 	//if (fDistance != 0)
 	//{	
 	//	// ====================

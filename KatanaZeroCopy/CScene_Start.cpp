@@ -169,7 +169,7 @@ void CScene_Start::Enter()
 	Vec2 vInitLook = vResolution / 2;
 	CCamera::GetInstance()->SetLookAt(vInitLook);
 	CCamera::GetInstance()->SetCurLookAt(vInitLook);
-	CCamera::GetInstance()->SetPrevLookAt(vInitLook);
+	//CCamera::GetInstance()->SetPrevLookAt(vInitLook);
 
 	CCamera::GetInstance()->FadeIn(1.f);
 
