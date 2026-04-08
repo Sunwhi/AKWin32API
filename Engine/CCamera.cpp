@@ -104,7 +104,7 @@ void CCamera::CalDiff()
 	if(m_vLookAt != m_vCurLookAt)	fDistance = (m_vLookAt - m_vCurLookAt).GetLength();
 
 	// m_vLookAt이 바뀌었을 때만 이동 수행
-	if (fDistance > 1.f) //m_vLookAt != m_vCurLookAt 부동소수점끼리 비교연산 금물
+	if (fDistance > 0.001f) //m_vLookAt != m_vCurLookAt 부동소수점끼리 비교연산 금물
 	{
 		m_fMoveAccTime += fDT;
 

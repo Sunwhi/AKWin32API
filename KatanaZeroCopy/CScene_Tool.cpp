@@ -100,54 +100,60 @@ void CScene_Tool::update()
 
 
 
-	// 타일 드래그해서 옮기기
-	if (KEY_TAP(KEY::LBTN))
+
+	if (m_pOriginTex != nullptr)
 	{
-		if (m_pOriginTex == nullptr) return;
-
-		int iWidth = m_pOriginTex->Width();
-		int iHeight = m_pOriginTex->Height();
-
-		// originTex의 시작 위치
-		Vec2 vLeftTop = Vec2(-1 * iWidth, 0);
-
-		Vec2 vMousePos = MOUSE_POS;
-		vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
-
-		// 0,0으로 조정된 위치, 계산 편하게 하기 위해
-		Vec2 vOrgMousePos = vMousePos + Vec2((float)iWidth, 0.f);
-
-		// 전체 이미지 안쪽 영역을 클릭해야 드래그 시작
-		if (vOrgMousePos.x > 0.f && vOrgMousePos.x < iWidth
-			&& vOrgMousePos.y > 0.f && vOrgMousePos.y < iHeight)
+		// 타일 드래그해서 옮기기
+		if (KEY_TAP(KEY::LBTN))
 		{
-			m_bIsDraging = true;
+			if (m_pOriginTex == nullptr) return;
+
+			int iWidth = m_pOriginTex->Width();
+			int iHeight = m_pOriginTex->Height();
+
+			// originTex의 시작 위치
+			Vec2 vLeftTop = Vec2(-1 * iWidth, 0);
+
+			Vec2 vMousePos = MOUSE_POS;
+			vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
+
+			// 0,0으로 조정된 위치, 계산 편하게 하기 위해
+			Vec2 vOrgMousePos = vMousePos + Vec2((float)iWidth, 0.f);
+
+			// 전체 이미지 안쪽 영역을 클릭해야 드래그 시작
+			if (vOrgMousePos.x > 0.f && vOrgMousePos.x < iWidth
+				&& vOrgMousePos.y > 0.f && vOrgMousePos.y < iHeight)
+			{
+				m_bIsDraging = true;
+			}
+
+			Vec2 vTileCount = m_vGridCount;	// 이미지의 타일 가로세로 총 개수
+			int iXIdx = (int)vOrgMousePos.x / m_iTileSize;
+			int iYIdx = (int)vOrgMousePos.y / m_iTileSize;
+
+			m_iSelectedImgIdx = iYIdx * (int)vTileCount.x + iXIdx; // 전체 타일 이미지의 몇번째 인덱스를 클릭했는가?
 		}
-
-		Vec2 vTileCount = m_vGridCount;	// 이미지의 타일 가로세로 총 개수
-		int iXIdx = (int)vOrgMousePos.x / m_iTileSize;
-		int iYIdx = (int)vOrgMousePos.y / m_iTileSize;
-
-		m_iSelectedImgIdx = iYIdx * (int)vTileCount.x + iXIdx; // 전체 타일 이미지의 몇번째 인덱스를 클릭했는가?
 	}
-
-
-	// 드래그한걸 TileMap에 가져다 붙여놓기
-	if (KEY_AWAY(KEY::LBTN) && m_bIsDraging)
+	
+	if (m_pTileMap != nullptr)
 	{
-		m_bIsDraging = false;
+		// 드래그한걸 TileMap에 가져다 붙여놓기
+		if (KEY_AWAY(KEY::LBTN) && m_bIsDraging)
+		{
+			m_bIsDraging = false;
 
-		Vec2 vMousePos = MOUSE_POS;
-		vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
+			Vec2 vMousePos = MOUSE_POS;
+			vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
 
-		Vec2 vTMGridCount = m_pTileMap->GetGridCount();
-		int iXIdx = (int)vMousePos.x / m_iTileSize;
-		int iYIdx = (int)vMousePos.y / m_iTileSize;
+			Vec2 vTMGridCount = m_pTileMap->GetGridCount();
+			int iXIdx = (int)vMousePos.x / m_iTileSize;
+			int iYIdx = (int)vMousePos.y / m_iTileSize;
 
-		int iTMIdx = iYIdx * (int)vTMGridCount.x + iXIdx;	// TileMap의 몇번째 인덱스인지
+			int iTMIdx = iYIdx * (int)vTMGridCount.x + iXIdx;	// TileMap의 몇번째 인덱스인지
 
-		// TileMap의 iTMIdx번째 인덱스에, originTex의 m_iSelectedImgIdx 인덱스 이미지를 넣는다.
- 		m_pTileMap->SetTileInfo(iTMIdx, m_iSelectedImgIdx, true);
+			// TileMap의 iTMIdx번째 인덱스에, originTex의 m_iSelectedImgIdx 인덱스 이미지를 넣는다.
+			m_pTileMap->SetTileInfo(iTMIdx, m_iSelectedImgIdx, true);
+		}
 	}
 }
 
@@ -299,6 +305,7 @@ void CScene_Tool::LoadTex(wstring& _strRelativePath)
 	//}
 }
 
+
 void CScene_Tool::EnterUISet()
 {
 	Vec2 vResolution = CCore::GetInstance()->GetResolution();
@@ -314,13 +321,13 @@ void CScene_Tool::EnterUISet()
 	CBtnUI* pBtnUI = new CBtnUI(false);
 	pBtnUI->SetPos(Vec2(20.f, 12.5f));
 	pBtnUI->SetScale(Vec2(70.f, 25.f));
-	pBtnUI->SetClickedCallBack(m_pTileMap->SaveTileMap(), 0, 0);
+	pBtnUI->SetClickedCallBack(static_cast<SCENE_MEMFUNC>(&CScene_Tool::SaveTileMap), static_cast<CScene*>(this));
 
 	// 버튼 2 (Load)
 	CBtnUI* pBtnUI2 = new CBtnUI(false);
 	pBtnUI2->SetPos(Vec2(110.f, 12.5f));
 	pBtnUI2->SetScale(Vec2(70.f, 25.f));
-	pBtnUI2->SetClickedCallBack(ChangeScene, 0, 0);
+	pBtnUI2->SetClickedCallBack(static_cast<SCENE_MEMFUNC>(&CScene_Tool::LoadTileMap), static_cast<CScene*>(this));
 
 
 	pPanelUI->AddChildUI(pBtnUI);
@@ -330,6 +337,25 @@ void CScene_Tool::EnterUISet()
 	m_pUI = pPanelUI;
 }
 
+void CScene_Tool::SaveTileMap()
+{
+	if (m_pTileMap != nullptr)	
+		m_pTileMap->SaveOpen();
+}
+
+void CScene_Tool::LoadTileMap()
+{
+	// 이미 타일맵이 존재하면 삭제시키고 새로운 타일맵 할당
+	if (m_pTileMap != nullptr)
+	{
+		EvDeleteObject(m_pTileMap);
+	}
+
+	m_pTileMap = new CTileMap();
+	m_pTileMap->LoadOpen();
+
+	AddObject(m_pTileMap, GROUP_TYPE::TILEMAP);
+}
 
 void ChangeScene(DWORD_PTR, DWORD_PTR)
 {
@@ -361,9 +387,21 @@ INT_PTR CALLBACK TileCountProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lP
 			assert(pToolScene);
 
 			// Tilemap 생성
-			CTileMap* pTilemap = new CTileMap(Vec2((float)iXCount, (float)iYCount), 36, pToolScene->GetOriginTex());
-			pToolScene->AddObject(pTilemap, GROUP_TYPE::TILEMAP);
-			pToolScene->SetTileMap(pTilemap);
+			CTileMap* pNewTM = new CTileMap(Vec2((float)iXCount, (float)iYCount), 36, pToolScene->GetOriginTex());
+			CTileMap* pCurTM = pToolScene->GetTileMap();
+
+			// 타일맵이 없는 경우에만 새로 addobject
+			if (pCurTM == nullptr)
+			{
+				pToolScene->AddObject(pNewTM, GROUP_TYPE::TILEMAP);
+			}
+			else
+			{
+				EvDeleteObject(pCurTM);
+				pToolScene->AddObject(pNewTM, GROUP_TYPE::TILEMAP);
+			}
+			// 이미 TileMap이 존재한다면 새로 대체하여 setting한다
+			pToolScene->SetTileMap(pNewTM);
 
 			EndDialog(hDlg, LOWORD(wParam));
 			return (INT_PTR)TRUE;

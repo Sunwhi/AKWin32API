@@ -15,7 +15,7 @@ CTileMap::CTileMap()
 CTileMap::CTileMap(Vec2 _vGrid, int _iPixelSize, CTexture* _pTex)
 	: m_pOriginTex{ _pTex }, m_vGridCount{ _vGrid }, m_iTileSize{ _iPixelSize }, m_vecTile{}
 {
-	m_vecTile.resize((UINT)m_vGridCount.x * m_vGridCount.y);	// 필요한 tile index만큼 미리 할당
+	m_vecTile.resize((size_t)m_vGridCount.x * (size_t)m_vGridCount.y);	// 필요한 tile index만큼 미리 할당
 }
 
 CTileMap::~CTileMap()
@@ -94,7 +94,7 @@ void CTileMap::render_tile(HDC _dc)
 				vDestLT = CCamera::GetInstance()->GetRenderPos(vDestLT);
 
 				// TM의 몇 번째 index
-				int iTMIdx = i * m_vGridCount.x + j;
+				int iTMIdx = i * (int)m_vGridCount.x + j;
 
 				tTile curTile = m_vecTile[iTMIdx];
 
@@ -110,7 +110,7 @@ void CTileMap::render_tile(HDC _dc)
 
 
 				TransparentBlt(_dc
-					, vDestLT.x, vDestLT.y
+					, (int)vDestLT.x, (int)vDestLT.y
 					, m_iTileSize, m_iTileSize
 					, m_pOriginTex->GetDC()
 					, iOriginX * m_iTileSize, iOriginY * m_iTileSize
@@ -126,14 +126,39 @@ void CTileMap::render_tile(HDC _dc)
 
 
 
-void CTileMap::SaveTileMap(const wstring& _strRelativePath, DWORD_PTR)
+void CTileMap::SaveOpen()
 {
-	wstring strFilePath = CPathMgr::GetInstance()->GetContentPath();
-	strFilePath += _strRelativePath;
+	wchar_t szName[256] = {};
 
+	OPENFILENAME ofn = {};
+
+	ofn.lStructSize = sizeof(OPENFILENAME);
+	ofn.hwndOwner = CCore::GetInstance()->GetMainHwnd();
+	ofn.lpstrFile = szName;
+	ofn.nMaxFile = sizeof(szName);
+	ofn.lpstrFilter = L"ALL\0*.*\0Tilemap\0*.tilemap\0";
+	ofn.nFilterIndex = 0;
+	ofn.lpstrFileTitle = nullptr;
+	ofn.nMaxFileTitle = 0;
+
+	wstring strTileFolder = CPathMgr::GetInstance()->GetContentPath();
+	strTileFolder += L"tilemap";
+
+	ofn.lpstrInitialDir = strTileFolder.c_str();
+	ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST;
+
+	// Modal
+	if (GetSaveFileName(&ofn))
+	{
+		SaveTileMap(szName);
+	}
+}
+
+void CTileMap::SaveTileMap(const wstring& _strPath)
+{
 	FILE* pFile = nullptr;
 
-	_wfopen_s(&pFile, strFilePath.c_str(), L"wb");
+	_wfopen_s(&pFile, _strPath.c_str(), L"wb");
 	assert(pFile);
 
 	// m_pOriginTex
@@ -144,11 +169,11 @@ void CTileMap::SaveTileMap(const wstring& _strRelativePath, DWORD_PTR)
 
 	const wchar_t* szBuffer = strOrgKey.c_str();
 	fwrite(&iKeyLen, sizeof(size_t), 1, pFile);
-	fwrite(szBuffer, sizeof(wchar_t), strOrgKey.length(), pFile);
+	fwrite(szBuffer, sizeof(wchar_t), iKeyLen, pFile);
 
 	szBuffer = strOrgRelativePath.c_str();
 	fwrite(&iPathLen, sizeof(size_t), 1, pFile);
-	fwrite(szBuffer, sizeof(wchar_t), strOrgRelativePath.length(), pFile);
+	fwrite(szBuffer, sizeof(wchar_t), iPathLen, pFile);
 
 	// m_vGridCount
 	fwrite(&m_vGridCount, sizeof(float), 2, pFile);
@@ -157,20 +182,21 @@ void CTileMap::SaveTileMap(const wstring& _strRelativePath, DWORD_PTR)
 	fwrite(&m_iTileSize, sizeof(int), 1, pFile);
 
 	// m_vecTile
-	for (size_t i = 0; i < m_vecTile.size(); i++)
-	{
-		tTile curTile = m_vecTile[i];
-		int imgIdx = curTile.iImgIdx;
-		bool isSolid = curTile.bSolid;
+	//for (size_t i = 0; i < m_vecTile.size(); i++)
+	//{
+	//	tTile curTile = m_vecTile[i];
+	//	int imgIdx = curTile.iImgIdx;
+	//	bool isSolid = curTile.bSolid;
 
-		fwrite(&imgIdx, sizeof(int), 1, pFile);
-		fwrite(&isSolid, sizeof(bool), 1, pFile);
-	}
+	//	fwrite(&imgIdx, sizeof(int), 1, pFile);
+	//	fwrite(&isSolid, sizeof(bool), 1, pFile);
+	//}
+	fwrite(&m_vecTile[0], sizeof(tTile), m_vecTile.size(), pFile);
 
 	fclose(pFile);
 }
 
-void CTileMap::OpenTileMap(const wstring& _strRelativePath, DWORD_PTR)
+void CTileMap::LoadOpen()
 {
 	wchar_t szName[256] = {};
 
@@ -180,7 +206,7 @@ void CTileMap::OpenTileMap(const wstring& _strRelativePath, DWORD_PTR)
 	ofn.hwndOwner = CCore::GetInstance()->GetMainHwnd();
 	ofn.lpstrFile = szName;
 	ofn.nMaxFile = sizeof(szName);
-	ofn.lpstrFilter = L"ALL\0*.*\0Tile\0*.tile\0";
+	ofn.lpstrFilter = L"ALL\0*.*\0Tilemap\0*.tilemap\0";
 	ofn.nFilterIndex = 0;
 	ofn.lpstrFileTitle = nullptr;
 	ofn.nMaxFileTitle = 0;
@@ -194,31 +220,36 @@ void CTileMap::OpenTileMap(const wstring& _strRelativePath, DWORD_PTR)
 	// Modal
 	if (GetOpenFileName(&ofn))
 	{
-		wstring strRelativePath = CPathMgr::GetInstance()->GetRelativePath(szName);
-		LoadTileMap(strRelativePath);
+		//wstring strRelativePath = CPathMgr::GetInstance()->GetRelativePath(szName);
+		LoadTileMap(szName);
 	}
 }
 
-void CTileMap::LoadTileMap(wstring& _strRelativePath)
+void CTileMap::LoadTileMap(const wstring& _strePath)
 {
-	wstring& strFilePath = _strRelativePath;
-	strFilePath += CPathMgr::GetInstance()->GetContentPath();
-
 	FILE* pFile = nullptr;
 
-	_wfopen_s(&pFile, strFilePath.c_str(), L"rb");
+	_wfopen_s(&pFile, _strePath.c_str(), L"rb");
 	assert(pFile);
 
 	// m_pOriginTex
-	wchar_t* szBuffer = {};
 	size_t iKeyLen = 0;
 	size_t iPathLen = 0;
+
+	// Key 불러오기
+	wchar_t* szBuffer = new wchar_t[256];
 	fread(&iKeyLen, sizeof(size_t), 1, pFile);
+	szBuffer[iKeyLen] = '\0';
+
 	fread(szBuffer, sizeof(wchar_t), iKeyLen, pFile);
 	wstring strKey = szBuffer;
 
-	szBuffer = {};
+
+	// RelativePath 불러오기
+	szBuffer = new wchar_t[256];
 	fread(&iPathLen, sizeof(size_t), 1, pFile);
+	szBuffer[iPathLen] = '\0';
+
 	fread(szBuffer, sizeof(wchar_t), iPathLen, pFile);
 	wstring strRelativePath = szBuffer;
 
@@ -231,20 +262,23 @@ void CTileMap::LoadTileMap(wstring& _strRelativePath)
 	fread(&m_iTileSize, sizeof(int), 1, pFile);
 
 	// m_vecTile
-	size_t iVecSize = m_vGridCount.x * m_vGridCount.y;
-	for (size_t i = 0; i < iVecSize; i++)
-	{
-		tTile newTile = {};
-		int iImgIdx = 0;
-		bool isSolid = false;
-		fread(&iImgIdx, sizeof(int), 1, pFile);
-		fread(&isSolid, sizeof(bool), 1, pFile);
+	size_t iVecSize = (size_t)m_vGridCount.x * (size_t)m_vGridCount.y;
+	//for (size_t i = 0; i < iVecSize; i++)
+	//{
+	//	tTile newTile = {};
+	//	int iImgIdx = 0;
+	//	bool isSolid = false;
+	//	fread(&iImgIdx, sizeof(int), 1, pFile);
+	//	fread(&isSolid, sizeof(bool), 1, pFile);
 
-		newTile.iImgIdx = iImgIdx;
-		newTile.bSolid = isSolid;
+	//	newTile.iImgIdx = iImgIdx;
+	//	newTile.bSolid = isSolid;
 
-		m_vecTile.push_back(newTile);
-	}
+	//	m_vecTile.push_back(newTile);
+	//}
+	m_vecTile.clear();
+	m_vecTile.resize(iVecSize);	// 사이즈만큼 메모리 공간을 잡아야함.
+	fread(&m_vecTile[0], sizeof(tTile), iVecSize, pFile);
 
 	fclose(pFile);
 }

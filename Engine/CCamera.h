@@ -48,6 +48,7 @@ public:
 		m_fStartSpeed = 2 * m_fMoveDIst / m_fTime;
 		m_fMoveAccTime = 0;
 	}
+
 	void SetCurLookAt(Vec2 _vLook) { m_vCurLookAt = _vLook; }
 	//void SetPrevLookAt(Vec2 _vLook) { m_vPrevLookAt = _vLook; }
 	void SetTarget(CObject* _pTarget) {m_pTargetObj = _pTarget; } 

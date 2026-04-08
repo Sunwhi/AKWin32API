@@ -40,6 +40,7 @@ void CUI::finalupdate()
 
 	// UI의 최종 좌표를 구한다.
 	m_vFinalPos = GetPos();
+
 	if (GetParent())
 	{
 		m_vFinalPos += GetParent()->m_vFinalPos;
@@ -118,7 +119,7 @@ void CUI::finalupdate_child()
 void CUI::MouseOnCheck()
 {
 	Vec2 vMousePos = MOUSE_POS;
-	vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
+	//vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos); // screen에 고정시켜야하므로 getrealpos 안됨
 	Vec2 vPos = GetFinalPos();
 	Vec2 vScale = GetScale();
 

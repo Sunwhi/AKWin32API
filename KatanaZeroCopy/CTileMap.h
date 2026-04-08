@@ -46,9 +46,10 @@ public:
     }
 
 public:
-    void SaveTileMap(const wstring& _strRelativePath, DWORD_PTR);
-    void OpenTileMap(const wstring& _strRelativePath, DWORD_PTR);
-    void LoadTileMap(wstring& _strRelativePath);
+    void SaveOpen();
+    void SaveTileMap(const wstring& _strPath);
+    void LoadOpen();
+    void LoadTileMap(const wstring& _strePath);
 
 public:
     CTileMap();
