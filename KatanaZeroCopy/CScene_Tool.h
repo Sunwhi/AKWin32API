@@ -10,15 +10,17 @@ class CScene_Tool :
 private:
     CUI*        m_pUI;
 
-    Vec2        m_vGridCount;       // 네모 격자 개수
+
     CTexture*   m_pOriginTex;       // 배치할 원본 타일맵 이미지 텍스처
+    Vec2        m_vGridCount;       // 네모 격자 개수
     int         m_iTileSize;        // 타일 하나 가로세로 크기 36x36
+
 
     CTileMap*   m_pTileMap;         // 옮길 타일을 배치할 새로운 타일맵
                                     // 현재 메뉴바에 타일생성하면 new 할당됨
     
     // Drag 구현
-    bool        m_bIsDraging;       // 마우스를 드래그중인가?    
+    bool        m_bIsDragging;       // 마우스를 드래그중인가?    
     int         m_iSelectedImgIdx;  // 선택한 타일의 인덱스
 
 public:

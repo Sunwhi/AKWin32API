@@ -5,15 +5,17 @@
 #include "CResMgr.h"
 #include "CCore.h"
 #include "CPathMgr.h"
-
+#include "CKeyMgr.h"
 
 CTileMap::CTileMap()
-	:	m_pOriginTex{}, m_vGridCount{}, m_iTileSize{}, m_vecTile{}
+	: m_pOriginTex{}, m_vGridCount{}, m_iTileSize{}, m_vecTile{}, 
+	m_iSelectedTileIdx{ -1 }, m_bIsDragging{ false }, m_eEditType{ EDIT_TYPE::NONE }
 {
 }
 
 CTileMap::CTileMap(Vec2 _vGrid, int _iPixelSize, CTexture* _pTex)
-	: m_pOriginTex{ _pTex }, m_vGridCount{ _vGrid }, m_iTileSize{ _iPixelSize }, m_vecTile{}
+	: m_pOriginTex{ _pTex }, m_vGridCount{ _vGrid }, m_iTileSize{ _iPixelSize }, m_vecTile{}, 
+	m_iSelectedTileIdx{ -1 }, m_bIsDragging{ false }, m_eEditType{ EDIT_TYPE::NONE }
 {
 	m_vecTile.resize((size_t)m_vGridCount.x * (size_t)m_vGridCount.y);	// 필요한 tile index만큼 미리 할당
 }
@@ -22,15 +24,137 @@ CTileMap::~CTileMap()
 {
 }
 
+
+
+void CTileMap::update()
+{
+	if (KEY_HOLD(KEY::Z))
+	{
+		m_eEditType = EDIT_TYPE::SWAP;
+	}
+	else if (KEY_HOLD(KEY::X))
+	{
+		m_eEditType = EDIT_TYPE::ERASE;
+	}
+	else if (KEY_HOLD(KEY::C))
+	{
+		m_eEditType = EDIT_TYPE::COPY;
+	}
+	else if (KEY_HOLD(KEY::V))
+	{
+		m_eEditType = EDIT_TYPE::SOLID;
+	}
+	else
+	{
+		m_eEditType = EDIT_TYPE::NONE;
+	}
+
+
+
+	// 타일맵 클릭 -> 좌표 구해서 몇번째 idx인지 확인 -> 타일 잘라서 이동 -> 붙여넣는 곳에 타일 정보 입력
+	// Tilemap 내에 타일 드래그 이동 구현
+	if (KEY_TAP(KEY::LBTN))
+	{
+		// 마우스의 현재 위치
+		Vec2 vMousePos = MOUSE_POS;
+		vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
+
+		// CTileMap의 시작위치. LeftTop
+		Vec2 vStartPos = GetPos();
+
+		// 마우스의 x,y 격자 인덱스
+		int iXGridIdx = (int)vMousePos.x / m_iTileSize;
+		int iYGridIdx = (int)vMousePos.y / m_iTileSize;
+
+		// 선택한 타일의 인덱스 계산
+		m_iSelectedTileIdx = iYGridIdx * (int)m_vGridCount.x + iXGridIdx;
+
+	}
+
+	if (KEY_HOLD(KEY::LBTN))
+	{
+		int iTileIdxEnd = (int)m_vGridCount.x * (int)m_vGridCount.y;
+		// 만약 선택된 타일 idx가 grid안이고 LBTN을 hold 중이라면 drag!!!!!
+		if(0 <= m_iSelectedTileIdx && m_iSelectedTileIdx < iTileIdxEnd)
+			m_bIsDragging = true;
+	}
+
+	if (KEY_AWAY(KEY::LBTN))
+	{
+		Vec2 vMousePos = MOUSE_POS;
+		vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
+
+		int iXGridIdx = (int)vMousePos.x / m_iTileSize;
+		int iYGridIdx = (int)vMousePos.y / m_iTileSize;
+		int iCurTileIdx = iYGridIdx * (int)m_vGridCount.x + iXGridIdx;
+
+		int iTileIdxEnd = (int)m_vGridCount.x * (int)m_vGridCount.y;
+
+		// tilemap 안에서 왼쪽 클릭을 떼면 
+		if(0 <= iCurTileIdx && iCurTileIdx < iTileIdxEnd)
+		{
+			tTile dragTile = m_vecTile[m_iSelectedTileIdx];	// 처음 누른 타일. 드래그하는 타일
+			tTile curTile = m_vecTile[iCurTileIdx];			// 누른 상태로 마우스 커서가 올라가 있는 타일
+			tTile nullTile = {};							// erase 전용
+
+			switch (m_eEditType)
+			{
+				// 타일을 서로 바꾼다
+				case EDIT_TYPE::SWAP:
+				{
+					tTile temp = dragTile;
+
+					m_vecTile[m_iSelectedTileIdx] = curTile;
+					m_vecTile[iCurTileIdx] = temp;
+				}
+				break;	
+
+				// 타일을 지운다
+				case EDIT_TYPE::ERASE:
+				{
+					m_vecTile[m_iSelectedTileIdx] = nullTile;
+				}
+				break;
+
+				// 타일을 복사한다.
+				case EDIT_TYPE::COPY:
+				{
+					m_vecTile[iCurTileIdx] = dragTile;
+				}
+				break;
+
+				// tile을 solid상태로 만든다.
+				case EDIT_TYPE::SOLID:
+				{
+					dragTile.bSolid = true;
+					m_vecTile[m_iSelectedTileIdx] = dragTile;
+				}
+				break;
+			}
+
+		}
+
+		m_iSelectedTileIdx = -1;
+		m_bIsDragging = false;
+	}
+}
+
+
+
+
 void CTileMap::render(HDC _dc)
 {
-	render_grid(_dc);
+	// 원본 tilemap texture가 있을 때
 	if(m_pOriginTex != nullptr)	render_tile(_dc);
+	// drag중일 때
+	if (m_bIsDragging) render_selected_tile(_dc);
+
+	render_grid(_dc);
 }
 
 void CTileMap::render_grid(HDC _dc)
 {
-	CSelectGDI gdi = CSelectGDI(_dc, PEN_TYPE::RED);
+	CSelectGDI gdi = CSelectGDI(_dc, PEN_TYPE::SOFTRED);
 	CSelectGDI gdi2 = CSelectGDI(_dc, BRUSH_TYPE::HOLLOW);
 
 
@@ -121,6 +245,40 @@ void CTileMap::render_tile(HDC _dc)
 	}
 }
 
+void CTileMap::render_selected_tile(HDC _dc)
+{
+	Vec2 vMousePos = MOUSE_POS;
+	vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
+
+	int iSelectedTileYIdx = m_iSelectedTileIdx / (int)m_vGridCount.x;
+	int iSelectedTileXIdx = m_iSelectedTileIdx % (int)m_vGridCount.x;
+
+	tTile tSelectedTile = m_vecTile[m_iSelectedTileIdx];
+	int iOrgImgIdx = tSelectedTile.iImgIdx;		// 원본의 선택된 인덱스
+
+	int iOrgGridCountX = m_pOriginTex->Width() / m_iTileSize;
+	int iOrgGridCountY = m_pOriginTex->Height() / m_iTileSize;
+
+	int iOrgGridY = iOrgImgIdx / iOrgGridCountX;
+	int iOrgGridX = iOrgImgIdx % iOrgGridCountX;
+
+	int iOrgLeft = iOrgGridX * m_iTileSize;
+	int iOrgTop = iOrgGridY * m_iTileSize;
+
+
+	int	iSTLeft = iSelectedTileXIdx * m_iTileSize;
+	int iSTTop = iSelectedTileYIdx * m_iTileSize;
+
+	Vec2 vSelectedTileLT = Vec2((int)vMousePos.x - m_iTileSize / 2, (int)vMousePos.y - m_iTileSize / 2);
+
+	TransparentBlt(_dc
+		, (int)vMousePos.x - m_iTileSize / 2, (int)vMousePos.y - m_iTileSize / 2
+		, m_iTileSize, m_iTileSize
+		, m_pOriginTex->GetDC()
+		, iOrgLeft, iOrgTop
+		, m_iTileSize, m_iTileSize
+		, RGB(255, 255, 255));
+}
 
 
 

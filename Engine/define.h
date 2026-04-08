@@ -64,6 +64,7 @@ enum class BRUSH_TYPE
 {
 	HOLLOW,
 	BLACK,
+	WHITE,
 	RED,
 	END,
 };
@@ -71,8 +72,11 @@ enum class BRUSH_TYPE
 enum class PEN_TYPE
 {
 	RED,
+	SOFTRED,
 	GREEN,
+	SOFTGREEN,
 	BLUE,
+	SOFTBLUE,
 	END,
 };
 

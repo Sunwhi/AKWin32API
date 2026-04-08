@@ -1,6 +1,15 @@
 #pragma once
 #include "CObject.h"
 
+enum class EDIT_TYPE
+{
+    NONE,
+    SWAP,   // Z
+    ERASE,  // X
+    COPY,   // C
+    SOLID,  // V
+};
+
 class CTexture;
 class CTileMap :
     public CObject
@@ -19,12 +28,18 @@ private:
 
     vector<tTile>   m_vecTile;
 
+    EDIT_TYPE   m_eEditType;
+    int         m_iSelectedTileIdx;
+    bool        m_bIsDragging;
+
 public:
+    virtual void update();
     virtual void render(HDC _dc);
     virtual CObject* CloneObj();
 
     void render_grid(HDC _dc);
     void render_tile(HDC _dc);
+    void render_selected_tile(HDC _dc);
 
 public:
     CTexture* GetOriginTex() 

@@ -106,7 +106,7 @@ void CCore::progress()
 	// ==========
 	// È­¸é clear
 	{
-		CSelectGDI gdi(m_pBackBuffTex->GetDC(), BRUSH_TYPE::BLACK);
+		CSelectGDI gdi(m_pBackBuffTex->GetDC(), BRUSH_TYPE::WHITE);
 		Rectangle(m_pBackBuffTex->GetDC(), -1, -1, m_ptResolution.x + 1, m_ptResolution.y + 1);
 	}
 	
@@ -179,11 +179,15 @@ void CCore::CreateBrushPen()
 	m_arrBrush[(UINT)BRUSH_TYPE::HOLLOW] = (HBRUSH)GetStockObject(HOLLOW_BRUSH);
 	m_arrBrush[(UINT)BRUSH_TYPE::BLACK] = (HBRUSH)GetStockObject(BLACK_BRUSH);
 	m_arrBrush[(UINT)BRUSH_TYPE::RED] = (HBRUSH)CreateSolidBrush(RGB(255, 0, 0));
+	m_arrBrush[(UINT)BRUSH_TYPE::WHITE] = (HBRUSH)CreateSolidBrush(RGB(255, 255, 255));
 
 	// red blue green pen
 	m_arrPen[(UINT)PEN_TYPE::RED] = CreatePen(PS_SOLID, 1, RGB(255, 0, 0));
 	m_arrPen[(UINT)PEN_TYPE::GREEN] = CreatePen(PS_SOLID, 1, RGB(0, 255, 0));
 	m_arrPen[(UINT)PEN_TYPE::BLUE] = CreatePen(PS_SOLID, 1, RGB(0, 0, 255));
+	m_arrPen[(UINT)PEN_TYPE::SOFTRED] = CreatePen(PS_SOLID, 1, RGB(255, 125, 125));
+	m_arrPen[(UINT)PEN_TYPE::SOFTGREEN] = CreatePen(PS_SOLID, 1, RGB(125, 255, 125));
+	m_arrPen[(UINT)PEN_TYPE::SOFTBLUE] = CreatePen(PS_SOLID, 1, RGB(125, 125, 255));
 
 }
 

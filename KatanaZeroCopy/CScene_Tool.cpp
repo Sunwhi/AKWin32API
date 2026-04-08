@@ -19,7 +19,7 @@
 
 CScene_Tool::CScene_Tool()
 	: m_pUI{ nullptr }, m_vGridCount{}, m_pOriginTex{ nullptr }
-	, m_pTileMap{ nullptr }, m_iTileSize{ 36 }, m_bIsDraging{ false }
+	, m_pTileMap{ nullptr }, m_iTileSize{ 36 }, m_bIsDragging{ false }
 	, m_iSelectedImgIdx{ -1 }
 {
 }
@@ -100,10 +100,9 @@ void CScene_Tool::update()
 
 
 
-
+	// 타일 드래그해서 옮기기
 	if (m_pOriginTex != nullptr)
 	{
-		// 타일 드래그해서 옮기기
 		if (KEY_TAP(KEY::LBTN))
 		{
 			if (m_pOriginTex == nullptr) return;
@@ -111,8 +110,6 @@ void CScene_Tool::update()
 			int iWidth = m_pOriginTex->Width();
 			int iHeight = m_pOriginTex->Height();
 
-			// originTex의 시작 위치
-			Vec2 vLeftTop = Vec2(-1 * iWidth, 0);
 
 			Vec2 vMousePos = MOUSE_POS;
 			vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
@@ -124,7 +121,7 @@ void CScene_Tool::update()
 			if (vOrgMousePos.x > 0.f && vOrgMousePos.x < iWidth
 				&& vOrgMousePos.y > 0.f && vOrgMousePos.y < iHeight)
 			{
-				m_bIsDraging = true;
+				m_bIsDragging = true;
 			}
 
 			Vec2 vTileCount = m_vGridCount;	// 이미지의 타일 가로세로 총 개수
@@ -134,13 +131,13 @@ void CScene_Tool::update()
 			m_iSelectedImgIdx = iYIdx * (int)vTileCount.x + iXIdx; // 전체 타일 이미지의 몇번째 인덱스를 클릭했는가?
 		}
 	}
-	
+
+	// 드래그한걸 TileMap에 가져다 붙여놓기
 	if (m_pTileMap != nullptr)
 	{
-		// 드래그한걸 TileMap에 가져다 붙여놓기
-		if (KEY_AWAY(KEY::LBTN) && m_bIsDraging)
+		if (KEY_AWAY(KEY::LBTN) && m_bIsDragging)
 		{
-			m_bIsDraging = false;
+			m_bIsDragging = false;
 
 			Vec2 vMousePos = MOUSE_POS;
 			vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
@@ -151,8 +148,14 @@ void CScene_Tool::update()
 
 			int iTMIdx = iYIdx * (int)vTMGridCount.x + iXIdx;	// TileMap의 몇번째 인덱스인지
 
-			// TileMap의 iTMIdx번째 인덱스에, originTex의 m_iSelectedImgIdx 인덱스 이미지를 넣는다.
-			m_pTileMap->SetTileInfo(iTMIdx, m_iSelectedImgIdx, true);
+			int iTMEndIdx = vTMGridCount.x * vTMGridCount.y - 1;	// Tilemap 마지막 인덱스
+
+			// 타일맵 안에서 뗏을 때만 settileinfo
+			if (0 <= iTMIdx && iTMIdx <= iTMEndIdx)
+			{
+				// TileMap의 iTMIdx번째 인덱스에, originTex의 m_iSelectedImgIdx 인덱스 이미지를 넣는다.
+				m_pTileMap->SetTileInfo(iTMIdx, m_iSelectedImgIdx, true);
+			}
 		}
 	}
 }
@@ -189,7 +192,7 @@ void CScene_Tool::render_tex(HDC _dc)
 
 	/////////////
 	// 격자 그리기
-	CSelectGDI gdi = CSelectGDI(_dc, PEN_TYPE::BLUE);
+	CSelectGDI gdi = CSelectGDI(_dc, PEN_TYPE::SOFTBLUE);
 	CSelectGDI gdi2 = CSelectGDI(_dc, BRUSH_TYPE::HOLLOW);
 
 	float fLeft = 0.f;
@@ -229,7 +232,7 @@ void CScene_Tool::render_tex(HDC _dc)
 // 선택된 Drag중인 타일이 그려지는 과정
 void CScene_Tool::render_selected_tile(HDC _dc)
 {
-	if (m_bIsDraging)
+	if (m_bIsDragging)
 	{
 		if (KEY_HOLD(KEY::LBTN))
 		{
