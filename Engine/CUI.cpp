@@ -119,7 +119,7 @@ void CUI::finalupdate_child()
 void CUI::MouseOnCheck()
 {
 	Vec2 vMousePos = MOUSE_POS;
-	//vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos); // screen에 고정시켜야하므로 getrealpos 안됨
+	//vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos); // 마우스 좌표를 screen에 고정시켜야하므로 getrealpos 안됨
 	Vec2 vPos = GetFinalPos();
 	Vec2 vScale = GetScale();
 

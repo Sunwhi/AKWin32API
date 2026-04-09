@@ -245,6 +245,7 @@ void CTileMap::render_tile(HDC _dc)
 	}
 }
 
+// 드래그하는 타일을 마우스 따라서 렌더링
 void CTileMap::render_selected_tile(HDC _dc)
 {
 	Vec2 vMousePos = MOUSE_POS;
@@ -269,19 +270,26 @@ void CTileMap::render_selected_tile(HDC _dc)
 	int	iSTLeft = iSelectedTileXIdx * m_iTileSize;
 	int iSTTop = iSelectedTileYIdx * m_iTileSize;
 
-	Vec2 vSelectedTileLT = Vec2((int)vMousePos.x - m_iTileSize / 2, (int)vMousePos.y - m_iTileSize / 2);
+	Vec2 vDragTileLT = Vec2((int)vMousePos.x - m_iTileSize / 2, (int)vMousePos.y - m_iTileSize / 2);
+	vDragTileLT = CCamera::GetInstance()->GetRenderPos(vDragTileLT);
 
 	TransparentBlt(_dc
-		, (int)vMousePos.x - m_iTileSize / 2, (int)vMousePos.y - m_iTileSize / 2
+		, (int)vDragTileLT.x, (int)vDragTileLT.y
 		, m_iTileSize, m_iTileSize
 		, m_pOriginTex->GetDC()
 		, iOrgLeft, iOrgTop
 		, m_iTileSize, m_iTileSize
 		, RGB(255, 255, 255));
+
+	if (m_eEditType == EDIT_TYPE::SWAP)
+	{
+		tTile tile = {};
+		m_vecTile[m_iSelectedTileIdx] = tile;
+	}
 }
 
 
-
+//////////
 
 
 void CTileMap::SaveOpen()

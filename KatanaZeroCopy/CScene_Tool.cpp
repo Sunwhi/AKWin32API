@@ -263,7 +263,7 @@ void CScene_Tool::render_selected_tile(HDC _dc)
 
 }
 
-// 원본 타일맵 이미지 로드
+// 원본 타일셋 이미지 로드
 void CScene_Tool::LoadResTileMap()
 {
 	wchar_t szName[256] = {};
@@ -315,7 +315,7 @@ void CScene_Tool::EnterUISet()
 
 	// 부모 패널
 	CUI* pPanelUI = new CPanelUI(false);
-	pPanelUI->SetPos(Vec2(vResolution.x - 200, 0.f));
+	pPanelUI->SetPos(Vec2(vResolution.x - 200.f, 0.f));
 	pPanelUI->SetScale(Vec2(200.f, 50.f));
 	pPanelUI->SetName(L"Panel");
 	EvCreateObject(pPanelUI, GROUP_TYPE::UI);
