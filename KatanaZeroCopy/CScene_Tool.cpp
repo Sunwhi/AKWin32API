@@ -18,7 +18,7 @@
 #include "CTileMap.h"
 
 CScene_Tool::CScene_Tool()
-	: m_pUI{ nullptr }, m_vGridCount{}, m_pOriginTex{ nullptr }
+	: m_pUI{ nullptr }, m_vGridCount{}, m_pTileSetTex{ nullptr }
 	, m_pTileMap{ nullptr }, m_iTileSize{ 36 }, m_bIsDragging{ false }
 	, m_iSelectedImgIdx{ -1 }
 {
@@ -100,15 +100,14 @@ void CScene_Tool::update()
 
 
 
-	// 타일 드래그해서 옮기기
-	if (m_pOriginTex != nullptr)
+	if (m_pTileSetTex != nullptr)
 	{
+
+		// 타일 드래그해서 옮기기
 		if (KEY_TAP(KEY::LBTN))
 		{
-			if (m_pOriginTex == nullptr) return;
-
-			int iWidth = m_pOriginTex->Width();
-			int iHeight = m_pOriginTex->Height();
+			int iWidth = m_pTileSetTex->Width();
+			int iHeight = m_pTileSetTex->Height();
 
 
 			Vec2 vMousePos = MOUSE_POS;
@@ -130,11 +129,10 @@ void CScene_Tool::update()
 
 			m_iSelectedImgIdx = iYIdx * (int)vTileCount.x + iXIdx; // 전체 타일 이미지의 몇번째 인덱스를 클릭했는가?
 		}
-	}
 
-	// 드래그한걸 TileMap에 가져다 붙여놓기
-	if (m_pTileMap != nullptr)
-	{
+
+
+		// 드래그한걸 TileMap에 가져다 붙여놓기
 		if (KEY_AWAY(KEY::LBTN) && m_bIsDragging)
 		{
 			m_bIsDragging = false;
@@ -142,27 +140,33 @@ void CScene_Tool::update()
 			Vec2 vMousePos = MOUSE_POS;
 			vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
 
-			Vec2 vTMGridCount = m_pTileMap->GetGridCount();
-			int iXIdx = (int)vMousePos.x / m_iTileSize;
-			int iYIdx = (int)vMousePos.y / m_iTileSize;
-
-			int iTMIdx = iYIdx * (int)vTMGridCount.x + iXIdx;	// TileMap의 몇번째 인덱스인지
-
-			int iTMEndIdx = vTMGridCount.x * vTMGridCount.y - 1;	// Tilemap 마지막 인덱스
-
+			Vec2 TMPos = m_pTileMap->GetPos();
 			// 타일맵 안에서 뗏을 때만 settileinfo
-			if (0 <= iTMIdx && iTMIdx <= iTMEndIdx)
+			if (vMousePos.x > TMPos.x && vMousePos.y > TMPos.y
+				&& vMousePos.x < TMPos.x + m_iTileSize * m_pTileMap->GetGridCount().x && vMousePos.y < TMPos.y + m_iTileSize * m_pTileMap->GetGridCount().y)
 			{
+				Vec2 vTMGridCount = m_pTileMap->GetGridCount();
+				int iXIdx = (int)vMousePos.x / m_iTileSize;
+				int iYIdx = (int)vMousePos.y / m_iTileSize;
+
+				int iTMIdx = iYIdx * (int)vTMGridCount.x + iXIdx;	// TileMap의 몇번째 인덱스인지
+
+				int iTMEndIdx = (int)vTMGridCount.x * (int)vTMGridCount.y - 1;	// Tilemap 마지막 인덱스
+
 				// TileMap의 iTMIdx번째 인덱스에, originTex의 m_iSelectedImgIdx 인덱스 이미지를 넣는다.
-				m_pTileMap->SetTileInfo(iTMIdx, m_iSelectedImgIdx, true);
+				m_pTileMap->SetTileInfo(iTMIdx, m_iSelectedImgIdx, false);
 			}
+
+			//// 타일맵 안에서 뗏을 때만 settileinfo
+			//if (0 <= iTMIdx && iTMIdx <= iTMEndIdx) 
+			// 이거 안됨. idx x에서 -더라도 y값이 크면 양수가 된다.
 		}
 	}
 }
 
 void CScene_Tool::render(HDC _dc)
 {
-	if (m_pOriginTex != nullptr)
+	if (m_pTileSetTex != nullptr)
 	{
 		render_tex(_dc);
 	}
@@ -177,15 +181,15 @@ void CScene_Tool::render_tex(HDC _dc)
 	////////////////
 	// Texture 그리기
 	Vec2 vResolution = CCore::GetInstance()->GetResolution();
-	UINT iHeight = m_pOriginTex->Height();
-	UINT iWidth = m_pOriginTex->Width();
+	UINT iHeight = m_pTileSetTex->Height();
+	UINT iWidth = m_pTileSetTex->Width();
 
 	Vec2 vLeftTop = Vec2((float)(-1) * iWidth, 0.f);
 
 	Vec2 vRenderPos = CCamera::GetInstance()->GetRenderPos(vLeftTop);
 	TransparentBlt(_dc
 		, (int)vRenderPos.x, (int)vRenderPos.y, iWidth, iHeight
-		, m_pOriginTex->GetDC()
+		, m_pTileSetTex->GetDC()
 		, 0, 0, iWidth, iHeight
 		, RGB(255, 255, 255));
 
@@ -253,7 +257,7 @@ void CScene_Tool::render_selected_tile(HDC _dc)
 				, (int)vSelectedLT.x
 				, (int)vSelectedLT.y
 				, m_iTileSize, m_iTileSize
-				, m_pOriginTex->GetDC()
+				, m_pTileSetTex->GetDC()
 				, iSelectedX
 				, iSelectedY
 				, m_iTileSize, m_iTileSize
@@ -295,17 +299,18 @@ void CScene_Tool::LoadResTileMap()
 
 void CScene_Tool::LoadTex(wstring& _strRelativePath)
 {
-	m_pOriginTex = CResMgr::GetInstance()->LoadTexture(L"bg_haunted", _strRelativePath, RGB(0, 0, 0));
+	m_pTileSetTex = CResMgr::GetInstance()->LoadTexture(L"bg_haunted", _strRelativePath, RGB(0, 0, 0));
 
-	float fGridX = (float)m_pOriginTex->Width() / m_iTileSize;
-	float fGridY = (float)m_pOriginTex->Height() / m_iTileSize;
+	float fGridX = (float)m_pTileSetTex->Width() / m_iTileSize;
+	float fGridY = (float)m_pTileSetTex->Height() / m_iTileSize;
 	SetGridIdx(Vec2(fGridX, fGridY));
 
+
 	// 만약 새 TileMap 생성을 이미지 로드보다 먼저 했다면 TileMap의 OriginTex가 nullptr이므로 새롭게 할당시켜줌.
-	//if (m_pTileMap->GetOriginTex() == nullptr)
-	//{
-	//	m_pTileMap->SetOriginTex(m_pOriginTex);
-	//}
+	if (m_pTileMap != nullptr && m_pTileMap->GetOriginTex() == nullptr)
+	{
+		m_pTileMap->SetOriginTex(m_pTileSetTex);
+	}
 }
 
 
@@ -369,6 +374,7 @@ void ChangeScene(DWORD_PTR, DWORD_PTR)
 // Title Count Window Proc
 // =======================
 
+// nxn 타일 생성!!!!!
 // 정보 대화 상자의 메시지 처리기입니다.
 INT_PTR CALLBACK TileCountProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
 {
@@ -390,8 +396,9 @@ INT_PTR CALLBACK TileCountProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lP
 			assert(pToolScene);
 
 			// Tilemap 생성
-			CTileMap* pNewTM = new CTileMap(Vec2((float)iXCount, (float)iYCount), 36, pToolScene->GetOriginTex());
+			CTileMap* pNewTM = new CTileMap(Vec2((float)iXCount, (float)iYCount), 36, pToolScene->GetTileSetTex());
 			CTileMap* pCurTM = pToolScene->GetTileMap();
+
 
 			// 타일맵이 없는 경우에만 새로 addobject
 			if (pCurTM == nullptr)

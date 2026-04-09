@@ -44,8 +44,9 @@ public:
 public:
     CTexture* GetOriginTex() 
     { 
-        if(m_pOriginTex != nullptr)
-            return m_pOriginTex;
+        if (m_pOriginTex == nullptr)
+            return nullptr;
+        return m_pOriginTex;
     }
     void SetOriginTex(CTexture* _pTex) { m_pOriginTex = _pTex; }
 

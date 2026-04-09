@@ -49,16 +49,21 @@ void CTileMap::update()
 		m_eEditType = EDIT_TYPE::NONE;
 	}
 
+	// 마우스 현재 위치
+	Vec2 vMousePos = MOUSE_POS;
+	vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
 
+	// 타일맵 밖에서는 마우스와의 어떤 상호작용도 x
+	if (vMousePos.x < GetPos().x || vMousePos.y < GetPos().y ||
+		vMousePos.x > GetPos().x + m_iTileSize * m_vGridCount.x || vMousePos.y > GetPos().y + m_iTileSize * m_vGridCount.y)
+	{
+		return;
+	}
 
 	// 타일맵 클릭 -> 좌표 구해서 몇번째 idx인지 확인 -> 타일 잘라서 이동 -> 붙여넣는 곳에 타일 정보 입력
 	// Tilemap 내에 타일 드래그 이동 구현
 	if (KEY_TAP(KEY::LBTN))
 	{
-		// 마우스의 현재 위치
-		Vec2 vMousePos = MOUSE_POS;
-		vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
-
 		// CTileMap의 시작위치. LeftTop
 		Vec2 vStartPos = GetPos();
 
@@ -81,8 +86,8 @@ void CTileMap::update()
 
 	if (KEY_AWAY(KEY::LBTN))
 	{
-		Vec2 vMousePos = MOUSE_POS;
-		vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
+		if (m_iSelectedTileIdx < 0) return;
+
 
 		int iXGridIdx = (int)vMousePos.x / m_iTileSize;
 		int iYGridIdx = (int)vMousePos.y / m_iTileSize;
@@ -146,15 +151,14 @@ void CTileMap::render(HDC _dc)
 {
 	// 원본 tilemap texture가 있을 때
 	if(m_pOriginTex != nullptr)	render_tile(_dc);
-	// drag중일 때
-	if (m_bIsDragging) render_selected_tile(_dc);
+	// drag중일 때, 선택된 타일이 있을때(iImgIdx가 0이 아닐때)
+	if (m_pOriginTex != nullptr && m_bIsDragging && m_vecTile[m_iSelectedTileIdx].iImgIdx != 0) render_selected_tile(_dc);
 
 	render_grid(_dc);
 }
 
 void CTileMap::render_grid(HDC _dc)
 {
-	CSelectGDI gdi = CSelectGDI(_dc, PEN_TYPE::SOFTRED);
 	CSelectGDI gdi2 = CSelectGDI(_dc, BRUSH_TYPE::HOLLOW);
 
 
@@ -174,6 +178,16 @@ void CTileMap::render_grid(HDC _dc)
 	{
 		for (int j = 0; j < m_vGridCount.x; j++)
 		{
+			// 현재 GRID의 타일이 solid하다면 초록색 격자로 렌더링
+			int iCurTileIdx = i * (int)m_vGridCount.x + j;
+
+			PEN_TYPE ePen;
+			ePen = m_vecTile[iCurTileIdx].bSolid ? PEN_TYPE::SOFTGREEN : PEN_TYPE::SOFTRED;
+			
+			CSelectGDI gdi = CSelectGDI(_dc, ePen);
+
+
+
 			fLeft = (float)j * m_iTileSize;
 			fTop = (float)i * m_iTileSize;
 			fRight = (float)(j + 1) * m_iTileSize;
@@ -254,6 +268,7 @@ void CTileMap::render_selected_tile(HDC _dc)
 	int iSelectedTileYIdx = m_iSelectedTileIdx / (int)m_vGridCount.x;
 	int iSelectedTileXIdx = m_iSelectedTileIdx % (int)m_vGridCount.x;
 
+	// 원본 tileset 추적
 	tTile tSelectedTile = m_vecTile[m_iSelectedTileIdx];
 	int iOrgImgIdx = tSelectedTile.iImgIdx;		// 원본의 선택된 인덱스
 
@@ -266,7 +281,7 @@ void CTileMap::render_selected_tile(HDC _dc)
 	int iOrgLeft = iOrgGridX * m_iTileSize;
 	int iOrgTop = iOrgGridY * m_iTileSize;
 
-
+	// 현재 마우스로 들고있는 selectedTile
 	int	iSTLeft = iSelectedTileXIdx * m_iTileSize;
 	int iSTTop = iSelectedTileYIdx * m_iTileSize;
 
@@ -281,11 +296,11 @@ void CTileMap::render_selected_tile(HDC _dc)
 		, m_iTileSize, m_iTileSize
 		, RGB(255, 255, 255));
 
-	if (m_eEditType == EDIT_TYPE::SWAP)
+	/*if (m_eEditType == EDIT_TYPE::SWAP)
 	{
 		tTile tile = {};
 		m_vecTile[m_iSelectedTileIdx] = tile;
-	}
+	}*/
 }
 
 

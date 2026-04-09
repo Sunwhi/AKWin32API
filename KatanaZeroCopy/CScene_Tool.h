@@ -11,8 +11,8 @@ private:
     CUI*        m_pUI;
 
 
-    CTexture*   m_pOriginTex;       // 배치할 원본 타일맵 이미지 텍스처
-    Vec2        m_vGridCount;       // 네모 격자 개수
+    CTexture*   m_pTileSetTex;      // 배치할 원본 타일셋 이미지 텍스처
+    Vec2        m_vGridCount;       // 원본 !!tileset의!!! 네모 격자 개수
     int         m_iTileSize;        // 타일 하나 가로세로 크기 36x36
 
 
@@ -47,7 +47,7 @@ public:
     void SaveTileMap();
     void LoadTileMap();
 
-    CTexture* GetOriginTex() { return m_pOriginTex; }
+    CTexture* GetTileSetTex() { return m_pTileSetTex; }
 public:
     CScene_Tool();
     ~CScene_Tool();
