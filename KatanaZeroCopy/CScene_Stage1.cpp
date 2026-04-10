@@ -7,9 +7,10 @@
 #include "CKeyMgr.h"
 #include "CTimeMgr.h"
 #include "CCamera.h"
+#include "CCollisionMgr.h"
 
 CScene_Stage1::CScene_Stage1()
-	: m_pTileMap{nullptr}
+	: m_pTileMap{nullptr}, m_pPlayer{nullptr}
 {
 }
 
@@ -57,6 +58,7 @@ void CScene_Stage1::render(HDC _dc)
 
 void CScene_Stage1::Enter()
 {
+	// TileMap Ãß°¡
 	wstring strPath = CPathMgr::GetInstance()->GetContentPath();
 	strPath += L"tilemap\\stage1";
 
@@ -64,6 +66,8 @@ void CScene_Stage1::Enter()
 	m_pTileMap->LoadTileMap(strPath);
 
 	AddObject(m_pTileMap, GROUP_TYPE::TILEMAP);
+
+	//CCollisionMgr::GetInstance()->CheckGroup(GROUP_TYPE::PLAYER, GROUP_TYPE::)
 }
 
 void CScene_Stage1::Exit()

@@ -9,7 +9,6 @@
 #include "CCore.h"
 
 CScene::CScene()
-	:	m_vTileCount{}
 {
 }
 

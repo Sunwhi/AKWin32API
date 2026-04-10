@@ -444,19 +444,6 @@ void CTileMap::LoadTileMap(const wstring& _strePath)
 
 	// m_vecTile
 	size_t iVecSize = (size_t)m_vGridCount.x * (size_t)m_vGridCount.y;
-	//for (size_t i = 0; i < iVecSize; i++)
-	//{
-	//	tTile newTile = {};
-	//	int iImgIdx = 0;
-	//	bool isSolid = false;
-	//	fread(&iImgIdx, sizeof(int), 1, pFile);
-	//	fread(&isSolid, sizeof(bool), 1, pFile);
-
-	//	newTile.iImgIdx = iImgIdx;
-	//	newTile.bSolid = isSolid;
-
-	//	m_vecTile.push_back(newTile);
-	//}
 	m_vecTile.clear();
 	m_vecTile.resize(iVecSize);	// 사이즈만큼 메모리 공간을 잡아야함.
 	fread(&m_vecTile[0], sizeof(tTile), iVecSize, pFile);

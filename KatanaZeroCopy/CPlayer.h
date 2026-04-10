@@ -5,6 +5,7 @@ class CPlayer :
     public CObject
 {
 public:
+    virtual void render(HDC _dc) override;
     virtual CObject* CloneObj() override;
 
 public:

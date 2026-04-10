@@ -15,6 +15,7 @@
 #include "CSelectGDI.h"
 //#include "Engine.h"
 #include "CSoundMgr.h"
+#include "CScene_Tool.h"
 
 CCore::CCore()
 	: m_hWnd{ nullptr }, m_ptResolution({}), m_hDC{ nullptr },
@@ -106,8 +107,19 @@ void CCore::progress()
 	// ==========
 	// 화면 clear
 	{
-		CSelectGDI gdi(m_pBackBuffTex->GetDC(), BRUSH_TYPE::WHITE);
-		Rectangle(m_pBackBuffTex->GetDC(), -1, -1, m_ptResolution.x + 1, m_ptResolution.y + 1);
+		// TOOL 씬만 배경 흰색. 나머진 검은색
+		CScene* pCurScene = CSceneMgr::GetInstance()->GetCurScene();
+		if(dynamic_cast<CScene_Tool*>(pCurScene))//SCENE_TYPE::TOOL)
+		{
+			CSelectGDI gdi(m_pBackBuffTex->GetDC(), BRUSH_TYPE::WHITE);
+			Rectangle(m_pBackBuffTex->GetDC(), -1, -1, m_ptResolution.x + 1, m_ptResolution.y + 1);
+		}
+		else
+		{
+			CSelectGDI gdi(m_pBackBuffTex->GetDC(), BRUSH_TYPE::BLACK);
+			Rectangle(m_pBackBuffTex->GetDC(), -1, -1, m_ptResolution.x + 1, m_ptResolution.y + 1);
+		}
+
 	}
 	
 	CSceneMgr::GetInstance()->render(m_pBackBuffTex->GetDC());

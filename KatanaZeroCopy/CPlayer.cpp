@@ -92,6 +92,11 @@ CPlayer::~CPlayer()
 {
 }
 
+void CPlayer::render(HDC _dc)
+{
+	Rectangle(_dc, 100.f, 100.f, 200.f, 200.f);
+}
+
 CObject* CPlayer::CloneObj()
 {
 	return new CPlayer(*this);
