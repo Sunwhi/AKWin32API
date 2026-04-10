@@ -154,7 +154,7 @@ void CTileMap::render(HDC _dc)
 	// drag중일 때, 선택된 타일이 있을때(iImgIdx가 0이 아닐때)
 	if (m_pOriginTex != nullptr && m_bIsDragging && m_vecTile[m_iSelectedTileIdx].iImgIdx != 0) render_selected_tile(_dc);
 
-	render_grid(_dc);
+	//render_grid(_dc);
 }
 
 void CTileMap::render_grid(HDC _dc)

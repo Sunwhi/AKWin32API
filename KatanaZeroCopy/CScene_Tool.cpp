@@ -95,7 +95,7 @@ void CScene_Tool::update()
 
 	if (KEY_TAP(KEY::CTRL))
 	{
-		LoadResTileMap();
+		LoadResTileSet();
 	}
 
 
@@ -173,6 +173,13 @@ void CScene_Tool::render(HDC _dc)
 	render_selected_tile(_dc);
 
 	CScene::render(_dc);
+	
+	// tilemap의 격자는 tool scene에서 그린다. -> 다른 씬에서는 안 그려지게
+	// 타일위에 그려지기 위해 TileMap의 render 아래에서 실행.
+	if (m_pTileMap != nullptr)
+	{
+		m_pTileMap->render_grid(_dc);
+	}
 }
 
 // 원본 텍스쳐맵 관련 그리기
@@ -268,7 +275,7 @@ void CScene_Tool::render_selected_tile(HDC _dc)
 }
 
 // 원본 타일셋 이미지 로드
-void CScene_Tool::LoadResTileMap()
+void CScene_Tool::LoadResTileSet()
 {
 	wchar_t szName[256] = {};
 
@@ -363,6 +370,17 @@ void CScene_Tool::LoadTileMap()
 	m_pTileMap->LoadOpen();
 
 	AddObject(m_pTileMap, GROUP_TYPE::TILEMAP);
+}
+
+CTileMap* CScene_Tool::LoadTileMap(const wstring& _strRelativePath)
+{
+	wstring strPath = CPathMgr::GetInstance()->GetContentPath();
+	strPath += _strRelativePath;
+
+	m_pTileMap = new CTileMap();
+	m_pTileMap->LoadTileMap(strPath);
+
+	return m_pTileMap;
 }
 
 void ChangeScene(DWORD_PTR, DWORD_PTR)

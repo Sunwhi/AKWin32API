@@ -9,6 +9,7 @@
 #include "CScene_Start.h"
 #include "CScene_Tool.h"
 #include "CSceneMgr.h"
+#include "CScene_Stage1.h"
 
 #define MAX_LOADSTRING 100
 
@@ -71,12 +72,14 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, // 실행된 프로세스의 시
 
     // Scene 등록 및 시작
     CSceneMgr::GetInstance()->RegisterScene(SCENE_TYPE::START, new CScene_Start);
+    CSceneMgr::GetInstance()->RegisterScene(SCENE_TYPE::STAGE_01, new CScene_Stage1);
     CSceneMgr::GetInstance()->RegisterScene(SCENE_TYPE::TOOL, new CScene_Tool);
 
     CScene* pToolScene = CSceneMgr::GetInstance()->GetScene(SCENE_TYPE::TOOL);
-    CSceneMgr::GetInstance()->SetCurScene(pToolScene);
+    CScene* pStage1 = CSceneMgr::GetInstance()->GetScene(SCENE_TYPE::STAGE_01);
+    CSceneMgr::GetInstance()->SetCurScene(pStage1);
 
-    pToolScene->Enter();
+    pStage1->Enter();
 
 
 

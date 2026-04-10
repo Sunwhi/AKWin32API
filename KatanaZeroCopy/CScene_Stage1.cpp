@@ -1,0 +1,71 @@
+#include "pch.h"
+#include "CScene_Stage1.h"
+#include "CScene_Tool.h"
+#include "CTileMap.h"
+#include "CTexture.h"
+#include "CPathMgr.h"
+#include "CKeyMgr.h"
+#include "CTimeMgr.h"
+#include "CCamera.h"
+
+CScene_Stage1::CScene_Stage1()
+	: m_pTileMap{nullptr}
+{
+}
+
+CScene_Stage1::~CScene_Stage1()
+{
+}
+
+void CScene_Stage1::update()
+{
+	if (KEY_HOLD(KEY::A))
+	{
+		Vec2 vLookAt = CCamera::GetInstance()->GetLookAt();
+		vLookAt.x -= 400.f * fDT;
+		CCamera::GetInstance()->SetLookAt(vLookAt);
+	}
+	if (KEY_HOLD(KEY::W))
+	{
+		Vec2 vLookAt = CCamera::GetInstance()->GetLookAt();
+		vLookAt.y -= 400.f * fDT;
+		CCamera::GetInstance()->SetLookAt(vLookAt);
+	}
+	if (KEY_HOLD(KEY::D))
+	{
+		Vec2 vLookAt = CCamera::GetInstance()->GetLookAt();
+		vLookAt.x += 400.f * fDT;
+		CCamera::GetInstance()->SetLookAt(vLookAt);
+	}
+	if (KEY_HOLD(KEY::S))
+	{
+		Vec2 vLookAt = CCamera::GetInstance()->GetLookAt();
+		vLookAt.y += 400.f * fDT;
+		CCamera::GetInstance()->SetLookAt(vLookAt);
+	}
+
+	if (KEY_TAP(KEY::T))
+	{
+		EvChangeScene(SCENE_TYPE::TOOL);
+	}
+}
+
+void CScene_Stage1::render(HDC _dc)
+{
+	CScene::render(_dc);
+}
+
+void CScene_Stage1::Enter()
+{
+	wstring strPath = CPathMgr::GetInstance()->GetContentPath();
+	strPath += L"tilemap\\stage1";
+
+	m_pTileMap = new CTileMap();
+	m_pTileMap->LoadTileMap(strPath);
+
+	AddObject(m_pTileMap, GROUP_TYPE::TILEMAP);
+}
+
+void CScene_Stage1::Exit()
+{
+}

@@ -41,11 +41,14 @@ public:
     void SetTileMap(CTileMap* _pTM) { m_pTileMap = _pTM; }
     CTileMap* GetTileMap() { return m_pTileMap; }
 
-    void LoadResTileMap();
+    // katanazero 원본 타일셋 리소스 불러오기
+    void LoadResTileSet();
     void LoadTex(wstring& _strRelativePath);
 
     void SaveTileMap();
     void LoadTileMap();
+
+    CTileMap* LoadTileMap(const wstring& _strRelativePath);
 
     CTexture* GetTileSetTex() { return m_pTileSetTex; }
 public:
