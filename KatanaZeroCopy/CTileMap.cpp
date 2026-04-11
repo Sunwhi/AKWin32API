@@ -153,8 +153,6 @@ void CTileMap::render(HDC _dc)
 	if(m_pOriginTex != nullptr)	render_tile(_dc);
 	// drag중일 때, 선택된 타일이 있을때(iImgIdx가 0이 아닐때)
 	if (m_pOriginTex != nullptr && m_bIsDragging && m_vecTile[m_iSelectedTileIdx].iImgIdx != 0) render_selected_tile(_dc);
-
-	//render_grid(_dc);
 }
 
 void CTileMap::render_grid(HDC _dc)
@@ -205,6 +203,7 @@ void CTileMap::render_grid(HDC _dc)
 	}
 }
 
+// origin tex에서 i번째 index의 타일을 가져와 tilemap에 붙인다.
 void CTileMap::render_tile(HDC _dc)
 {
 	Vec2 vCurLook = CCamera::GetInstance()->GetCurLookAt();
@@ -225,6 +224,7 @@ void CTileMap::render_tile(HDC _dc)
 			int iDestRight = (j + 1) * m_iTileSize;
 			int iDestBottom = (i + 1) * m_iTileSize;
 
+			// 카메라 범위 밖이면 렌더링x / 최적화
 			if (!(iDestRight < fLeftBound || iDestBottom < fTopBound
 				|| iDestLeft > fRightBound || iDestTop > fBottomBound))
 			{
@@ -363,15 +363,6 @@ void CTileMap::SaveTileMap(const wstring& _strPath)
 	fwrite(&m_iTileSize, sizeof(int), 1, pFile);
 
 	// m_vecTile
-	//for (size_t i = 0; i < m_vecTile.size(); i++)
-	//{
-	//	tTile curTile = m_vecTile[i];
-	//	int imgIdx = curTile.iImgIdx;
-	//	bool isSolid = curTile.bSolid;
-
-	//	fwrite(&imgIdx, sizeof(int), 1, pFile);
-	//	fwrite(&isSolid, sizeof(bool), 1, pFile);
-	//}
 	fwrite(&m_vecTile[0], sizeof(tTile), m_vecTile.size(), pFile);
 
 	fclose(pFile);

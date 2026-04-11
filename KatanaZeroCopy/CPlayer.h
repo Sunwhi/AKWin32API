@@ -5,8 +5,11 @@ class CPlayer :
     public CObject
 {
 public:
+    virtual void update() override;
     virtual void render(HDC _dc) override;
     virtual CObject* CloneObj() override;
+
+    void update_tile_collide();
 
 public:
     CPlayer() {}

@@ -9,6 +9,7 @@
 #include "CCamera.h"
 #include "CCollisionMgr.h"
 #include "CPlayer.h"
+#include "CCore.h"
 
 CScene_Stage1::CScene_Stage1()
 	: m_pTileMap{nullptr}, m_pPlayer{nullptr}
@@ -59,14 +60,23 @@ void CScene_Stage1::render(HDC _dc)
 
 void CScene_Stage1::Enter()
 {
+	// 카메라 세팅
+	Vec2 vResolution = CCore::GetInstance()->GetResolution();
+	Vec2 vInitLook = vResolution / 2;
+	CCamera::GetInstance()->SetLookAt(vInitLook);
+	CCamera::GetInstance()->SetCurLookAt(vInitLook);
+
+
 	// TileMap 추가
 	wstring strPath = CPathMgr::GetInstance()->GetContentPath();
 	strPath += L"tilemap\\stage1";
 
 	m_pTileMap = new CTileMap();
 	m_pTileMap->LoadTileMap(strPath);
+	m_pTileMap->SetPos(Vec2(0.f, 0.f));
 
 	AddObject(m_pTileMap, GROUP_TYPE::TILEMAP);
+
 
 	// Player 추가
 	m_pPlayer = new CPlayer();

@@ -17,6 +17,10 @@ public:
     virtual void Exit() override;
 
 public:
+    CTileMap* GetTileMap() { return m_pTileMap; }
+    void    SetTileMap(CTileMap* _pTileMap) { m_pTileMap = _pTileMap; }
+
+public:
     CScene_Stage1();
     ~CScene_Stage1();
 };

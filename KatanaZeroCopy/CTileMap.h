@@ -61,6 +61,7 @@ public:
         m_vecTile[_iTMIdx] = newtTile;
     }
 
+    int GetTileSize() { return m_iTileSize; }
 public:
     void SaveOpen();
     void SaveTileMap(const wstring& _strPath);
