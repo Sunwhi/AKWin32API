@@ -41,12 +41,12 @@ void CCollider::render(HDC _dc)
 	CSelectGDI temp1(_dc, BRUSH_TYPE::HOLLOW);
 	CSelectGDI temp2(_dc, ePen);
 	
-	m_vFinalPos = CCamera::GetInstance()->GetRenderPos(m_vFinalPos);
+	Vec2 vRenderPos = CCamera::GetInstance()->GetRenderPos(m_vFinalPos);
 	Rectangle(_dc, 
-		(int)(m_vFinalPos.x - m_vScale.x / 2.f),
-		(int)(m_vFinalPos.y - m_vScale.y / 2.f),
-		(int)(m_vFinalPos.x + m_vScale.x / 2.f),
-		(int)(m_vFinalPos.y + m_vScale.y / 2.f));
+		(int)(vRenderPos.x - m_vScale.x / 2.f),
+		(int)(vRenderPos.y - m_vScale.y / 2.f),
+		(int)(vRenderPos.x + m_vScale.x / 2.f),
+		(int)(vRenderPos.y + m_vScale.y / 2.f));
 }
 
 void CCollider::OnSceneEnter()

@@ -30,30 +30,43 @@
 CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	: CObject(_vPos, _vScale)
 {
+	SetPos(Vec2(50.f, 0.f));
+
 	DontDestroyOnLoad();
 	SetName(L"Player");
-	//AddComponent(new CTexComponent(this, L"PlayerTex", L"texture\\naruto.bmp", RGB(144, 176, 216)));
-	AddComponent(new CSpreadShoot(this, GROUP_TYPE::P_MISSILE, 1, 0.f, 400.f));
 
 	AddComponent(new CPlayerController(this, COMP_TYPE::PLAYER_CONTROL, 200.f));
-
+	
 	AddComponent(new CCollider(this, Vec2(0.f, 8.f), Vec2(25.f, 40.f)));
-
+	
 
 	CAnimator* pAnimator = new CAnimator(this);
-	//CTexture* pTex = CResMgr::GetInstance()->LoadTexture(L"player", L"texture\\naruto_full_right.bmp", RGB(144, 176, 216));
+
+	//pAnimator->LoadAnimation(L"animation_data\\player_idle.anim", RGB(255, 255, 255));
+	//pAnimator->LoadAnimation(L"animation\\player_walk.anim", RGB(144, 176, 216));
+	//pAnimator->LoadAnimation(L"animation\\player_jump.anim", RGB(144, 176, 216));
+
+	// 36,35
+	CTexture* pTexIdle = CResMgr::GetInstance()->LoadTexture(L"player_idle_anim", L"texture\\character\\player\\player_idle_anim.bmp", RGB(255, 255, 255));
+	CTexture* pTexIdleToRun = CResMgr::GetInstance()->LoadTexture(L"player_idle_to_run_anim", L"texture\\character\\player\\player_idle_to_run.bmp", RGB(255, 255, 255));
+	CTexture* pTexRun = CResMgr::GetInstance()->LoadTexture(L"player_run_anim", L"texture\\character\\player\\player_run.bmp", RGB(255, 255, 255));
+	CTexture* pTexJump = CResMgr::GetInstance()->LoadTexture(L"player_jump_anim", L"texture\\character\\player\\player_jump.bmp", RGB(255, 255, 255));
+	CTexture* pTexFall = CResMgr::GetInstance()->LoadTexture(L"player_fall_anim", L"texture\\character\\player\\player_fall.bmp", RGB(255, 255, 255));
+	CTexture* pTexJumpcloud = CResMgr::GetInstance()->LoadTexture(L"player_jumpcloud_anim", L"texture\\character\\player\\player_jumpcloud.bmp", RGB(255, 255, 255));
 	
-	pAnimator->LoadAnimation(L"animation\\player_idle.anim", RGB(144, 176, 216));
-	pAnimator->LoadAnimation(L"animation\\player_walk.anim", RGB(144, 176, 216));
-	pAnimator->LoadAnimation(L"animation\\player_jump.anim", RGB(144, 176, 216));
 
-	/*pAnimator->CreateAnimation(L"player_idle", pTex, Vec2(25.f, 0.f), Vec2(49.f, 60.f), Vec2(49.f,0.f), Vec2(0.f, 0.f), 0.1f, 6);
-	pAnimator->CreateAnimation(L"player_walk", pTex, Vec2(25.f, 70.f), Vec2(38.f, 54.f), Vec2(40.f,0.f), Vec2(0.f, 0.f), 0.1f, 6);
-	pAnimator->CreateAnimation(L"player_jump", pTex, Vec2(24.f, 331.f), Vec2(49.f, 60.f), Vec2(49.f, 0.f), Vec2(0.f, 0.f), 0.1f, 8);
 
-	pAnimator->FindAnimation(L"player_idle")->Save(L"animation\\player_idle.anim");
-	pAnimator->FindAnimation(L"player_walk")->Save(L"animation\\player_walk.anim");
-	pAnimator->FindAnimation(L"player_jump")->Save(L"animation\\player_jump.anim");*/
+	pAnimator->CreateAnimation(L"player_idle", pTexIdle, Vec2(0.f, 0.f), Vec2(36.f, 35.f), Vec2(36.f,0.f), Vec2(0.f, 0.f), 0.1f, 11);
+	pAnimator->CreateAnimation(L"player_idle_to_run", pTexIdleToRun, Vec2(0.f, 0.f), Vec2(44.f, 32.f), Vec2(44.f,0.f), Vec2(0.f, 0.f), 0.1f, 4);
+	pAnimator->CreateAnimation(L"player_run", pTexRun, Vec2(0.f, 0.f), Vec2(44.f, 32.f), Vec2(44.f,0.f), Vec2(0.f, 0.f), 0.1f, 10);
+	pAnimator->CreateAnimation(L"player_jump", pTexJump, Vec2(0.f, 0.f), Vec2(32.f, 42.f), Vec2(32.f, 0.f), Vec2(0.f, 0.f), 0.1f, 4);
+	pAnimator->CreateAnimation(L"player_fall", pTexFall, Vec2(0.f, 0.f), Vec2(42.f, 48.f), Vec2(42.f, 0.f), Vec2(0.f, 0.f), 0.1f, 4);
+	pAnimator->CreateAnimation(L"player_jumpcloud", pTexJumpcloud, Vec2(0.f, 0.f), Vec2(32.f, 51.f), Vec2(32.f, 0.f), Vec2(0.f, 0.f), 0.1f, 4);
+
+
+	//pAnimator->FindAnimation(L"player_idle")->Save(L"animation_data\\player_idle.anim");
+	//pAnimator->FindAnimation(L"player_walk")->Save(L"animation\\player_walk.anim");
+	//pAnimator->FindAnimation(L"player_jump")->Save(L"animation\\player_jump.anim");
 	
 	AddComponent(pAnimator);
 
@@ -79,7 +92,7 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	pFSM->AddState(new CPlayerIdleState);
 	pFSM->AddState(new CPlayerWalkState);
 	pFSM->AddState(new CPlayerJumpState);
-	pFSM->SetCurState(L"Idle");
+	pFSM->SetCurState(L"player_idle");
 	AddComponent(pFSM);
 
 
@@ -87,7 +100,7 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	AddComponent(pGrav);
 
 
-	EvCreateObject(this, GROUP_TYPE::PLAYER);
+	//EvCreateObject(this, GROUP_TYPE::PLAYER); scene에서 호출
 }
 
 CPlayer::~CPlayer()
@@ -96,14 +109,15 @@ CPlayer::~CPlayer()
 
 void CPlayer::update()
 {
-
-
+	CObject::update();
+	update_tile_collide();
 }
 
+
+// player 위치랑 tilemap의 tile위치랑 계속해서 비교하면서
+// tile이 issolid라면 player 위치를 올리기
 void CPlayer::update_tile_collide()
 {	
-	// player 위치랑 tilemap의 tile위치랑 계속해서 비교하면서
-	// tile이 issolid라면 player 위치를 올리기
 
 	CScene* pCurScene = CSceneMgr::GetInstance()->GetCurScene();
 	vector<CObject*> vecTM = pCurScene->GetGroupObject(GROUP_TYPE::TILEMAP);
@@ -118,26 +132,37 @@ void CPlayer::update_tile_collide()
 	int iTileSize = pCurTM->GetTileSize(); // TileMap 타일 크기
 
 	// Player collider 중앙 위치에 대응되는 현재 타일맵 index
-	int iTMXIdx = vCollPos.x / iTileSize;
-	int iTMYIdx = vCollPos.y / iTileSize;
+	int iTMXIdx = (int)vCollPos.x / iTileSize;
+	int iTMYIdx = (int)vCollPos.y / iTileSize;
+	int iTMIdx = iTMYIdx * pCurTM->GetGridCount().x + iTMXIdx;
+
 	// 현재 타일맵 LeftTop 좌표
 	Vec2 vTMLT = Vec2(iTMXIdx * iTileSize, iTMYIdx * iTileSize);
 
-	// 만약 player collider의 bottom 좌표가 현재 타일의 bottom 좌표보다 아래에 있다면(크다면)
-	// 그 차이만큼 올려준다.
-	if (vCollPos.y + vCollScale.y / 2 > vTMLT.y + iTileSize)
+	// 현재 타일의 바로 아래 타일 idx
+	int iTMBelowIdx = iTMIdx + pCurTM->GetGridCount().x;
+
+	// Player Collider와 현재 위치 타일의 바닥 y좌표
+	float fCollBottom = vCollPos.y + vCollScale.y / 2;
+	float fTileBottom = vTMLT.y + iTileSize;
+
+	CGravity* pGravity = (CGravity*)GetComponent(COMP_TYPE::GRAVITY);
+
+	// 현재 타일의 아래 타일이 solid일때
+	// 만약 player collider의 bottom 좌표가 현재 타일의 bottom 좌표보다 아래에 있다면(크다면) 그 차이만큼 올려준다.
+	if (pCurTM->CheckTileSolid(iTMBelowIdx))
 	{
-		// collider가 tile에 비해 내려가 있는 정도. 이만큼을 올려줘야함(-)
-		float fDiff = (vCollPos.y + vCollScale.y / 2) - (vTMLT.y + iTileSize);
-		Vec2 vCurPos = GetPos();
-		SetPos(Vec2(vCurPos.x, vCurPos.y - fDiff));
+		if (fCollBottom > fTileBottom)
+		{
+			// collider가 tile에 비해 내려가 있는 정도. 이만큼을 올려줘야함(-)
+			float fDiff = fCollBottom - fTileBottom;
+			Vec2 vCurPos = GetPos();
+			SetPos(Vec2(vCurPos.x, vCurPos.y - fDiff));
+
+			// 바닥 설정해서 gravity의 가속도를 0으로 해줘야함!!
+			pGravity->SetGround(true);
+		}
 	}
-
-}
-
-void CPlayer::render(HDC _dc)
-{
-	Rectangle(_dc, 100.f, 100.f, 200.f, 200.f);
 }
 
 CObject* CPlayer::CloneObj()

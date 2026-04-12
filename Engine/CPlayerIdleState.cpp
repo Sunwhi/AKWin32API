@@ -9,7 +9,7 @@
 #include "CRigidBody.h"
 
 CPlayerIdleState::CPlayerIdleState()
-	: CState(L"Idle")
+	: CState(L"player_idle")
 {
 }
 
@@ -26,10 +26,10 @@ void CPlayerIdleState::update()
 	CRigidBody* pRb = (CRigidBody*)pOwner->GetComponent(COMP_TYPE::RIGIDBODY);
 
 	// space바 누르면 무조건 jump state
-	if (KEY_TAP(KEY::SPACE))
+	if (KEY_TAP(KEY::W))
 	{
-		pFSM->ChangeState(L"Jump");
-		pRb->SetVelocity(Vec2(pRb->GetVelocity().x, -300.f));
+		//pFSM->ChangeState(L"Jump");
+		pGravity->SetGround(false);
 		return;
 	}
 
@@ -37,22 +37,13 @@ void CPlayerIdleState::update()
 	{
 		if (pAnim->GetDir() == 1)	pAnim->SetDir(-1);
 
-		pFSM->ChangeState(L"Walk");
+		pFSM->ChangeState(L"player_run");
 	}
 	if (KEY_HOLD(KEY::D))
 	{
 		if (pAnim->GetDir() == -1)	pAnim->SetDir(1);
 
-		pFSM->ChangeState(L"Walk");
-	}
-
-	if (KEY_TAP(KEY::A))
-	{
-		pRb->SetVelocity(Vec2(-100.f, pRb->GetVelocity().y));
-	}
-	if (KEY_TAP(KEY::D))
-	{
-		pRb->SetVelocity(Vec2(100.f, pRb->GetVelocity().y));
+		pFSM->ChangeState(L"player_run");
 	}
 }
 

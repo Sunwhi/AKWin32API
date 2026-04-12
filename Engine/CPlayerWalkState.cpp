@@ -8,7 +8,7 @@
 #include "CRigidBody.h"
 
 CPlayerWalkState::CPlayerWalkState()
-	: CState(L"Walk")
+	: CState(L"player_run")
 {
 }
 
@@ -27,8 +27,7 @@ void CPlayerWalkState::update()
 	// space바 누르면 무조건 jump state
 	if (KEY_TAP(KEY::SPACE))
 	{
-		pFSM->ChangeState(L"Jump");
-		pRb->SetVelocity(Vec2(pRb->GetVelocity().x, -300.f));
+		pFSM->ChangeState(L"player_jump");
 		return;
 	}
 
@@ -46,34 +45,34 @@ void CPlayerWalkState::update()
 		float speed = pRb->GetSpeed();
 		if (!CKeyMgr::GetInstance()->GetKeyPressed() && pRb->GetSpeed() < 10.f)
 		{
-			pFSM->ChangeState(L"Idle");
+			pFSM->ChangeState(L"player_idle");
 		}
 	}
 
 
-	if (KEY_HOLD(KEY::A))
-	{
-		pRb->AddForce(Vec2(-200.f, 0.f));
-	}
-	if (KEY_HOLD(KEY::D))
-	{
-		pRb->AddForce(Vec2(200.f, 0.f));
-	}
-	if (KEY_TAP(KEY::A))
-	{
-		pRb->SetVelocity(Vec2(-100.f, pRb->GetVelocity().y));
-	}
-	if (KEY_TAP(KEY::D))
-	{
-		pRb->SetVelocity(Vec2(100.f, pRb->GetVelocity().y));
-	}
+	//if (KEY_HOLD(KEY::A))
+	//{
+	//	pRb->AddForce(Vec2(-200.f, 0.f));
+	//}
+	//if (KEY_HOLD(KEY::D))
+	//{
+	//	pRb->AddForce(Vec2(200.f, 0.f));
+	//}
+	//if (KEY_TAP(KEY::A))
+	//{
+	//	pRb->SetVelocity(Vec2(-100.f, pRb->GetVelocity().y));
+	//}
+	//if (KEY_TAP(KEY::D))
+	//{
+	//	pRb->SetVelocity(Vec2(100.f, pRb->GetVelocity().y));
+	//}
 }
 
 void CPlayerWalkState::Enter()
 {
 	CStateMachine* pFSM = GetFSM();
 	CAnimator* pAnim = (CAnimator*)pFSM->GetOwner()->GetComponent(COMP_TYPE::RENDER);
-	pAnim->Play(L"player_walk", true);
+	pAnim->Play(L"player_run", true);
 }
 
 CState* CPlayerWalkState::Clone()

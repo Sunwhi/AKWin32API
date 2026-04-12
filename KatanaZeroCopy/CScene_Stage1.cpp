@@ -22,7 +22,9 @@ CScene_Stage1::~CScene_Stage1()
 
 void CScene_Stage1::update()
 {
-	if (KEY_HOLD(KEY::A))
+	CScene::update();
+
+	/*if (KEY_HOLD(KEY::A))
 	{
 		Vec2 vLookAt = CCamera::GetInstance()->GetLookAt();
 		vLookAt.x -= 400.f * fDT;
@@ -45,7 +47,7 @@ void CScene_Stage1::update()
 		Vec2 vLookAt = CCamera::GetInstance()->GetLookAt();
 		vLookAt.y += 400.f * fDT;
 		CCamera::GetInstance()->SetLookAt(vLookAt);
-	}
+	}*/
 
 	if (KEY_TAP(KEY::T))
 	{
@@ -74,12 +76,11 @@ void CScene_Stage1::Enter()
 	m_pTileMap = new CTileMap();
 	m_pTileMap->LoadTileMap(strPath);
 	m_pTileMap->SetPos(Vec2(0.f, 0.f));
-
 	AddObject(m_pTileMap, GROUP_TYPE::TILEMAP);
 
 
 	// Player Ãß°¡
-	m_pPlayer = new CPlayer();
+	m_pPlayer = new CPlayer(Vec2(0.f,0.f), Vec2(30.f,30.f));
 	AddObject(m_pPlayer, GROUP_TYPE::PLAYER);
 }
 

@@ -61,6 +61,15 @@ public:
         m_vecTile[_iTMIdx] = newtTile;
     }
 
+    bool CheckTileSolid(int _iTMIdx) 
+    {
+        // tilemap 벗어나면 무조건 false로 반환
+        if (_iTMIdx >= m_vGridCount.x * m_vGridCount.y) return false;
+
+        if (m_vecTile[_iTMIdx].bSolid) return true;
+        else return false;
+    }
+
     int GetTileSize() { return m_iTileSize; }
 public:
     void SaveOpen();

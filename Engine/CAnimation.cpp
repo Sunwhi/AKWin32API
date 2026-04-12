@@ -7,6 +7,7 @@
 #include "CCamera.h"
 #include "CPathMgr.h"
 #include "CResMgr.h"
+#include "CSelectGDI.h"
 
 CAnimation::CAnimation()
 	: m_strName{}, m_pAnimator{}, m_vecFrm{}, m_pTex{}, m_iCurFrm{ 0 },
@@ -77,6 +78,13 @@ void CAnimation::render(HDC _dc)
 		HBITMAP hMemBmp = CreateCompatibleBitmap(_dc, sliceW, sliceH);
 		HBITMAP hOldBmp = (HBITMAP)SelectObject(hMemDC, hMemBmp);
 
+
+		// [핵심 추가 코드] 캐릭터를 뒤집어 그리기 전에, 
+		// 임시 도화지 전체를 투명화 색상인 흰색(RGB 255, 255, 255)으로 덮어버립니다!
+		CSelectGDI gdi(hMemDC, BRUSH_TYPE::WHITE);
+		PatBlt(hMemDC, 0, 0, sliceW, sliceH, PATCOPY); // 도화지에 페인트 붓기
+
+
 		// 1. StretchBlt로 원본 -> 임시 DC (여기서 좌우 반전을 수행합니다!)
 		// 출력 시작 X좌표를 오른쪽 끝(sliceW)으로 잡고, 너비를 음수(-sliceW)로 주어 거꾸로 찍어냅니다.
 		StretchBlt(hMemDC
@@ -88,6 +96,7 @@ void CAnimation::render(HDC _dc)
 			, sliceW, sliceH
 			, SRCCOPY);
 
+
 		// 2. TransparentBlt로 임시 DC -> 목적지 화면 (여기서 투명화를 수행합니다!)
 		// 이미 반전된 이미지를 가져오므로 정방향처럼 그리기만 하면 됩니다.
 		TransparentBlt(_dc
@@ -96,7 +105,7 @@ void CAnimation::render(HDC _dc)
 			, hMemDC
 			, 0, 0
 			, sliceW, sliceH
-			, RGB(144, 176, 216));
+			, RGB(255, 255, 255));
 
 		//  중요: 메모리 릭(Leak) 방지를 위해 쓰고 난 임시 도화지 파괴!
 		SelectObject(hMemDC, hOldBmp);
@@ -105,15 +114,33 @@ void CAnimation::render(HDC _dc)
 	}
 	else
 	{
-		// 정방향일 때는 성능을 위해 1번에 처리
-		TransparentBlt(_dc
-			, iDestX, iDestY
+		//  정방향(오른쪽/대기)일 때도 다이렉트로 그리지 않고 임시 도화지 필터를 거칩니다!
+		HDC hMemDC = CreateCompatibleDC(_dc);
+		HBITMAP hMemBmp = CreateCompatibleBitmap(_dc, sliceW, sliceH);
+		HBITMAP hOldBmp = (HBITMAP)SelectObject(hMemDC, hMemBmp);
+
+		// 1. BitBlt로 원본 -> 임시 DC (음수 너비 없이, 정방향으로 똑같이 복사)
+		BitBlt(hMemDC
+			, 0, 0
 			, sliceW, sliceH
 			, m_pTex->GetDC()
 			, (int)m_vecFrm[m_iCurFrm].vLT.x
 			, (int)m_vecFrm[m_iCurFrm].vLT.y
+			, SRCCOPY);
+
+		// 2. TransparentBlt로 임시 DC -> 목적지 화면 투명화 출력
+		TransparentBlt(_dc
+			, iDestX, iDestY
 			, sliceW, sliceH
-			, RGB(144, 176, 216));
+			, hMemDC
+			, 0, 0
+			, sliceW, sliceH
+			, RGB(255, 255, 255));
+
+		// 메모리 릭 방지
+		SelectObject(hMemDC, hOldBmp);
+		DeleteObject(hMemBmp);
+		DeleteDC(hMemDC);
 	}
 }
 
