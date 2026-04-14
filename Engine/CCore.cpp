@@ -13,7 +13,6 @@
 #include "CTexture.h"
 #include "CResMgr.h"
 #include "CSelectGDI.h"
-//#include "Engine.h"
 #include "CSoundMgr.h"
 #include "CScene_Tool.h"
 
@@ -62,7 +61,7 @@ HRESULT CCore::Init(HWND _hWnd, POINT _ptResolution)
 	m_hMenu = GetMenu(m_hWnd);
 
 	// 이중 버퍼링 용도의 텍스처를 만든다.
-	m_pBackBuffTex = CResMgr::GetInstance()->CreateTexture(L"BackBuffer", (UINT)m_ptResolution.x, (UINT)m_ptResolution.y);
+	m_pBackBuffTex = CResMgr::GetInstance()->CreateTexture(L"BackBuffer", (UINT)m_ptResolution.x / 2, (UINT)m_ptResolution.y / 2);
 
 	// 자주 사용하는 브러쉬,펜 생성
 	CreateBrushPen();
@@ -133,7 +132,7 @@ void CCore::progress()
 	int iWindowHeight = rt.bottom - rt.top;				
 	SetStretchBltMode(m_hDC, COLORONCOLOR);
 	StretchBlt(m_hDC, 0, 0, iWindowWidth, iWindowHeight,
-		m_pBackBuffTex->GetDC(), 0, 0, m_ptResolution.x, m_ptResolution.y, SRCCOPY);
+		m_pBackBuffTex->GetDC(), 0, 0, m_ptResolution.x / 2, m_ptResolution.y / 2, SRCCOPY);
 
 	/*BitBlt(m_hDC, 0, 0, m_ptResolution.x, m_ptResolution.y,
 		m_pBackBuffTex->GetDC(), 0, 0, SRCCOPY);*/

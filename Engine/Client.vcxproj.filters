@@ -35,9 +35,6 @@
     <Filter Include="Engine\03. Manager\SceneMgr">
       <UniqueIdentifier>{a48f57a7-1108-4696-a34a-c9a3724a92f4}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Engine\04. Object\Monster">
-      <UniqueIdentifier>{fb851afb-b9ef-4a16-b234-fc3620d2b3d5}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Engine\04. Object\Missile">
       <UniqueIdentifier>{c2395600-451d-4590-b2c5-ed45ae4b7ba3}</UniqueIdentifier>
     </Filter>
@@ -55,9 +52,6 @@
     </Filter>
     <Filter Include="Engine\03. Manager\ResMgr">
       <UniqueIdentifier>{5fda08d7-5c8d-4082-9229-53f1069850cb}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\04. Object\Monster\MonsterFactory">
-      <UniqueIdentifier>{90300332-ce57-4a77-865f-ccc8bb714340}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\07. Component">
       <UniqueIdentifier>{1f61c223-acfc-43a4-acc2-9194513f75a2}</UniqueIdentifier>
@@ -80,26 +74,8 @@
     <Filter Include="Engine\03. Manager\MissileMgr">
       <UniqueIdentifier>{86cb9225-8d4a-4ec0-8ce4-e695c0d0015a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Engine\07. Component\Controller">
-      <UniqueIdentifier>{c22a44e9-37d8-4421-8a7a-85620d55781b}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Engine\07. Component\Monster\Movement">
       <UniqueIdentifier>{7082aa3b-a9aa-4193-bc10-ba3e96da4a36}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\07. Component\Monster\Movement\Interface">
-      <UniqueIdentifier>{69729ed4-95a1-4a96-88ee-29b1edd5c2a3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\07. Component\Monster\Movement\Circle">
-      <UniqueIdentifier>{19dc7dff-6c75-48cf-a974-1dae0cf4acc4}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\07. Component\Monster\Movement\Wave">
-      <UniqueIdentifier>{b3f3f0dc-222d-40e8-970f-f96d4c41dcf5}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\07. Component\Monster\Movement\LR">
-      <UniqueIdentifier>{c28d49da-fe7a-4a16-87e1-010ee2d6d5ab}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\07. Component\Monster\Spawn">
-      <UniqueIdentifier>{22a13af4-ac5a-4659-aac7-e5ca86cc8380}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\07. Component\Monster\Delete">
       <UniqueIdentifier>{caaba144-81b2-482f-9678-ce91423308f6}</UniqueIdentifier>
@@ -112,9 +88,6 @@
     </Filter>
     <Filter Include="Engine\03. Manager\CollisionMgr">
       <UniqueIdentifier>{796edaa5-150d-45ed-80fa-6fe0356101be}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\07. Component\Monster\Movement\Fix">
-      <UniqueIdentifier>{cc4a2057-aa6f-465c-a79f-f1149d0a19c4}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\03. Manager\EventMgr">
       <UniqueIdentifier>{73b7806a-d70b-4565-b84f-0256c9e4a0d3}</UniqueIdentifier>
@@ -152,12 +125,6 @@
     <Filter Include="Engine\07. Component\AI\State">
       <UniqueIdentifier>{2ad8690c-6834-45f4-b0d7-2b7d1b7d58b4}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Engine\07. Component\AI\State\Idle">
-      <UniqueIdentifier>{c69cdca5-3e52-4f0e-bc95-f464e30f01c0}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\07. Component\AI\State\Trace">
-      <UniqueIdentifier>{d46d7385-b2f5-4320-875d-efcb3b64e653}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Engine\07. Component\Stat">
       <UniqueIdentifier>{dfc0982b-6b9a-4837-a64d-81854eb17083}</UniqueIdentifier>
     </Filter>
@@ -166,15 +133,6 @@
     </Filter>
     <Filter Include="Engine\07. Component\RigidBody">
       <UniqueIdentifier>{2e9796c5-564f-43cf-ae5d-8555d6f03f42}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\07. Component\AI\State\Walk">
-      <UniqueIdentifier>{eedec0ae-2eba-4a54-b025-b370426e80f8}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\07. Component\AI\State\Run">
-      <UniqueIdentifier>{952f5570-565d-4f1e-bb17-95d35fbc6305}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Engine\07. Component\AI\State\Jump">
-      <UniqueIdentifier>{3548bd7d-54d7-42fa-9229-91bf8de7b70f}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\07. Component\Gravity">
       <UniqueIdentifier>{0f1c4a40-63c4-4b01-a206-58ad1b1e40a6}</UniqueIdentifier>
@@ -221,9 +179,6 @@
     <ClInclude Include="CSceneMgr.h">
       <Filter>Engine\03. Manager\SceneMgr</Filter>
     </ClInclude>
-    <ClInclude Include="CMonster.h">
-      <Filter>Engine\04. Object\Monster</Filter>
-    </ClInclude>
     <ClInclude Include="CMissile.h">
       <Filter>Engine\04. Object\Missile</Filter>
     </ClInclude>
@@ -242,41 +197,14 @@
     <ClInclude Include="CResMgr.h">
       <Filter>Engine\03. Manager\ResMgr</Filter>
     </ClInclude>
-    <ClInclude Include="CMovementComponent.h">
-      <Filter>Engine\07. Component\Monster\Movement\Interface</Filter>
-    </ClInclude>
     <ClInclude Include="CRenderComponent.h">
       <Filter>Engine\07. Component\Render\Interface</Filter>
-    </ClInclude>
-    <ClInclude Include="CShootComponent.h">
-      <Filter>Engine\07. Component\Missile\Interface</Filter>
     </ClInclude>
     <ClInclude Include="CMissileMgr.h">
       <Filter>Engine\03. Manager\MissileMgr</Filter>
     </ClInclude>
-    <ClInclude Include="CSpreadShoot.h">
-      <Filter>Engine\07. Component\Missile</Filter>
-    </ClInclude>
-    <ClInclude Include="CPlayerController.h">
-      <Filter>Engine\07. Component\Controller</Filter>
-    </ClInclude>
     <ClInclude Include="CComponent.h">
       <Filter>Engine\07. Component</Filter>
-    </ClInclude>
-    <ClInclude Include="CMonsterFactory.h">
-      <Filter>Engine\04. Object\Monster\MonsterFactory</Filter>
-    </ClInclude>
-    <ClInclude Include="CCircleComponent.h">
-      <Filter>Engine\07. Component\Monster\Movement\Circle</Filter>
-    </ClInclude>
-    <ClInclude Include="CLRComponent.h">
-      <Filter>Engine\07. Component\Monster\Movement\LR</Filter>
-    </ClInclude>
-    <ClInclude Include="CWaveComponent.h">
-      <Filter>Engine\07. Component\Monster\Movement\Wave</Filter>
-    </ClInclude>
-    <ClInclude Include="CSpawnComponent.h">
-      <Filter>Engine\07. Component\Monster\Spawn</Filter>
     </ClInclude>
     <ClInclude Include="COutOfBound.h">
       <Filter>Engine\07. Component\Monster\Delete</Filter>
@@ -292,9 +220,6 @@
     </ClInclude>
     <ClInclude Include="CCollisionMgr.h">
       <Filter>Engine\03. Manager\CollisionMgr</Filter>
-    </ClInclude>
-    <ClInclude Include="CFixComponent.h">
-      <Filter>Engine\07. Component\Monster\Movement\Fix</Filter>
     </ClInclude>
     <ClInclude Include="func.h" />
     <ClInclude Include="CEventMgr.h">
@@ -333,26 +258,11 @@
     <ClInclude Include="CState.h">
       <Filter>Engine\07. Component\AI\State</Filter>
     </ClInclude>
-    <ClInclude Include="CMonIdleState.h">
-      <Filter>Engine\07. Component\AI\State\Idle</Filter>
-    </ClInclude>
     <ClInclude Include="CStatComponent.h">
       <Filter>Engine\07. Component\Stat</Filter>
     </ClInclude>
     <ClInclude Include="CDeleteComp.h">
       <Filter>Engine\07. Component\Monster\Delete\Interface</Filter>
-    </ClInclude>
-    <ClInclude Include="CMonTraceState.h">
-      <Filter>Engine\07. Component\AI\State\Trace</Filter>
-    </ClInclude>
-    <ClInclude Include="CPlayerIdleState.h">
-      <Filter>Engine\07. Component\AI\State\Idle</Filter>
-    </ClInclude>
-    <ClInclude Include="CPlayerJumpState.h">
-      <Filter>Engine\07. Component\AI\State\Jump</Filter>
-    </ClInclude>
-    <ClInclude Include="CPlayerWalkState.h">
-      <Filter>Engine\07. Component\AI\State\Walk</Filter>
     </ClInclude>
     <ClInclude Include="CRigidBody.h">
       <Filter>Engine\07. Component\RigidBody</Filter>
@@ -389,9 +299,6 @@
     <ClCompile Include="CSceneMgr.cpp">
       <Filter>Engine\03. Manager\SceneMgr</Filter>
     </ClCompile>
-    <ClCompile Include="CMonster.cpp">
-      <Filter>Engine\04. Object\Monster</Filter>
-    </ClCompile>
     <ClCompile Include="CMissile.cpp">
       <Filter>Engine\04. Object\Missile</Filter>
     </ClCompile>
@@ -410,41 +317,14 @@
     <ClCompile Include="CResMgr.cpp">
       <Filter>Engine\03. Manager\ResMgr</Filter>
     </ClCompile>
-    <ClCompile Include="CMovementComponent.cpp">
-      <Filter>Engine\07. Component\Monster\Movement\Interface</Filter>
-    </ClCompile>
     <ClCompile Include="CRenderComponent.cpp">
       <Filter>Engine\07. Component\Render\Interface</Filter>
-    </ClCompile>
-    <ClCompile Include="CShootComponent.cpp">
-      <Filter>Engine\07. Component\Missile\Interface</Filter>
     </ClCompile>
     <ClCompile Include="CMissileMgr.cpp">
       <Filter>Engine\03. Manager\MissileMgr</Filter>
     </ClCompile>
-    <ClCompile Include="CSpreadShoot.cpp">
-      <Filter>Engine\07. Component\Missile</Filter>
-    </ClCompile>
-    <ClCompile Include="CPlayerController.cpp">
-      <Filter>Engine\07. Component\Controller</Filter>
-    </ClCompile>
     <ClCompile Include="CComponent.cpp">
       <Filter>Engine\07. Component</Filter>
-    </ClCompile>
-    <ClCompile Include="CMonsterFactory.cpp">
-      <Filter>Engine\04. Object\Monster\MonsterFactory</Filter>
-    </ClCompile>
-    <ClCompile Include="CCircleComponent.cpp">
-      <Filter>Engine\07. Component\Monster\Movement\Circle</Filter>
-    </ClCompile>
-    <ClCompile Include="CLRComponent.cpp">
-      <Filter>Engine\07. Component\Monster\Movement\LR</Filter>
-    </ClCompile>
-    <ClCompile Include="CWaveComponent.cpp">
-      <Filter>Engine\07. Component\Monster\Movement\Wave</Filter>
-    </ClCompile>
-    <ClCompile Include="CSpawnComponent.cpp">
-      <Filter>Engine\07. Component\Monster\Spawn</Filter>
     </ClCompile>
     <ClCompile Include="COutOfBound.cpp">
       <Filter>Engine\07. Component\Monster\Delete</Filter>
@@ -460,9 +340,6 @@
     </ClCompile>
     <ClCompile Include="CCollisionMgr.cpp">
       <Filter>Engine\03. Manager\CollisionMgr</Filter>
-    </ClCompile>
-    <ClCompile Include="CFixComponent.cpp">
-      <Filter>Engine\07. Component\Monster\Movement\Fix</Filter>
     </ClCompile>
     <ClCompile Include="func.cpp" />
     <ClCompile Include="CEventMgr.cpp">
@@ -502,26 +379,11 @@
     <ClCompile Include="CState.cpp">
       <Filter>Engine\07. Component\AI\State</Filter>
     </ClCompile>
-    <ClCompile Include="CMonIdleState.cpp">
-      <Filter>Engine\07. Component\AI\State\Idle</Filter>
-    </ClCompile>
     <ClCompile Include="CStatComponent.cpp">
       <Filter>Engine\07. Component\Stat</Filter>
     </ClCompile>
     <ClCompile Include="CDeleteComp.cpp">
       <Filter>Engine\07. Component\Monster\Delete\Interface</Filter>
-    </ClCompile>
-    <ClCompile Include="CMonTraceState.cpp">
-      <Filter>Engine\07. Component\AI\State\Trace</Filter>
-    </ClCompile>
-    <ClCompile Include="CPlayerIdleState.cpp">
-      <Filter>Engine\07. Component\AI\State\Idle</Filter>
-    </ClCompile>
-    <ClCompile Include="CPlayerJumpState.cpp">
-      <Filter>Engine\07. Component\AI\State\Jump</Filter>
-    </ClCompile>
-    <ClCompile Include="CPlayerWalkState.cpp">
-      <Filter>Engine\07. Component\AI\State\Walk</Filter>
     </ClCompile>
     <ClCompile Include="CRigidBody.cpp">
       <Filter>Engine\07. Component\RigidBody</Filter>

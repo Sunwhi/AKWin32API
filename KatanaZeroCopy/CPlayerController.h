@@ -16,6 +16,10 @@ public:
 	void update_move();
 	void update_state();
 	void update_skill();
+	void update_KeyPressed();
+
+public:
+	bool GetKeyPressed() { return m_bKeyPressed; }
 
 public:
 	CPlayerController(CObject* _pOwner, COMP_TYPE _eType, float _fSpeed);

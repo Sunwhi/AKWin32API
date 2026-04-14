@@ -22,7 +22,7 @@
 #include "CRigidBody.h"
 #include "CStateMachine.h"
 #include "CPlayerIdleState.h"
-#include "CPlayerWalkState.h"
+#include "CPlayerRunState.h"
 #include "CPlayerJumpState.h"
 #include "CGravity.h"
 #include "CTileMap.h"
@@ -52,7 +52,6 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	CTexture* pTexRun = CResMgr::GetInstance()->LoadTexture(L"player_run_anim", L"texture\\character\\player\\player_run.bmp", RGB(255, 255, 255));
 	CTexture* pTexJump = CResMgr::GetInstance()->LoadTexture(L"player_jump_anim", L"texture\\character\\player\\player_jump.bmp", RGB(255, 255, 255));
 	CTexture* pTexFall = CResMgr::GetInstance()->LoadTexture(L"player_fall_anim", L"texture\\character\\player\\player_fall.bmp", RGB(255, 255, 255));
-	CTexture* pTexJumpcloud = CResMgr::GetInstance()->LoadTexture(L"player_jumpcloud_anim", L"texture\\character\\player\\player_jumpcloud.bmp", RGB(255, 255, 255));
 	
 
 
@@ -61,7 +60,6 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	pAnimator->CreateAnimation(L"player_run", pTexRun, Vec2(0.f, 0.f), Vec2(44.f, 32.f), Vec2(44.f,0.f), Vec2(0.f, 0.f), 0.1f, 10);
 	pAnimator->CreateAnimation(L"player_jump", pTexJump, Vec2(0.f, 0.f), Vec2(32.f, 42.f), Vec2(32.f, 0.f), Vec2(0.f, 0.f), 0.1f, 4);
 	pAnimator->CreateAnimation(L"player_fall", pTexFall, Vec2(0.f, 0.f), Vec2(42.f, 48.f), Vec2(42.f, 0.f), Vec2(0.f, 0.f), 0.1f, 4);
-	pAnimator->CreateAnimation(L"player_jumpcloud", pTexJumpcloud, Vec2(0.f, 0.f), Vec2(32.f, 51.f), Vec2(32.f, 0.f), Vec2(0.f, 0.f), 0.1f, 4);
 
 
 	//pAnimator->FindAnimation(L"player_idle")->Save(L"animation_data\\player_idle.anim");
@@ -88,16 +86,16 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	AddComponent(pStat);
 
 
+	CGravity* pGrav = new CGravity(this);
+	AddComponent(pGrav);
+
+
 	CStateMachine* pFSM = new CStateMachine(this);
 	pFSM->AddState(new CPlayerIdleState);
-	pFSM->AddState(new CPlayerWalkState);
+	pFSM->AddState(new CPlayerRunState);
 	pFSM->AddState(new CPlayerJumpState);
 	pFSM->SetCurState(L"player_idle");
 	AddComponent(pFSM);
-
-
-	CGravity* pGrav = new CGravity(this);
-	AddComponent(pGrav);
 
 
 	//EvCreateObject(this, GROUP_TYPE::PLAYER); scene에서 호출
@@ -134,13 +132,13 @@ void CPlayer::update_tile_collide()
 	// Player collider 중앙 위치에 대응되는 현재 타일맵 index
 	int iTMXIdx = (int)vCollPos.x / iTileSize;
 	int iTMYIdx = (int)vCollPos.y / iTileSize;
-	int iTMIdx = iTMYIdx * pCurTM->GetGridCount().x + iTMXIdx;
+	int iTMIdx = iTMYIdx * (int)pCurTM->GetGridCount().x + iTMXIdx;
 
 	// 현재 타일맵 LeftTop 좌표
 	Vec2 vTMLT = Vec2(iTMXIdx * iTileSize, iTMYIdx * iTileSize);
 
 	// 현재 타일의 바로 아래 타일 idx
-	int iTMBelowIdx = iTMIdx + pCurTM->GetGridCount().x;
+	int iTMBelowIdx = iTMIdx + (int)pCurTM->GetGridCount().x;
 
 	// Player Collider와 현재 위치 타일의 바닥 y좌표
 	float fCollBottom = vCollPos.y + vCollScale.y / 2;

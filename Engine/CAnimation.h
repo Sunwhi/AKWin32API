@@ -32,6 +32,7 @@ public:
 
 	void SetAnimator(CAnimator* _pAnim) { m_pAnimator = _pAnim; }
 	wstring& GetName() { return m_strName; }
+	void SetName(const wstring& _strName) { m_strName = _strName; }
 
 public:
 	void update();

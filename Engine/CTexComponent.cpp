@@ -1,7 +1,6 @@
 #include "pch.h"
 #include "CTexComponent.h"
 #include "CTexture.h"
-#include "CMonster.h"
 #include "CResMgr.h"
 #include "CObject.h"
 #include "CCamera.h"

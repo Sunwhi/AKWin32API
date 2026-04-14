@@ -1,8 +1,14 @@
 #pragma once
 #include "CState.h"
+#include "CPlayerState.h"
 
+class CStateMachine;
+class CObject;
+class CGravity;
+class CAnimator;
+class CRigidBody; 
 class CPlayerJumpState :
-    public CState
+    public CPlayerState
 {
 public:
     virtual void update() override;

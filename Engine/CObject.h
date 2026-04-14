@@ -39,7 +39,12 @@ public:
 		if (vecComp.size() == 1) return vecComp[0];
 		return nullptr;
 	}
-
+	// component가 여러개 있을 때 idx로 골라온다.
+	CComponent* GetComponent(COMP_TYPE _eType, int _iIdx)
+	{
+		const vector<CComponent*>& vecComp = m_arrComp[(UINT)_eType];
+		return vecComp[_iIdx];
+	}
 	vector<CComponent*>& GetComponentVec(COMP_TYPE _eType) { return m_arrComp[(UINT)_eType]; }
 
 public:

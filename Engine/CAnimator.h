@@ -24,9 +24,10 @@ public:
     void LoadAnimation(const wstring& _strRelativePath, COLORREF _tTransparent);
 
 public:
-
     int GetDir() { return m_iDir; }
     void SetDir(int _iDir) { m_iDir = _iDir; }
+
+    CAnimation* GetCurAnim() { return m_pCurAnim; }
 
 public:
     virtual void render(HDC _dc) override;

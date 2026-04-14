@@ -54,6 +54,10 @@ void CAnimation::update()
 
 void CAnimation::render(HDC _dc)
 {
+	if (GetName() == L"player_jumpcloud")
+	{
+		int a = 3;
+	}
 	if (m_bFinish) return;
 
 	CObject* pOwner = m_pAnimator->GetOwner();
@@ -105,7 +109,7 @@ void CAnimation::render(HDC _dc)
 			, hMemDC
 			, 0, 0
 			, sliceW, sliceH
-			, RGB(255, 255, 255));
+			, RGB(255, 0, 255));
 
 		//  중요: 메모리 릭(Leak) 방지를 위해 쓰고 난 임시 도화지 파괴!
 		SelectObject(hMemDC, hOldBmp);
@@ -135,7 +139,7 @@ void CAnimation::render(HDC _dc)
 			, hMemDC
 			, 0, 0
 			, sliceW, sliceH
-			, RGB(255, 255, 255));
+			, RGB(255, 0, 255));
 
 		// 메모리 릭 방지
 		SelectObject(hMemDC, hOldBmp);

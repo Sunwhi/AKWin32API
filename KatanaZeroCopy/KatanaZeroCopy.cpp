@@ -71,7 +71,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, // 실행된 프로세스의 시
 
 
     // Scene 등록 및 시작
-    CSceneMgr::GetInstance()->RegisterScene(SCENE_TYPE::START, new CScene_Start);
+    //CSceneMgr::GetInstance()->RegisterScene(SCENE_TYPE::START, new CScene_Start);
     CSceneMgr::GetInstance()->RegisterScene(SCENE_TYPE::STAGE_01, new CScene_Stage1);
     CSceneMgr::GetInstance()->RegisterScene(SCENE_TYPE::TOOL, new CScene_Tool);
 

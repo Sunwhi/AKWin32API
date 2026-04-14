@@ -18,8 +18,21 @@ CPlayerController::CPlayerController(CObject* _pOwner, COMP_TYPE _eType, float _
 void CPlayerController::update()
 {
 	//update_state();
-	update_move();
+	//update_move();
 	//update_skill();
+	update_KeyPressed();
+}
+
+void CPlayerController::update_KeyPressed()
+{
+	if (KEY_HOLD(KEY::A) || KEY_HOLD(KEY::D) || KEY_HOLD(KEY::W))
+	{
+		m_bKeyPressed = true;
+	}
+	else
+	{
+		m_bKeyPressed = false;
+	}
 }
 
 void CPlayerController::update_move()
@@ -76,7 +89,7 @@ void CPlayerController::update_state()
 	// space바 누르면 무조건 jump state
 	if (KEY_TAP(KEY::W))
 	{
-		pRb->SetVelocity(Vec2(pRb->GetVelocity().x, -300.f));
+		pGravity->SetGround(false);
 		pFSM->ChangeState(L"player_jump");
 		return;
 	}
@@ -84,11 +97,7 @@ void CPlayerController::update_state()
 	// 공중에서는 Walk나 Idle로 상태전환 X
 	if (!pGravity->GetGround())
 	{
-		if (KEY_TAP(KEY::W))
-		{
-			pFSM->ChangeState(L"player_jump");
-		}
-		// 공중에서 방향 전환
+		// 공중에서 방향만 전환
 		if (KEY_HOLD(KEY::A))
 		{
 			if (pAnim->GetDir() == 1)	pAnim->SetDir(-1);
@@ -101,24 +110,14 @@ void CPlayerController::update_state()
 	// 바닥에서만 상태전환
 	else
 	{
-		/*if (KEY_HOLD(KEY::W))
-		{
-			pFSM->ChangeState(L"Walk");
-		}
-		if (KEY_HOLD(KEY::S))
-		{
-			pFSM->ChangeState(L"Walk");
-		}*/
 		if (KEY_HOLD(KEY::A))
 		{
 			if (pAnim->GetDir() == 1)	pAnim->SetDir(-1);
-
 			pFSM->ChangeState(L"player_run");
 		}
 		if (KEY_HOLD(KEY::D))
 		{
 			if (pAnim->GetDir() == -1)	pAnim->SetDir(1);
-
 			pFSM->ChangeState(L"player_run");
 		}
 
