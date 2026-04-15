@@ -8,7 +8,7 @@
 CRigidBody::CRigidBody(CObject* _pOwner)
 	: CComponent(_pOwner, COMP_TYPE::RIGIDBODY)
 	, m_vForce{}, m_vAccel{}, m_vVelocity{}, m_fMass{1.f}
-	, m_fFricCoeff{ 180.f }, m_fMaxSpeedX{ 200.f }, m_fMaxSpeedY{ 500.f }
+	, m_fFricCoeff{ 180.f }, m_fMaxSpeedX{ 150.f }, m_fMaxSpeedY{ 500.f }
 {
 }
 
@@ -18,7 +18,6 @@ CRigidBody::~CRigidBody()
 
 void CRigidBody::finalupdate()
 {
-	m_pOwner;
 	if (m_vForce.GetLength() != 0.f)
 	{
  		m_vAccel = m_vForce / m_fMass;

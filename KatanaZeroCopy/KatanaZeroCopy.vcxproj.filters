@@ -84,6 +84,12 @@
     <Filter Include="KatanaZero\01.Object\Effect">
       <UniqueIdentifier>{5236d46d-cbe1-42c9-94eb-38cbd0e9e9fd}</UniqueIdentifier>
     </Filter>
+    <Filter Include="KatanaZero\02.Component\State\PlayerState\Land">
+      <UniqueIdentifier>{0600bd53-ed97-453b-a236-ba9b1fbe0f53}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KatanaZero\02.Component\State\PlayerState\RunToIdle">
+      <UniqueIdentifier>{c5a3cf1d-a7f1-4293-884c-a1b6a31ff3b7}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -149,6 +155,12 @@
     <ClInclude Include="CEffect.h">
       <Filter>KatanaZero\01.Object\Effect</Filter>
     </ClInclude>
+    <ClInclude Include="CPlayerLandState.h">
+      <Filter>KatanaZero\02.Component\State\PlayerState\Land</Filter>
+    </ClInclude>
+    <ClInclude Include="CRunToIdleState.h">
+      <Filter>KatanaZero\02.Component\State\PlayerState\RunToIdle</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="KatanaZeroCopy.cpp">
@@ -204,6 +216,12 @@
     </ClCompile>
     <ClCompile Include="CEffect.cpp">
       <Filter>KatanaZero\01.Object\Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="CPlayerLandState.cpp">
+      <Filter>KatanaZero\02.Component\State\PlayerState\Land</Filter>
+    </ClCompile>
+    <ClCompile Include="CRunToIdleState.cpp">
+      <Filter>KatanaZero\02.Component\State\PlayerState\RunToIdle</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

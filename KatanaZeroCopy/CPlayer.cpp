@@ -26,6 +26,8 @@
 #include "CPlayerJumpState.h"
 #include "CGravity.h"
 #include "CTileMap.h"
+#include "CPlayerLandState.h"
+#include "CRunToIdleState.h"
 
 CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	: CObject(_vPos, _vScale)
@@ -37,7 +39,7 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 
 	AddComponent(new CPlayerController(this, COMP_TYPE::PLAYER_CONTROL, 200.f));
 	
-	AddComponent(new CCollider(this, Vec2(0.f, 8.f), Vec2(25.f, 40.f)));
+	AddComponent(new CCollider(this, Vec2(0.f, 0.f), Vec2(25.f, 35.f)));
 	
 
 	CAnimator* pAnimator = new CAnimator(this);
@@ -46,13 +48,14 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	//pAnimator->LoadAnimation(L"animation\\player_walk.anim", RGB(144, 176, 216));
 	//pAnimator->LoadAnimation(L"animation\\player_jump.anim", RGB(144, 176, 216));
 
-	// 36,35
 	CTexture* pTexIdle = CResMgr::GetInstance()->LoadTexture(L"player_idle_anim", L"texture\\character\\player\\player_idle_anim.bmp", RGB(255, 255, 255));
 	CTexture* pTexIdleToRun = CResMgr::GetInstance()->LoadTexture(L"player_idle_to_run_anim", L"texture\\character\\player\\player_idle_to_run.bmp", RGB(255, 255, 255));
 	CTexture* pTexRun = CResMgr::GetInstance()->LoadTexture(L"player_run_anim", L"texture\\character\\player\\player_run.bmp", RGB(255, 255, 255));
 	CTexture* pTexJump = CResMgr::GetInstance()->LoadTexture(L"player_jump_anim", L"texture\\character\\player\\player_jump.bmp", RGB(255, 255, 255));
 	CTexture* pTexFall = CResMgr::GetInstance()->LoadTexture(L"player_fall_anim", L"texture\\character\\player\\player_fall.bmp", RGB(255, 255, 255));
-	
+	CTexture* pTexRoll = CResMgr::GetInstance()->LoadTexture(L"player_roll_anim", L"texture\\character\\player\\player_roll.bmp", RGB(255, 255, 255));
+	CTexture* pTexRunToIdle = CResMgr::GetInstance()->LoadTexture(L"player_run_to_idle_anim", L"texture\\character\\player\\player_run_to_idle.bmp", RGB(255, 255, 255));
+	CTexture* pTexJumpToLand = CResMgr::GetInstance()->LoadTexture(L"player_jump_to_land_anim", L"texture\\character\\player\\player_jump_to_land.bmp", RGB(255, 255, 255));
 
 
 	pAnimator->CreateAnimation(L"player_idle", pTexIdle, Vec2(0.f, 0.f), Vec2(36.f, 35.f), Vec2(36.f,0.f), Vec2(0.f, 0.f), 0.1f, 11);
@@ -60,6 +63,9 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	pAnimator->CreateAnimation(L"player_run", pTexRun, Vec2(0.f, 0.f), Vec2(44.f, 32.f), Vec2(44.f,0.f), Vec2(0.f, 0.f), 0.1f, 10);
 	pAnimator->CreateAnimation(L"player_jump", pTexJump, Vec2(0.f, 0.f), Vec2(32.f, 42.f), Vec2(32.f, 0.f), Vec2(0.f, 0.f), 0.1f, 4);
 	pAnimator->CreateAnimation(L"player_fall", pTexFall, Vec2(0.f, 0.f), Vec2(42.f, 48.f), Vec2(42.f, 0.f), Vec2(0.f, 0.f), 0.1f, 4);
+	pAnimator->CreateAnimation(L"player_roll", pTexRoll, Vec2(0.f, 0.f), Vec2(48.f, 33.f), Vec2(48.f, 0.f), Vec2(0.f, 0.f), 0.1f, 7);
+	pAnimator->CreateAnimation(L"player_run_to_idle", pTexRunToIdle, Vec2(0.f, 0.f), Vec2(52.f, 36.f), Vec2(52.f, 0.f), Vec2(0.f, 0.f), 0.075f, 5);
+	pAnimator->CreateAnimation(L"player_jump_to_land", pTexJumpToLand, Vec2(0.f, 0.f), Vec2(34.f, 35.f), Vec2(34.f, 0.f), Vec2(0.f, 0.f), 0.02f, 5);
 
 
 	//pAnimator->FindAnimation(L"player_idle")->Save(L"animation_data\\player_idle.anim");
@@ -87,6 +93,7 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 
 
 	CGravity* pGrav = new CGravity(this);
+	pGrav->SetGravityMag(700.f);
 	AddComponent(pGrav);
 
 
@@ -94,6 +101,8 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	pFSM->AddState(new CPlayerIdleState);
 	pFSM->AddState(new CPlayerRunState);
 	pFSM->AddState(new CPlayerJumpState);
+	pFSM->AddState(new CPlayerLandState);
+	pFSM->AddState(new CRunToIdleState);
 	pFSM->SetCurState(L"player_idle");
 	AddComponent(pFSM);
 

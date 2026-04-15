@@ -8,9 +8,11 @@
 #include "CRigidBody.h"
 #include "CPlayerState.h"
 #include "CEffect.h"
+#include "CAnimation.h"
+#include "CTimeMgr.h"
 
 CPlayerJumpState::CPlayerJumpState()
-    : CPlayerState(L"player_jump")
+	: CPlayerState(L"player_jump"), m_fJumpAccTime{ 0.f }
 {
 }
 
@@ -23,32 +25,55 @@ void CPlayerJumpState::update()
 	// 공중에서는 Walk나 Idle로 상태전환 X
 	if (!m_pGravity->GetGround())
 	{
-		// 공중에서 방향 전환
+		// 0.45초까지 누르는 동안 계속 증가. 
+		if (KEY_HOLD(KEY::W))
+		{
+			m_fJumpAccTime += fDT;
+			if (m_fJumpAccTime < 0.125f)	m_pRb->AddVelocity(Vec2(0.f, -3.f));
+		}
+
+		// 공중에서 방향 전환. A,D 동시에 누르는 경우 고려
 		if (KEY_HOLD(KEY::A))
 		{
-			if (m_pAnim->GetDir() == 1)	m_pAnim->SetDir(-1);
-			m_pRb->AddForce(Vec2(-200.f, 0.f));
+			m_pRb->AddForce(Vec2(-100.f, 0.f));
 		}
 		if (KEY_HOLD(KEY::D))
 		{
-			if (m_pAnim->GetDir() == -1)	m_pAnim->SetDir(1);
-			m_pRb->AddForce(Vec2(200.f, 0.f));
+			m_pRb->AddForce(Vec2(100.f, 0.f));
 		}
 
-		if (KEY_TAP(KEY::A))
+		// 공중에서 기존 키를 떼고 순간적으로 반대 방향 키를 눌렀을 때
+		if (KEY_TAP(KEY::A) && KEY_NONE(KEY::D))
 		{
 			Vec2 vVel = m_pRb->GetVelocity();
-			m_pRb->SetVelocity(Vec2(-100.f, vVel.y));
+			m_pRb->AddVelocity(Vec2(-200.f, 0.f));
 		}
-		if (KEY_TAP(KEY::D))
+		if (KEY_TAP(KEY::D) && KEY_NONE(KEY::A))
 		{
 			Vec2 vVel = m_pRb->GetVelocity();
-			m_pRb->SetVelocity(Vec2(100.f, vVel.y));
+			m_pRb->AddVelocity(Vec2(200.f, 0.f));
 		}
+
+		// animation 방향전환
+		if (m_pRb->GetVelocity().x > 0)	m_pAnim->SetDir(1);
+		if (m_pRb->GetVelocity().x < 0)	m_pAnim->SetDir(-1);
 	}
 	else
 	{
-		m_pFSM->ChangeState(L"player_idle");
+		// 착지했을 때
+		m_fJumpAccTime = 0.f;
+
+		CEffect* effect = new CEffect(L"player_landcloud", m_pOwner->GetPos() + Vec2(0.f, m_pOwner->GetScale().y / 2), m_pOwner->GetScale());
+		EvCreateObject(effect, GROUP_TYPE::EFFECT);
+		
+		m_pFSM->ChangeState(L"player_land");
+	}
+
+	// 위에서 아래로 내려올 때 fall animation 재생
+	Vec2 vCurVelocity = m_pRb->GetVelocity();
+	if (vCurVelocity.y > 0)
+	{
+		m_pAnim->Play(L"player_fall", true);
 	}
 }
 
@@ -56,9 +81,10 @@ void CPlayerJumpState::Enter()
 {
 	CPlayerState::Enter();
 
-	CEffect* effect = new CEffect(m_pOwner->GetPos(), m_pOwner->GetScale() + Vec2(25.f,25.f));
+	CEffect* effect = new CEffect(L"player_jumpcloud", m_pOwner->GetPos(), m_pOwner->GetScale());
 	EvCreateObject(effect, GROUP_TYPE::EFFECT);
-    m_pAnim->Play(L"player_jump", false);
+
+    m_pAnim->Play(L"player_jump", true);
 }
 
 CState* CPlayerJumpState::Clone()

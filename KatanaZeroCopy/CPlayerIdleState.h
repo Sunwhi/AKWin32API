@@ -2,15 +2,9 @@
 #include "CState.h"
 #include "CPlayerState.h"
 
-class CStateMachine;
-class CObject;
-class CGravity;
-class CAnimator;
-class CRigidBody;
 class CPlayerIdleState :
     public CPlayerState
 {
-
 public:
     virtual void update() override;
     virtual void Enter() override;

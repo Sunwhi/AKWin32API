@@ -305,7 +305,7 @@ void CScene_Tool::LoadResTileSet()
 
 void CScene_Tool::LoadTex(wstring& _strRelativePath)
 {
-	m_pTileSetTex = CResMgr::GetInstance()->LoadTexture(L"bg_haunted", _strRelativePath, RGB(0, 0, 0));
+	m_pTileSetTex = CResMgr::GetInstance()->LoadTexture(L"bg_haunted", _strRelativePath, RGB(255, 255, 255));
 
 	float fGridX = (float)m_pTileSetTex->Width() / m_iTileSize;
 	float fGridY = (float)m_pTileSetTex->Height() / m_iTileSize;

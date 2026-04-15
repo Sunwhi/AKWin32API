@@ -2,14 +2,12 @@
 #include "CState.h"
 #include "CPlayerState.h"
 
-class CStateMachine;
-class CObject;
-class CGravity;
-class CAnimator;
-class CRigidBody; 
 class CPlayerJumpState :
     public CPlayerState
 {
+private:
+    float m_fJumpAccTime; // w 누르고 있는 누적시간
+
 public:
     virtual void update() override;
     virtual void Enter() override;

@@ -5,15 +5,6 @@
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CGround.cpp"
 
 
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CPlayerIdleState.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CPlayerJumpState.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CPlayerWalkState.cpp"
-
-
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CSound.cpp"
 
 
@@ -30,4 +21,10 @@
 
 
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CBtnUI.cpp"
+
+
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CCamera.cpp"
+
+
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CCollider.cpp"
 

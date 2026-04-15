@@ -7,6 +7,7 @@ struct tAnimFrm
 	Vec2 vOffset;
 	float fDuration;
 };
+
 class CAnimator;
 class CTexture;
 class CAnimation
@@ -26,11 +27,13 @@ private:
 public:
 	bool IsFinish() { return m_bFinish; }
 	void SetFrame(int _iFrameIdx);
+	void ResetFinish() { m_bFinish = false; }	// repeat 안하는 애니메이션의 경우 다음 호출을 대비해 finish를 false로
 
 	tAnimFrm& GetFrame(int _iFrameIdx) { return m_vecFrm[_iFrameIdx]; }
 	size_t GetMaxFrame() { return m_vecFrm.size(); }
 
 	void SetAnimator(CAnimator* _pAnim) { m_pAnimator = _pAnim; }
+
 	wstring& GetName() { return m_strName; }
 	void SetName(const wstring& _strName) { m_strName = _strName; }
 

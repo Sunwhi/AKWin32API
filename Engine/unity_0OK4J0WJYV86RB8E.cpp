@@ -1,8 +1,11 @@
 
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CMonster.cpp"
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CPanelUI.cpp"
 
 
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CMovementComponent.cpp"
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CRigidBody.cpp"
+
+
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CSelectGDI.cpp"
 
 
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CObject.cpp"
@@ -24,10 +27,4 @@
 
 
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CScene.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CSceneMgr.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CSpawnComponent.cpp"
 

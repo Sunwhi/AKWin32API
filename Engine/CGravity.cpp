@@ -3,7 +3,7 @@
 #include "CRigidBody.h"
 
 CGravity::CGravity(CObject* _pOwner)
-	:CComponent(_pOwner, COMP_TYPE::GRAVITY), m_bIsGround{false}
+	:CComponent(_pOwner, COMP_TYPE::GRAVITY), m_bIsGround{ false }, m_fGravityMag{ 500.f }
 {
 }
 
@@ -16,7 +16,7 @@ void CGravity::finalupdate()
 	if (!m_bIsGround)
 	{
 		CRigidBody* pRb = (CRigidBody*)(m_pOwner->GetComponent(COMP_TYPE::RIGIDBODY));
-		pRb->SetAccelAlpha(Vec2(0.f, 500.f));
+		pRb->SetAccelAlpha(Vec2(0.f, m_fGravityMag));
 	}
 	else
 	{

@@ -150,8 +150,10 @@
     <ClInclude Include="CPlayerController.h" />
     <ClInclude Include="CPlayerIdleState.h" />
     <ClInclude Include="CPlayerJumpState.h" />
+    <ClInclude Include="CPlayerLandState.h" />
     <ClInclude Include="CPlayerRunState.h" />
     <ClInclude Include="CPlayerState.h" />
+    <ClInclude Include="CRunToIdleState.h" />
     <ClInclude Include="CScene_Stage1.h" />
     <ClInclude Include="CScene_Start.h" />
     <ClInclude Include="CScene_Tool.h" />
@@ -173,8 +175,10 @@
     <ClCompile Include="CPlayerController.cpp" />
     <ClCompile Include="CPlayerIdleState.cpp" />
     <ClCompile Include="CPlayerJumpState.cpp" />
+    <ClCompile Include="CPlayerLandState.cpp" />
     <ClCompile Include="CPlayerRunState.cpp" />
     <ClCompile Include="CPlayerState.cpp" />
+    <ClCompile Include="CRunToIdleState.cpp" />
     <ClCompile Include="CScene_Stage1.cpp" />
     <ClCompile Include="CScene_Start.cpp" />
     <ClCompile Include="CScene_Tool.cpp" />

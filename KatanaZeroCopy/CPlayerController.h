@@ -19,7 +19,7 @@ public:
 	void update_KeyPressed();
 
 public:
-	bool GetKeyPressed() { return m_bKeyPressed; }
+	bool IsAnyKeyPressed() { return m_bKeyPressed; }
 
 public:
 	CPlayerController(CObject* _pOwner, COMP_TYPE _eType, float _fSpeed);

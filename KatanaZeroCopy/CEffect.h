@@ -14,7 +14,7 @@ public:
 
 public:
     CEffect();
-    CEffect(Vec2 _vPos, Vec2 _vScale);
+    CEffect(const wstring& _strAnimation, Vec2 _vPos, Vec2 _vScale, int _iDir = 1);
     ~CEffect();
 };
 

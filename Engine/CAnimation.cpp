@@ -17,7 +17,7 @@ CAnimation::CAnimation()
 
 CAnimation::CAnimation(const wstring& _strName, CAnimator* _pAnimator)
 	: m_strName{ _strName }, m_pAnimator{ _pAnimator }, m_vecFrm{}, m_pTex{},
-	m_iCurFrm{ 2 }, m_fAcc{ 0 }, m_bFinish{ false }
+	m_iCurFrm{ 0 }, m_fAcc{ 0 }, m_bFinish{ false }
 {
 }
 
@@ -46,7 +46,7 @@ void CAnimation::update()
 
 		if (m_vecFrm.size() <= m_iCurFrm)
 		{
-			m_iCurFrm = -1;
+			m_iCurFrm = 0;
 			m_bFinish = true;
 		}
 	}
@@ -54,10 +54,6 @@ void CAnimation::update()
 
 void CAnimation::render(HDC _dc)
 {
-	if (GetName() == L"player_jumpcloud")
-	{
-		int a = 3;
-	}
 	if (m_bFinish) return;
 
 	CObject* pOwner = m_pAnimator->GetOwner();
@@ -109,7 +105,7 @@ void CAnimation::render(HDC _dc)
 			, hMemDC
 			, 0, 0
 			, sliceW, sliceH
-			, RGB(255, 0, 255));
+			, RGB(255, 255, 255));
 
 		//  중요: 메모리 릭(Leak) 방지를 위해 쓰고 난 임시 도화지 파괴!
 		SelectObject(hMemDC, hOldBmp);
@@ -139,7 +135,7 @@ void CAnimation::render(HDC _dc)
 			, hMemDC
 			, 0, 0
 			, sliceW, sliceH
-			, RGB(255, 0, 255));
+			, RGB(255, 255, 255));
 
 		// 메모리 릭 방지
 		SelectObject(hMemDC, hOldBmp);
