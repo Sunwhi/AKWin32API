@@ -48,15 +48,6 @@
     <Filter Include="KatanaZero\02.Component\State\PlayerState">
       <UniqueIdentifier>{060edef9-e1f4-475e-b66b-fae6ae09783a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KatanaZero\02.Component\State\PlayerState\Run">
-      <UniqueIdentifier>{f0959aef-a8a2-4515-a721-88814fd2b8ce}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="KatanaZero\02.Component\State\PlayerState\Idle">
-      <UniqueIdentifier>{40f599ec-2259-4de3-b03f-f1e49a0db297}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="KatanaZero\02.Component\State\PlayerState\Jump">
-      <UniqueIdentifier>{84002b38-9b19-44f1-a39f-0aa563f0ecbf}</UniqueIdentifier>
-    </Filter>
     <Filter Include="KatanaZero\02.Component\Controller">
       <UniqueIdentifier>{468d029b-f813-4b04-80ad-d7c2a3ffb940}</UniqueIdentifier>
     </Filter>
@@ -84,11 +75,29 @@
     <Filter Include="KatanaZero\01.Object\Effect">
       <UniqueIdentifier>{5236d46d-cbe1-42c9-94eb-38cbd0e9e9fd}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KatanaZero\02.Component\State\PlayerState\Land">
+    <Filter Include="KatanaZero\02.Component\State\PlayerState\Movement">
+      <UniqueIdentifier>{bfacac15-b98b-492a-b218-ebbce3b08b18}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KatanaZero\02.Component\State\PlayerState\Movement\Idle">
+      <UniqueIdentifier>{40f599ec-2259-4de3-b03f-f1e49a0db297}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KatanaZero\02.Component\State\PlayerState\Movement\Jump">
+      <UniqueIdentifier>{84002b38-9b19-44f1-a39f-0aa563f0ecbf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KatanaZero\02.Component\State\PlayerState\Movement\Land">
       <UniqueIdentifier>{0600bd53-ed97-453b-a236-ba9b1fbe0f53}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KatanaZero\02.Component\State\PlayerState\RunToIdle">
+    <Filter Include="KatanaZero\02.Component\State\PlayerState\Movement\IdleToRun">
+      <UniqueIdentifier>{fe0c0747-f83f-4f38-9e85-4fc47caa61a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KatanaZero\02.Component\State\PlayerState\Movement\Run">
+      <UniqueIdentifier>{f0959aef-a8a2-4515-a721-88814fd2b8ce}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KatanaZero\02.Component\State\PlayerState\Movement\RunToIdle">
       <UniqueIdentifier>{c5a3cf1d-a7f1-4293-884c-a1b6a31ff3b7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KatanaZero\02.Component\State\PlayerState\Movement\Roll">
+      <UniqueIdentifier>{61412f63-5493-4d65-a37f-397f51938e9c}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -126,13 +135,13 @@
       <Filter>KatanaZero\02.Component\State\PlayerState</Filter>
     </ClInclude>
     <ClInclude Include="CPlayerIdleState.h">
-      <Filter>KatanaZero\02.Component\State\PlayerState\Idle</Filter>
+      <Filter>KatanaZero\02.Component\State\PlayerState\Movement\Idle</Filter>
     </ClInclude>
     <ClInclude Include="CPlayerJumpState.h">
-      <Filter>KatanaZero\02.Component\State\PlayerState\Jump</Filter>
+      <Filter>KatanaZero\02.Component\State\PlayerState\Movement\Jump</Filter>
     </ClInclude>
     <ClInclude Include="CPlayerRunState.h">
-      <Filter>KatanaZero\02.Component\State\PlayerState\Run</Filter>
+      <Filter>KatanaZero\02.Component\State\PlayerState\Movement\Run</Filter>
     </ClInclude>
     <ClInclude Include="CPlayerController.h">
       <Filter>KatanaZero\02.Component\Controller</Filter>
@@ -156,10 +165,16 @@
       <Filter>KatanaZero\01.Object\Effect</Filter>
     </ClInclude>
     <ClInclude Include="CPlayerLandState.h">
-      <Filter>KatanaZero\02.Component\State\PlayerState\Land</Filter>
+      <Filter>KatanaZero\02.Component\State\PlayerState\Movement\Land</Filter>
     </ClInclude>
     <ClInclude Include="CRunToIdleState.h">
-      <Filter>KatanaZero\02.Component\State\PlayerState\RunToIdle</Filter>
+      <Filter>KatanaZero\02.Component\State\PlayerState\Movement\RunToIdle</Filter>
+    </ClInclude>
+    <ClInclude Include="CIdleToRunState.h">
+      <Filter>KatanaZero\02.Component\State\PlayerState\Movement\IdleToRun</Filter>
+    </ClInclude>
+    <ClInclude Include="CPlayerRollState.h">
+      <Filter>KatanaZero\02.Component\State\PlayerState\Movement\Roll</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -188,13 +203,13 @@
       <Filter>KatanaZero\02.Component\State\PlayerState</Filter>
     </ClCompile>
     <ClCompile Include="CPlayerRunState.cpp">
-      <Filter>KatanaZero\02.Component\State\PlayerState\Run</Filter>
+      <Filter>KatanaZero\02.Component\State\PlayerState\Movement\Run</Filter>
     </ClCompile>
     <ClCompile Include="CPlayerIdleState.cpp">
-      <Filter>KatanaZero\02.Component\State\PlayerState\Idle</Filter>
+      <Filter>KatanaZero\02.Component\State\PlayerState\Movement\Idle</Filter>
     </ClCompile>
     <ClCompile Include="CPlayerJumpState.cpp">
-      <Filter>KatanaZero\02.Component\State\PlayerState\Jump</Filter>
+      <Filter>KatanaZero\02.Component\State\PlayerState\Movement\Jump</Filter>
     </ClCompile>
     <ClCompile Include="CPlayerController.cpp">
       <Filter>KatanaZero\02.Component\Controller</Filter>
@@ -218,10 +233,16 @@
       <Filter>KatanaZero\01.Object\Effect</Filter>
     </ClCompile>
     <ClCompile Include="CPlayerLandState.cpp">
-      <Filter>KatanaZero\02.Component\State\PlayerState\Land</Filter>
+      <Filter>KatanaZero\02.Component\State\PlayerState\Movement\Land</Filter>
     </ClCompile>
     <ClCompile Include="CRunToIdleState.cpp">
-      <Filter>KatanaZero\02.Component\State\PlayerState\RunToIdle</Filter>
+      <Filter>KatanaZero\02.Component\State\PlayerState\Movement\RunToIdle</Filter>
+    </ClCompile>
+    <ClCompile Include="CIdleToRunState.cpp">
+      <Filter>KatanaZero\02.Component\State\PlayerState\Movement\IdleToRun</Filter>
+    </ClCompile>
+    <ClCompile Include="CPlayerRollState.cpp">
+      <Filter>KatanaZero\02.Component\State\PlayerState\Movement\Roll</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

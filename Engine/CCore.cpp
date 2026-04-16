@@ -19,7 +19,7 @@
 CCore::CCore()
 	: m_hWnd{ nullptr }, m_ptResolution({}), m_hDC{ nullptr },
 	  m_pBackBuffTex{ nullptr },
-	  m_arrBrush{}, m_arrPen{}, m_hMenu{ nullptr }
+	m_arrBrush{}, m_arrPen{}, m_hMenu{ nullptr }, m_gdiplusToken{}
 {
 }
 
@@ -31,6 +31,8 @@ CCore::~CCore()
 	{
 		DeleteObject(m_arrPen[i]);
 	}
+
+	Gdiplus::GdiplusShutdown(m_gdiplusToken);
 }
 
 
@@ -74,6 +76,10 @@ HRESULT CCore::Init(HWND _hWnd, POINT _ptResolution)
 	CSoundMgr::GetInstance()->init();
 	// Scene에서 필요한 것들 위에서 init해야함.
 	CMissileMgr::GetInstance()->init();
+
+
+	Gdiplus::GdiplusStartupInput gdiplusStartInput;
+	Gdiplus::GdiplusStartup(&m_gdiplusToken, &gdiplusStartInput, NULL);
 
 	return S_OK;
 }

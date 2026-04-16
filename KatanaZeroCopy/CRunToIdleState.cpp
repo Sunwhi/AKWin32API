@@ -17,10 +17,34 @@ CRunToIdleState::~CRunToIdleState()
 
 void CRunToIdleState::update()
 {
+    if (KEY_TAP(KEY::S))
+    {
+        m_pFSM->ChangeState(L"player_roll");
+        return;
+    }
+
+    if (KEY_HOLD(KEY::A))
+    {
+        //m_pRb->AddForce(Vec2(-500.f, 0.f));
+        m_pRb->SetVelocity(Vec2(-150.f, 0.f));
+
+        m_pFSM->ChangeState(L"player_idle");
+        return;
+    }
+    if (KEY_HOLD(KEY::D))
+    {
+        //m_pRb->AddForce(Vec2(500.f, 0.f));
+        m_pRb->SetVelocity(Vec2(150.f, 0.f));
+
+        m_pFSM->ChangeState(L"player_idle");
+        return;
+    }
+
     CAnimation* pCurAnim = m_pAnim->FindAnimation(L"player_run_to_idle");
     // 이전 애니메이션이 끝나면 다음 동작
     if (pCurAnim->IsFinish())
     {
+        pCurAnim->ResetFinish();
         m_pFSM->ChangeState(L"player_idle");
     }
 }

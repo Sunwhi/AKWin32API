@@ -54,7 +54,7 @@ void CAnimator::CreateAnimation(const wstring& _strAnimName, CTexture* _pTex, Ve
 	
 	pAnim = new CAnimation(_strAnimName, this);
 
-	pAnim->Create(_pTex, _vLT, _vSliceSize, _vStep, _vOffset, _fDuration, _iFrameCount);
+	pAnim->Create(_strAnimName, _pTex, _vLT, _vSliceSize, _vStep, _vOffset, _fDuration, _iFrameCount);
 
 	m_mapAnim.insert(make_pair(_strAnimName, pAnim));
 }

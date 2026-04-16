@@ -22,6 +22,7 @@ class CCore
 	HBRUSH		m_arrBrush[(UINT)BRUSH_TYPE::END];
 	HPEN		m_arrPen[(UINT)PEN_TYPE::END];
 	
+	ULONG_PTR	m_gdiplusToken; // GDI+ 사용키를 보관할 변수
 private:
 	void CreateBrushPen();
 

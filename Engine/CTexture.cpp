@@ -18,68 +18,56 @@ CTexture::~CTexture()
 // 파일로부터 이미지를 불러와 비트맵에 저장하고 개인 dc를 생성 후 둘을 연결한다.
 void CTexture::Load(const wstring& _wstrFilePath, COLORREF _tTransparentRGB)
 {
-	// 1. 임시로 원본 24비트 이미지 로드
-	HBITMAP hOriginBit = (HBITMAP)LoadImage(nullptr, _wstrFilePath.c_str(), IMAGE_BITMAP, 0, 0, LR_CREATEDIBSECTION | LR_LOADFROMFILE);
-	assert(hOriginBit);
+	// 1. GDI+를 사용하여 이미지 로드
+	Gdiplus::Bitmap* pBitmap = Gdiplus::Bitmap::FromFile(_wstrFilePath.c_str());
+	assert(pBitmap);
 
-	// 원본 비트맵 정보 추출
-	BITMAP bitInfo = {};
-	GetObject(hOriginBit, sizeof(BITMAP), &bitInfo);
+	UINT width = pBitmap->GetWidth();
+	UINT height = pBitmap->GetHeight();
 
-	// 2. 32비트(알파 포함) 명세서 작성
+	// 2. 엔진 규격에 맞는 32비트 명세서 작성
 	BITMAPINFO tInfo = {};
 	tInfo.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
-	tInfo.bmiHeader.biWidth = bitInfo.bmWidth;
-	tInfo.bmiHeader.biHeight = -bitInfo.bmHeight; // 핵심: 마이너스를 붙여 상하 반전 방지 (Top-Down DIB)
+	tInfo.bmiHeader.biWidth = width;
+	tInfo.bmiHeader.biHeight = -((int)height);
 	tInfo.bmiHeader.biPlanes = 1;
-	tInfo.bmiHeader.biBitCount = 32; // 24 -> 32비트
+	tInfo.bmiHeader.biBitCount = 32;
 	tInfo.bmiHeader.biCompression = BI_RGB;
 
-	// 3. 선휘님 방식대로 MainDC를 사용하여 32비트 새 비트맵(DIB) 생성
 	HDC hMainDC = CCore::GetInstance()->GetMainDC();
-	DWORD* pNewBits = nullptr; // 픽셀 조작용 포인터
-	m_hBit = CreateDIBSection(hMainDC, &tInfo, DIB_RGB_COLORS, (void**)&pNewBits, nullptr, 0);
+	void* pPixels = nullptr; // 목적지(DIB)의 픽셀 시작 주소
+
+	// 3. 우리의 목적지, 32비트 DIB 도화지 생성
+	m_hBit = CreateDIBSection(hMainDC, &tInfo, DIB_RGB_COLORS, &pPixels, nullptr, 0);
 	assert(m_hBit);
 
-	// 4. 픽셀 복사를 위한 DC 세팅
-	// 원본 24비트를 쥐고 있을 임시 DC
-	HDC hOriginDC = CreateCompatibleDC(hMainDC);
-	HBITMAP hOldOriginBit = (HBITMAP)SelectObject(hOriginDC, hOriginBit);
+	// 4. GDI+의 강력한 기능: 미리 곱해진 알파(Pre-multiplied Alpha) 추출
+	// AlphaBlend 함수는 RGB 값에 Alpha가 미리 곱해져 있는 포맷(PARGB)을 요구합니다.
+	// LockBits를 쓸 때 포맷을 PARGB로 지정하면 GDI+가 알아서 계산까지 다 해줍니다!
+	Gdiplus::Rect rect(0, 0, width, height);
+	Gdiplus::BitmapData bmpData;
+	pBitmap->LockBits(&rect, Gdiplus::ImageLockModeRead, PixelFormat32bppARGB, &bmpData);
 
-	// 우리의 멤버 DC (m_dc) 세팅
+	// 5. 메모리 고속 복사
+	BYTE* pDest = (BYTE*)pPixels;
+	BYTE* pSrc = (BYTE*)bmpData.Scan0;
+	int destStride = width * 4;
+
+	for (UINT y = 0; y < height; y++)
+	{
+		// 한 줄(Row)씩 고속 복사
+		memcpy(pDest + (y * destStride), pSrc + (y * bmpData.Stride), destStride);
+	}
+
+	// 6. GDI+ 객체 청소
+	pBitmap->UnlockBits(&bmpData);
+	delete pBitmap;
+
+	// 7.  엔진 멤버 DC와 연결
 	m_dc = CreateCompatibleDC(hMainDC);
 	HBITMAP hPrevBitmap = (HBITMAP)SelectObject(m_dc, m_hBit);
 	DeleteObject(hPrevBitmap);
 
-	// 5. 픽셀 복사 및 마젠타(핑크) 배경 알파값 0으로 굽기
-	COLORREF dwColorKey = _tTransparentRGB;
-	int iWidth = bitInfo.bmWidth;
-	int iHeight = bitInfo.bmHeight;
-
-	for (int y = 0; y < iHeight; ++y)
-	{
-		for (int x = 0; x < iWidth; ++x)
-		{
-			// 원본에서 색상 추출
-			COLORREF color = GetPixel(hOriginDC, x, y);
-			BYTE r = GetRValue(color);
-			BYTE g = GetGValue(color);
-			BYTE b = GetBValue(color);
-
-			// 컬러키 검사: 핑크색이면 알파 0(투명), 아니면 255(불투명)
-			BYTE a = (color == dwColorKey) ? 0 : 255;
-
-			// 새 메모리에 32비트 ARGB 조립해서 넣기
-			pNewBits[y * iWidth + x] = (a << 24) | (r << 16) | (g << 8) | b;
-		}
-	}
-
-	// 6. 다 쓴 원본(24비트) 메모리 깔끔하게 청소
-	SelectObject(hOriginDC, hOldOriginBit);
-	DeleteDC(hOriginDC);
-	DeleteObject(hOriginBit);
-
-	// 최종 완성된 32비트 비트맵의 정보를 멤버 변수에 저장
 	GetObject(m_hBit, sizeof(BITMAP), &m_bitInfo);
 }
 

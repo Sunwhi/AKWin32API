@@ -28,6 +28,8 @@
 #include "CTileMap.h"
 #include "CPlayerLandState.h"
 #include "CRunToIdleState.h"
+#include "CIdleToRunState.h"
+#include "CPlayerRollState.h"
 
 CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	: CObject(_vPos, _vScale)
@@ -59,12 +61,12 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 
 
 	pAnimator->CreateAnimation(L"player_idle", pTexIdle, Vec2(0.f, 0.f), Vec2(36.f, 35.f), Vec2(36.f,0.f), Vec2(0.f, 0.f), 0.1f, 11);
-	pAnimator->CreateAnimation(L"player_idle_to_run", pTexIdleToRun, Vec2(0.f, 0.f), Vec2(44.f, 32.f), Vec2(44.f,0.f), Vec2(0.f, 0.f), 0.1f, 4);
+	pAnimator->CreateAnimation(L"player_idle_to_run", pTexIdleToRun, Vec2(0.f, 0.f), Vec2(44.f, 32.f), Vec2(44.f,0.f), Vec2(0.f, 0.f), 0.04f, 4);
 	pAnimator->CreateAnimation(L"player_run", pTexRun, Vec2(0.f, 0.f), Vec2(44.f, 32.f), Vec2(44.f,0.f), Vec2(0.f, 0.f), 0.1f, 10);
 	pAnimator->CreateAnimation(L"player_jump", pTexJump, Vec2(0.f, 0.f), Vec2(32.f, 42.f), Vec2(32.f, 0.f), Vec2(0.f, 0.f), 0.1f, 4);
 	pAnimator->CreateAnimation(L"player_fall", pTexFall, Vec2(0.f, 0.f), Vec2(42.f, 48.f), Vec2(42.f, 0.f), Vec2(0.f, 0.f), 0.1f, 4);
-	pAnimator->CreateAnimation(L"player_roll", pTexRoll, Vec2(0.f, 0.f), Vec2(48.f, 33.f), Vec2(48.f, 0.f), Vec2(0.f, 0.f), 0.1f, 7);
-	pAnimator->CreateAnimation(L"player_run_to_idle", pTexRunToIdle, Vec2(0.f, 0.f), Vec2(52.f, 36.f), Vec2(52.f, 0.f), Vec2(0.f, 0.f), 0.075f, 5);
+	pAnimator->CreateAnimation(L"player_roll", pTexRoll, Vec2(0.f, 0.f), Vec2(48.f, 33.f), Vec2(48.f, 0.f), Vec2(0.f, 0.f), 0.05f, 7);
+	pAnimator->CreateAnimation(L"player_run_to_idle", pTexRunToIdle, Vec2(0.f, 0.f), Vec2(52.f, 36.f), Vec2(52.f, 0.f), Vec2(0.f, 0.f), 0.08f, 5);
 	pAnimator->CreateAnimation(L"player_jump_to_land", pTexJumpToLand, Vec2(0.f, 0.f), Vec2(34.f, 35.f), Vec2(34.f, 0.f), Vec2(0.f, 0.f), 0.02f, 5);
 
 
@@ -103,6 +105,8 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	pFSM->AddState(new CPlayerJumpState);
 	pFSM->AddState(new CPlayerLandState);
 	pFSM->AddState(new CRunToIdleState);
+	pFSM->AddState(new CIdleToRunState);
+	pFSM->AddState(new CPlayerRollState);
 	pFSM->SetCurState(L"player_idle");
 	AddComponent(pFSM);
 

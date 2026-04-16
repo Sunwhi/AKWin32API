@@ -31,3 +31,6 @@ using std::make_pair;
 #pragma comment(lib, "Msimg32.lib")
 
 #include "func.h"
+
+#include <gdiplus.h>
+#pragma comment(lib, "gdiplus.lib")

@@ -30,6 +30,8 @@ public:
 
     void Move();
 
+    void SetMaxSpeedX(float _fMaxSpeedX) { m_fMaxSpeedX = _fMaxSpeedX; }
+
     float GetSpeed() { return m_vVelocity.GetLength(); }
     Vec2 GetVelocity() { return m_vVelocity; }
 public:

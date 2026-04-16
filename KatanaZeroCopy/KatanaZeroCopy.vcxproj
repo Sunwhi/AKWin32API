@@ -142,6 +142,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="CEffect.h" />
+    <ClInclude Include="CIdleToRunState.h" />
     <ClInclude Include="CMonIdleState.h" />
     <ClInclude Include="CMonster.h" />
     <ClInclude Include="CMonsterFactory.h" />
@@ -151,6 +152,7 @@
     <ClInclude Include="CPlayerIdleState.h" />
     <ClInclude Include="CPlayerJumpState.h" />
     <ClInclude Include="CPlayerLandState.h" />
+    <ClInclude Include="CPlayerRollState.h" />
     <ClInclude Include="CPlayerRunState.h" />
     <ClInclude Include="CPlayerState.h" />
     <ClInclude Include="CRunToIdleState.h" />
@@ -167,6 +169,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CEffect.cpp" />
+    <ClCompile Include="CIdleToRunState.cpp" />
     <ClCompile Include="CMonIdleState.cpp" />
     <ClCompile Include="CMonster.cpp" />
     <ClCompile Include="CMonsterFactory.cpp" />
@@ -176,6 +179,7 @@
     <ClCompile Include="CPlayerIdleState.cpp" />
     <ClCompile Include="CPlayerJumpState.cpp" />
     <ClCompile Include="CPlayerLandState.cpp" />
+    <ClCompile Include="CPlayerRollState.cpp" />
     <ClCompile Include="CPlayerRunState.cpp" />
     <ClCompile Include="CPlayerState.cpp" />
     <ClCompile Include="CRunToIdleState.cpp" />

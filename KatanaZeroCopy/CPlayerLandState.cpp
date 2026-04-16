@@ -5,6 +5,7 @@
 #include "CStateMachine.h"
 #include "CKeyMgr.h"
 #include "CPlayerController.h"
+#include "CRigidBody.h"
 
 CPlayerLandState::CPlayerLandState()
     : CPlayerState(L"player_land")
@@ -25,7 +26,7 @@ void CPlayerLandState::update()
 
         if (KEY_HOLD(KEY::A) || KEY_HOLD(KEY::D))
         {
-            m_pFSM->ChangeState(L"player_run");
+            m_pFSM->ChangeState(L"player_idle_to_run");
         }
         if (!m_pPlayerController->IsAnyKeyPressed())
         {
@@ -37,7 +38,6 @@ void CPlayerLandState::update()
 void CPlayerLandState::Enter()
 {
     CPlayerState::Enter();
-
     m_pAnim->Play(L"player_jump_to_land", false);
 }
 

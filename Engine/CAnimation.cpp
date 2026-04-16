@@ -144,7 +144,7 @@ void CAnimation::render(HDC _dc)
 	}
 }
 
-void CAnimation::Create(CTexture* _pTex, Vec2 _vLT, Vec2 _vSliceSize, Vec2 _vStep, Vec2 _vOffset, float _fDuration, int _iFrameCount)
+void CAnimation::Create(const wstring& _strAnimName, CTexture* _pTex, Vec2 _vLT, Vec2 _vSliceSize, Vec2 _vStep, Vec2 _vOffset, float _fDuration, int _iFrameCount)
 {
 	m_pTex = _pTex;
 
@@ -152,6 +152,7 @@ void CAnimation::Create(CTexture* _pTex, Vec2 _vLT, Vec2 _vSliceSize, Vec2 _vSte
 	frm.fDuration = _fDuration;
 	frm.vSliceSize = _vSliceSize;
 	m_vecFrm.reserve(_iFrameCount);
+	SetName(_strAnimName);
 
 	for (int i = 0; i < _iFrameCount; i++)
 	{
