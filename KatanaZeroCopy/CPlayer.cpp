@@ -50,14 +50,14 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	//pAnimator->LoadAnimation(L"animation\\player_walk.anim", RGB(144, 176, 216));
 	//pAnimator->LoadAnimation(L"animation\\player_jump.anim", RGB(144, 176, 216));
 
-	CTexture* pTexIdle = CResMgr::GetInstance()->LoadTexture(L"player_idle_anim", L"texture\\character\\player\\player_idle_anim.bmp", RGB(255, 255, 255));
-	CTexture* pTexIdleToRun = CResMgr::GetInstance()->LoadTexture(L"player_idle_to_run_anim", L"texture\\character\\player\\player_idle_to_run.bmp", RGB(255, 255, 255));
-	CTexture* pTexRun = CResMgr::GetInstance()->LoadTexture(L"player_run_anim", L"texture\\character\\player\\player_run.bmp", RGB(255, 255, 255));
-	CTexture* pTexJump = CResMgr::GetInstance()->LoadTexture(L"player_jump_anim", L"texture\\character\\player\\player_jump.bmp", RGB(255, 255, 255));
-	CTexture* pTexFall = CResMgr::GetInstance()->LoadTexture(L"player_fall_anim", L"texture\\character\\player\\player_fall.bmp", RGB(255, 255, 255));
-	CTexture* pTexRoll = CResMgr::GetInstance()->LoadTexture(L"player_roll_anim", L"texture\\character\\player\\player_roll.bmp", RGB(255, 255, 255));
-	CTexture* pTexRunToIdle = CResMgr::GetInstance()->LoadTexture(L"player_run_to_idle_anim", L"texture\\character\\player\\player_run_to_idle.bmp", RGB(255, 255, 255));
-	CTexture* pTexJumpToLand = CResMgr::GetInstance()->LoadTexture(L"player_jump_to_land_anim", L"texture\\character\\player\\player_jump_to_land.bmp", RGB(255, 255, 255));
+	CTexture* pTexIdle = CResMgr::GetInstance()->LoadTexture(L"player_idle_anim", L"texture\\character\\player\\player_idle.png", RGB(255, 255, 255));
+	CTexture* pTexIdleToRun = CResMgr::GetInstance()->LoadTexture(L"player_idle_to_run_anim", L"texture\\character\\player\\player_idle_to_run.png", RGB(255, 255, 255));
+	CTexture* pTexRun = CResMgr::GetInstance()->LoadTexture(L"player_run_anim", L"texture\\character\\player\\player_run.png", RGB(255, 255, 255));
+	CTexture* pTexJump = CResMgr::GetInstance()->LoadTexture(L"player_jump_anim", L"texture\\character\\player\\player_jump.png", RGB(255, 255, 255));
+	CTexture* pTexFall = CResMgr::GetInstance()->LoadTexture(L"player_fall_anim", L"texture\\character\\player\\player_fall.png", RGB(255, 255, 255));
+	CTexture* pTexRoll = CResMgr::GetInstance()->LoadTexture(L"player_roll_anim", L"texture\\character\\player\\player_roll.png", RGB(255, 255, 255));
+	CTexture* pTexRunToIdle = CResMgr::GetInstance()->LoadTexture(L"player_run_to_idle_anim", L"texture\\character\\player\\player_run_to_idle.png", RGB(255, 255, 255));
+	CTexture* pTexJumpToLand = CResMgr::GetInstance()->LoadTexture(L"player_jump_to_land_anim", L"texture\\character\\player\\player_jump_to_land.png", RGB(255, 255, 255));
 
 
 	pAnimator->CreateAnimation(L"player_idle", pTexIdle, Vec2(0.f, 0.f), Vec2(36.f, 35.f), Vec2(36.f,0.f), Vec2(0.f, 0.f), 0.1f, 11);

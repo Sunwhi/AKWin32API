@@ -61,12 +61,36 @@ void CTexture::Load(const wstring& _wstrFilePath, COLORREF _tTransparentRGB)
 
 	// 6. GDI+ 객체 청소
 	pBitmap->UnlockBits(&bmpData);
+
+
+
+	//  원본 비트맵(pBitmap)을 지우기 전에, 좌우 반전(FlipX)을 시킵니다!
+	pBitmap->RotateFlip(Gdiplus::RotateNoneFlipX);
+
+	// 반전된 이미지로 똑같이 32비트 DIB를 하나 더 만듭니다 (m_hBit_Rev)
+	void* pRevPixels = nullptr;
+	m_hBit_Rev = CreateDIBSection(hMainDC, &tInfo, DIB_RGB_COLORS, &pRevPixels, nullptr, 0);
+
+	// 좌우 반전 후, 기존 rect 변수를 재사용
+	Gdiplus::BitmapData bmpDataRev;
+	pBitmap->LockBits(&rect, Gdiplus::ImageLockModeRead, PixelFormat32bppPARGB, &bmpDataRev);
+
+	// 반전된 픽셀 데이터를 새로운 도화지에 들이붓습니다.
+	memcpy(pRevPixels, bmpDataRev.Scan0, height * destStride);
+	pBitmap->UnlockBits(&bmpDataRev);
+
+
 	delete pBitmap;
 
 	// 7.  엔진 멤버 DC와 연결
 	m_dc = CreateCompatibleDC(hMainDC);
 	HBITMAP hPrevBitmap = (HBITMAP)SelectObject(m_dc, m_hBit);
 	DeleteObject(hPrevBitmap);
+
+	// 역방향 전용 DC 연결
+	m_dc_Rev = CreateCompatibleDC(hMainDC);
+	HBITMAP hPrevRev = (HBITMAP)SelectObject(m_dc_Rev, m_hBit_Rev);
+	DeleteObject(hPrevRev);
 
 	GetObject(m_hBit, sizeof(BITMAP), &m_bitInfo);
 }
@@ -75,12 +99,33 @@ void CTexture::Create(UINT _iWidth, UINT _iHeight)
 {
 	HDC hMainDC = CCore::GetInstance()->GetMainDC();
 
-	m_hBit = CreateCompatibleBitmap(hMainDC, _iWidth, _iHeight);
-	m_dc = CreateCompatibleDC(hMainDC);
+	// 1. 32비트(ARGB) 빈 도화지 명세서 작성
+	BITMAPINFO tInfo = {};
+	tInfo.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+	tInfo.bmiHeader.biWidth = _iWidth;
+	tInfo.bmiHeader.biHeight = -((int)_iHeight); // Top-Down 방식
+	tInfo.bmiHeader.biPlanes = 1;
+	tInfo.bmiHeader.biBitCount = 32;             // 무조건 32비트 고정!
+	tInfo.bmiHeader.biCompression = BI_RGB;
 
+	void* pPixels = nullptr;
+
+	// 2. 정방향 빈 도화지 (32비트 DIB) 생성 및 연결
+	m_hBit = CreateDIBSection(hMainDC, &tInfo, DIB_RGB_COLORS, &pPixels, nullptr, 0);
+	assert(m_hBit);
+	m_dc = CreateCompatibleDC(hMainDC);
 	HBITMAP hOldBit = (HBITMAP)SelectObject(m_dc, m_hBit);
 	DeleteObject(hOldBit);
 
+	// 3. 역방향 빈 도화지 생성 및 연결 (로딩 반전 아키텍처를 위해 필수!)
+	void* pRevPixels = nullptr;
+	m_hBit_Rev = CreateDIBSection(hMainDC, &tInfo, DIB_RGB_COLORS, &pRevPixels, nullptr, 0);
+	assert(m_hBit_Rev);
+	m_dc_Rev = CreateCompatibleDC(hMainDC);
+	HBITMAP hOldRevBit = (HBITMAP)SelectObject(m_dc_Rev, m_hBit_Rev);
+	DeleteObject(hOldRevBit);
+
+	// 4. 비트맵 정보 저장
 	GetObject(m_hBit, sizeof(BITMAP), &m_bitInfo);
 }
 //RGB(144, 176, 216)

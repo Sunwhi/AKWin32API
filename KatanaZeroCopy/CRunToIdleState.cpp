@@ -17,6 +17,11 @@ CRunToIdleState::~CRunToIdleState()
 
 void CRunToIdleState::update()
 {
+    if (KEY_TAP(KEY::W))
+    {
+        m_pFSM->ChangeState(L"player_jump");
+        return;
+    }
     if (KEY_TAP(KEY::S))
     {
         m_pFSM->ChangeState(L"player_roll");

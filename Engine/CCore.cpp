@@ -10,7 +10,7 @@
 #include "CEventMgr.h"
 #include "CCamera.h"
 #include "CUIMgr.h"
-#include "CTexture.h"3
+#include "CTexture.h"
 #include "CResMgr.h"
 #include "CSelectGDI.h"
 #include "CSoundMgr.h"

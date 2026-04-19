@@ -18,8 +18,8 @@ CTexComponent::~CTexComponent()
 
 void CTexComponent::render(HDC _dc)
 {
-	int iHeight = m_pTex->Height();
-	int iWidth = m_pTex->Width();
+	int iHeight = m_pTex->GetHeight();
+	int iWidth = m_pTex->GetWidth();
 
 	Vec2 vPos = m_pOwner->GetPos();
 

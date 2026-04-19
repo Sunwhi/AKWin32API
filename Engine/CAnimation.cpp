@@ -71,77 +71,37 @@ void CAnimation::render(HDC _dc)
 	int iDestX = (int)(vPos.x - sliceW / 2);
 	int iDestY = (int)(vPos.y - sliceH / 2);
 
-	if (iDir == -1)
+	// 1. 알파 블렌딩 옵션 설정 (매번 동일하므로 static으로 선언하면 더 빠릅니다)
+	static BLENDFUNCTION bf = { AC_SRC_OVER, 0, 255, AC_SRC_ALPHA };
+
+	// 2. 방향에 따라 사용할 원본 DC와 소스 X 좌표 결정
+	HDC hSrcDC = nullptr;
+	int iSrcX = (int)m_vecFrm[m_iCurFrm].vLT.x;
+	int iSrcY = (int)m_vecFrm[m_iCurFrm].vLT.y;
+
+	if (iDir == 1) // 정방향 (오른쪽)
 	{
-		//  TransparentBlt의 한계를 극복하기 위한 '임시 도화지' 생성
-		HDC hMemDC = CreateCompatibleDC(_dc);
-		HBITMAP hMemBmp = CreateCompatibleBitmap(_dc, sliceW, sliceH);
-		HBITMAP hOldBmp = (HBITMAP)SelectObject(hMemDC, hMemBmp);
-
-
-		// [핵심 추가 코드] 캐릭터를 뒤집어 그리기 전에, 
-		// 임시 도화지 전체를 투명화 색상인 흰색(RGB 255, 255, 255)으로 덮어버립니다!
-		CSelectGDI gdi(hMemDC, BRUSH_TYPE::WHITE);
-		PatBlt(hMemDC, 0, 0, sliceW, sliceH, PATCOPY); // 도화지에 페인트 붓기
-
-
-		// 1. StretchBlt로 원본 -> 임시 DC (여기서 좌우 반전을 수행합니다!)
-		// 출력 시작 X좌표를 오른쪽 끝(sliceW)으로 잡고, 너비를 음수(-sliceW)로 주어 거꾸로 찍어냅니다.
-		StretchBlt(hMemDC
-			, sliceW, 0
-			, -sliceW, sliceH
-			, m_pTex->GetDC()
-			, (int)m_vecFrm[m_iCurFrm].vLT.x
-			, (int)m_vecFrm[m_iCurFrm].vLT.y
-			, sliceW, sliceH
-			, SRCCOPY);
-
-
-		// 2. TransparentBlt로 임시 DC -> 목적지 화면 (여기서 투명화를 수행합니다!)
-		// 이미 반전된 이미지를 가져오므로 정방향처럼 그리기만 하면 됩니다.
-		TransparentBlt(_dc
-			, iDestX, iDestY
-			, sliceW, sliceH
-			, hMemDC
-			, 0, 0
-			, sliceW, sliceH
-			, RGB(255, 255, 255));
-
-		//  중요: 메모리 릭(Leak) 방지를 위해 쓰고 난 임시 도화지 파괴!
-		SelectObject(hMemDC, hOldBmp);
-		DeleteObject(hMemBmp);
-		DeleteDC(hMemDC);
+		hSrcDC = m_pTex->GetDC(); // m_dc
 	}
-	else
+	else // 역방향 (왼쪽)
 	{
-		//  정방향(오른쪽/대기)일 때도 다이렉트로 그리지 않고 임시 도화지 필터를 거칩니다!
-		HDC hMemDC = CreateCompatibleDC(_dc);
-		HBITMAP hMemBmp = CreateCompatibleBitmap(_dc, sliceW, sliceH);
-		HBITMAP hOldBmp = (HBITMAP)SelectObject(hMemDC, hMemBmp);
+		hSrcDC = m_pTex->GetRevDC(); // m_dc_Rev
 
-		// 1. BitBlt로 원본 -> 임시 DC (음수 너비 없이, 정방향으로 똑같이 복사)
-		BitBlt(hMemDC
-			, 0, 0
-			, sliceW, sliceH
-			, m_pTex->GetDC()
-			, (int)m_vecFrm[m_iCurFrm].vLT.x
-			, (int)m_vecFrm[m_iCurFrm].vLT.y
-			, SRCCOPY);
-
-		// 2. TransparentBlt로 임시 DC -> 목적지 화면 투명화 출력
-		TransparentBlt(_dc
-			, iDestX, iDestY
-			, sliceW, sliceH
-			, hMemDC
-			, 0, 0
-			, sliceW, sliceH
-			, RGB(255, 255, 255));
-
-		// 메모리 릭 방지
-		SelectObject(hMemDC, hOldBmp);
-		DeleteObject(hMemBmp);
-		DeleteDC(hMemDC);
+		// [핵심] 뒤집힌 텍스처에서 해당 프레임의 위치를 다시 계산합니다.
+		// 전체 가로 폭 - 원본 시작점 - 프레임 가로 폭
+		int texWidth = m_pTex->GetWidth();
+		iSrcX = texWidth - iSrcX - sliceW;
 	}
+
+	// 3. AlphaBlend 단 한 줄로 모든 렌더링 끝!
+	// 임시 도화지 생성/파괴 로직이 사라져서 성능이 비약적으로 상승합니다.
+	AlphaBlend(_dc
+		, iDestX, iDestY
+		, sliceW, sliceH
+		, hSrcDC
+		, iSrcX, iSrcY
+		, sliceW, sliceH
+		, bf);
 }
 
 void CAnimation::Create(const wstring& _strAnimName, CTexture* _pTex, Vec2 _vLT, Vec2 _vSliceSize, Vec2 _vStep, Vec2 _vOffset, float _fDuration, int _iFrameCount)

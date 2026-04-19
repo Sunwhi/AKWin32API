@@ -10,14 +10,21 @@ enum class EDIT_TYPE
     SOLID,  // V
 };
 
+enum class RENDER_TYPE
+{
+    NORMAL,
+    ALPHA,
+};
+
 class CTexture;
 class CTileMap :
     public CObject
 {
     struct tTile
     {
-        int     iImgIdx;
-        bool    bSolid;
+        int          iImgIdx;
+        bool         bSolid;
+        RENDER_TYPE  eRenderType;
     };
 
 private:

@@ -81,7 +81,7 @@ void CPlayerJumpState::Enter()
 {
 	CPlayerState::Enter();
 
-	m_pRb->SetVelocity(Vec2(m_pRb->GetVelocity().x, -200.f));
+	m_pRb->SetVelocity(Vec2(m_pRb->GetVelocity().x, -120.f));
 	m_pGravity->SetGround(false);
 
 	CEffect* effect = new CEffect(L"player_jumpcloud", m_pOwner->GetPos() + Vec2(0.f, -5.f), m_pOwner->GetScale());

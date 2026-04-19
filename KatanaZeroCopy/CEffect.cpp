@@ -18,10 +18,10 @@ CEffect::CEffect(const wstring& _strAnimation, Vec2 _vPos, Vec2 _vScale, int _iD
 	m_pAnimator = new CAnimator(this);
 	m_pAnimator->SetDir(_iDir);
 
-	CTexture* pTexJumpcloud = CResMgr::GetInstance()->LoadTexture(L"player_jumpcloud_anim", L"texture\\character\\player\\player_jumpcloud.bmp", RGB(255, 255, 255));
-	CTexture* pTexLandcloud = CResMgr::GetInstance()->LoadTexture(L"player_landcloud_anim", L"texture\\character\\player\\player_landcloud.bmp", RGB(255, 255, 255));
-	CTexture* pTexStompercloud = CResMgr::GetInstance()->LoadTexture(L"player_stompercloud_anim", L"texture\\character\\player\\player_stompercloud.bmp", RGB(255, 255, 255));
-	CTexture* pTexStompercloud2 = CResMgr::GetInstance()->LoadTexture(L"player_stompercloud2_anim", L"texture\\character\\player\\player_stompercloud2.bmp", RGB(255, 255, 255));
+	CTexture* pTexJumpcloud = CResMgr::GetInstance()->LoadTexture(L"player_jumpcloud_anim", L"texture\\character\\player\\player_jumpcloud.png", RGB(255, 255, 255));
+	CTexture* pTexLandcloud = CResMgr::GetInstance()->LoadTexture(L"player_landcloud_anim", L"texture\\character\\player\\player_landcloud.png", RGB(255, 255, 255));
+	CTexture* pTexStompercloud = CResMgr::GetInstance()->LoadTexture(L"player_stompercloud_anim", L"texture\\character\\player\\player_stompercloud1.png", RGB(255, 255, 255));
+	CTexture* pTexStompercloud2 = CResMgr::GetInstance()->LoadTexture(L"player_stompercloud2_anim", L"texture\\character\\player\\player_stompercloud2.png", RGB(255, 255, 255));
 
 	m_pAnimator->CreateAnimation(L"player_jumpcloud", pTexJumpcloud, Vec2(0.f, 0.f), Vec2(32.f, 51.f), Vec2(32.f, 0.f), Vec2(0.f, 0.f), 0.1f, 4);
 	m_pAnimator->CreateAnimation(L"player_landcloud", pTexLandcloud, Vec2(0.f, 0.f), Vec2(50.f, 14.f), Vec2(50.f, 0.f), Vec2(0.f, 0.f), 0.1f, 7);
@@ -36,7 +36,7 @@ CEffect::CEffect(const wstring& _strAnimation, Vec2 _vPos, Vec2 _vScale, int _iD
 	//m_pAnimator->LoadAnimation(L"animation_data\\jumpcloud.anim", RGB(255, 255, 255));
 	//m_pAnimator->LoadAnimation(L"animation_data\\landcloud.anim", RGB(255, 255, 255));
 	//m_pAnimator->LoadAnimation(L"animation_data\\stompercloud1.anim", RGB(255, 255, 255));
-	//m_pAnimator->LoadAnimation(L"animation_data\\stompercloud2.anim", RGB(255, 255, 255));
+	//m_pAnimator->LoadAnimation(L"animation_data\\stompercloud2.anim", RGB(255, 255, 255)s);
 
 	// stompercloud 흩날리는 애니메이션 효과 주기
 	pAnim = m_pAnimator->FindAnimation(L"player_stompercloud1");

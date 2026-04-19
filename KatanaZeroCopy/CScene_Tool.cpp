@@ -105,8 +105,8 @@ void CScene_Tool::update()
 		// 타일 드래그해서 옮기기
 		if (KEY_TAP(KEY::LBTN))
 		{
-			int iWidth = m_pTileSetTex->Width();
-			int iHeight = m_pTileSetTex->Height();
+			int iWidth = m_pTileSetTex->GetWidth();
+			int iHeight = m_pTileSetTex->GetHeight();
 
 
 			Vec2 vMousePos = MOUSE_POS;
@@ -187,17 +187,20 @@ void CScene_Tool::render_tex(HDC _dc)
 	////////////////
 	// Texture 그리기
 	Vec2 vResolution = CCore::GetInstance()->GetResolution();
-	UINT iHeight = m_pTileSetTex->Height();
-	UINT iWidth = m_pTileSetTex->Width();
+	UINT iHeight = m_pTileSetTex->GetHeight();
+	UINT iWidth = m_pTileSetTex->GetWidth();
 
 	Vec2 vLeftTop = Vec2((float)(-1) * iWidth, 0.f);
 
 	Vec2 vRenderPos = CCamera::GetInstance()->GetRenderPos(vLeftTop);
-	TransparentBlt(_dc
+
+	static BLENDFUNCTION bf = { AC_SRC_OVER, 0, 255, AC_SRC_ALPHA };
+
+	AlphaBlend(_dc
 		, (int)vRenderPos.x, (int)vRenderPos.y, iWidth, iHeight
 		, m_pTileSetTex->GetDC()
 		, 0, 0, iWidth, iHeight
-		, RGB(255, 255, 255));
+		, bf);
 
 
 	/////////////
@@ -267,7 +270,7 @@ void CScene_Tool::render_selected_tile(HDC _dc)
 				, iSelectedX
 				, iSelectedY
 				, m_iTileSize, m_iTileSize
-				, RGB(255, 255, 255));
+				, RGB(255,255,255));
 		}
 	}
 
@@ -305,10 +308,10 @@ void CScene_Tool::LoadResTileSet()
 
 void CScene_Tool::LoadTex(wstring& _strRelativePath)
 {
-	m_pTileSetTex = CResMgr::GetInstance()->LoadTexture(L"bg_haunted", _strRelativePath, RGB(255, 255, 255));
+	m_pTileSetTex = CResMgr::GetInstance()->LoadTexture(L"bg_factory", _strRelativePath, RGB(255, 255, 255));
 
-	float fGridX = (float)m_pTileSetTex->Width() / m_iTileSize;
-	float fGridY = (float)m_pTileSetTex->Height() / m_iTileSize;
+	float fGridX = (float)m_pTileSetTex->GetWidth() / m_iTileSize;
+	float fGridY = (float)m_pTileSetTex->GetHeight() / m_iTileSize;
 	SetGridIdx(Vec2(fGridX, fGridY));
 
 

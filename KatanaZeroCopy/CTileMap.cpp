@@ -237,8 +237,8 @@ void CTileMap::render_tile(HDC _dc)
 				tTile curTile = m_vecTile[iTMIdx];
 
 				// Origin Texture에서 몇번째 XY 위치에 있는지 역계산
-				int iOriginGridCountX = (int)m_pOriginTex->Width() / m_iTileSize;
-				int iOriginGridCountY = (int)m_pOriginTex->Height() / m_iTileSize;
+				int iOriginGridCountX = (int)m_pOriginTex->GetWidth() / m_iTileSize;
+				int iOriginGridCountY = (int)m_pOriginTex->GetHeight() / m_iTileSize;
 				int iOriginY = curTile.iImgIdx / iOriginGridCountX;
 				int iOriginX = curTile.iImgIdx % iOriginGridCountX;
 
@@ -246,6 +246,7 @@ void CTileMap::render_tile(HDC _dc)
 				if (iOriginX == 0) iOriginX = -1;
 				if (iOriginY == 0) iOriginY = -1;
 
+				static BLENDFUNCTION bf = { AC_SRC_OVER, 0, 255, AC_SRC_ALPHA };
 
 				TransparentBlt(_dc
 					, (int)vDestLT.x, (int)vDestLT.y
@@ -254,6 +255,27 @@ void CTileMap::render_tile(HDC _dc)
 					, iOriginX * m_iTileSize, iOriginY * m_iTileSize
 					, m_iTileSize, m_iTileSize
 					, RGB(255, 255, 255));
+
+				/*if (curTile.eRenderType == RENDER_TYPE::NORMAL)
+				{
+					TransparentBlt(_dc
+						, (int)vDestLT.x, (int)vDestLT.y
+						, m_iTileSize, m_iTileSize
+						, m_pOriginTex->GetDC()
+						, iOriginX * m_iTileSize, iOriginY * m_iTileSize
+						, m_iTileSize, m_iTileSize
+						, RGB(255, 255, 255));
+				}
+				else if (curTile.eRenderType == RENDER_TYPE::ALPHA)
+				{
+					AlphaBlend(_dc
+						, (int)vDestLT.x, (int)vDestLT.y
+						, m_iTileSize, m_iTileSize
+						, m_pOriginTex->GetDC()
+						, iOriginX * m_iTileSize, iOriginY * m_iTileSize
+						, m_iTileSize, m_iTileSize
+						, bf);
+				}*/
 			}
 		}
 	}
@@ -272,8 +294,8 @@ void CTileMap::render_selected_tile(HDC _dc)
 	tTile tSelectedTile = m_vecTile[m_iSelectedTileIdx];
 	int iOrgImgIdx = tSelectedTile.iImgIdx;		// 원본의 선택된 인덱스
 
-	int iOrgGridCountX = m_pOriginTex->Width() / m_iTileSize;
-	int iOrgGridCountY = m_pOriginTex->Height() / m_iTileSize;
+	int iOrgGridCountX = m_pOriginTex->GetWidth() / m_iTileSize;
+	int iOrgGridCountY = m_pOriginTex->GetHeight() / m_iTileSize;
 
 	int iOrgGridY = iOrgImgIdx / iOrgGridCountX;
 	int iOrgGridX = iOrgImgIdx % iOrgGridCountX;
@@ -288,19 +310,16 @@ void CTileMap::render_selected_tile(HDC _dc)
 	Vec2 vDragTileLT = Vec2((int)vMousePos.x - m_iTileSize / 2, (int)vMousePos.y - m_iTileSize / 2);
 	vDragTileLT = CCamera::GetInstance()->GetRenderPos(vDragTileLT);
 
-	TransparentBlt(_dc
+	static BLENDFUNCTION bf = { AC_SRC_OVER, 0, 255, AC_SRC_ALPHA };
+
+	AlphaBlend(_dc
 		, (int)vDragTileLT.x, (int)vDragTileLT.y
 		, m_iTileSize, m_iTileSize
 		, m_pOriginTex->GetDC()
 		, iOrgLeft, iOrgTop
 		, m_iTileSize, m_iTileSize
-		, RGB(255, 255, 255));
+		, bf);
 
-	/*if (m_eEditType == EDIT_TYPE::SWAP)
-	{
-		tTile tile = {};
-		m_vecTile[m_iSelectedTileIdx] = tile;
-	}*/
 }
 
 

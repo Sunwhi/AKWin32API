@@ -9,14 +9,18 @@ private:
     HBITMAP     m_hBit;
     BITMAP      m_bitInfo;
 
+    HDC         m_dc_Rev;
+    HBITMAP     m_hBit_Rev;
+
 public:
     void Load(const wstring& _wstrFilePath, COLORREF _tTransparentRGB);
     void Create(UINT _iWidth, UINT _iHeight);
 
-    UINT Width() { return m_bitInfo.bmWidth; }
-    UINT Height() { return m_bitInfo.bmHeight; }
+    UINT GetWidth() { return m_bitInfo.bmWidth; }
+    UINT GetHeight() { return m_bitInfo.bmHeight; }
 
     HDC GetDC() { return m_dc; }
+    HDC GetRevDC() { return m_dc_Rev; }
 
 private:
     CTexture();

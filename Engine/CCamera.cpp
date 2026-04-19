@@ -82,12 +82,12 @@ void CCamera::render(HDC _dc)
 
 	AlphaBlend(_dc
 		, 0, 0
-		, m_pVeilTex->Width()
-		, m_pVeilTex->Height()
+		, m_pVeilTex->GetWidth()
+		, m_pVeilTex->GetHeight()
 		, m_pVeilTex->GetDC()
 		, 0, 0
-		, m_pVeilTex->Width()
-		, m_pVeilTex->Height()
+		, m_pVeilTex->GetWidth()
+		, m_pVeilTex->GetHeight()
 		, bf);
 
 
