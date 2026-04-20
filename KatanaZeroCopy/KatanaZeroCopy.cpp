@@ -33,6 +33,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, // 실행된 프로세스의 시
     _In_ LPWSTR    lpCmdLine,
     _In_ int       nCmdShow)
 {
+    SetProcessDPIAware();
+
     // 메모리 릭(누수) 체크
     _CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
     //_crtBreakAlloc;
@@ -61,7 +63,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, // 실행된 프로세스의 시
 
     MSG msg;
 
-    if (FAILED(CCore::GetInstance()->Init(g_hWnd, POINT{ 1920, 1080 })))
+    if (FAILED(CCore::GetInstance()->Init(g_hWnd, POINT{ 540,360 })))
     {
         MessageBox(nullptr, L"core init 실패!", L"확인", MB_OK);
 

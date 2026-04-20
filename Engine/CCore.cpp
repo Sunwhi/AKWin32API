@@ -17,7 +17,7 @@
 #include "CScene_Tool.h"
 
 CCore::CCore()
-	: m_hWnd{ nullptr }, m_ptResolution({}), m_hDC{ nullptr },
+	: m_hWnd{ nullptr }, m_ptWindowSize({}), m_ptRenderResolution{}, m_hDC {nullptr},
 	  m_pBackBuffTex{ nullptr },
 	m_arrBrush{}, m_arrPen{}, m_hMenu{ nullptr }, m_gdiplusToken{}
 {
@@ -39,8 +39,8 @@ CCore::~CCore()
 HRESULT CCore::Init(HWND _hWnd, POINT _ptResolution)
 {
 	m_hWnd = _hWnd;
-	m_ptResolution = _ptResolution;
-	
+	m_ptRenderResolution = _ptResolution;
+	m_hMenu = GetMenu(m_hWnd);
 	
 	// 운영체제에게 현재 모니터의 실제 화면 크기를 물어본다.
 	int iScreenWidth = GetSystemMetrics(SM_CXSCREEN);
@@ -48,16 +48,20 @@ HRESULT CCore::Init(HWND _hWnd, POINT _ptResolution)
 	RECT rt = { 0, 0, iScreenWidth,iScreenHeight };
 
 	// 모니터 크기에 맞게 윈도우 크기설정
-	AdjustWindowRect(&rt, WS_OVERLAPPEDWINDOW, true);
+	//AdjustWindowRect(&rt, WS_OVERLAPPEDWINDOW, true);
+	SetWindowLong(m_hWnd, GWL_STYLE, WS_POPUP | WS_VISIBLE);
+
 	SetWindowPos(m_hWnd, nullptr, rt.left, rt.top, rt.right - rt.left, rt.bottom - rt.top, 0);
+	m_ptWindowSize = POINT{ iScreenWidth, iScreenHeight };
+
+	SetMenu(m_hWnd, nullptr);
 
 
 	m_hDC = GetDC(m_hWnd);
 
-	m_hMenu = GetMenu(m_hWnd);
 
 	// 이중 버퍼링 용도의 텍스처를 만든다.
-	m_pBackBuffTex = CResMgr::GetInstance()->CreateTexture(L"BackBuffer", (UINT)m_ptResolution.x / 2, (UINT)m_ptResolution.y / 2);
+	m_pBackBuffTex = CResMgr::GetInstance()->CreateTexture(L"BackBuffer", (UINT)m_ptRenderResolution.x, (UINT)m_ptRenderResolution.y);
 
 	// 자주 사용하는 브러쉬,펜 생성
 	CreateBrushPen();
@@ -111,14 +115,13 @@ void CCore::progress()
 		if(dynamic_cast<CScene_Tool*>(pCurScene))//SCENE_TYPE::TOOL)
 		{
 			CSelectGDI gdi(m_pBackBuffTex->GetDC(), BRUSH_TYPE::WHITE);
-			Rectangle(m_pBackBuffTex->GetDC(), -1, -1, m_ptResolution.x + 1, m_ptResolution.y + 1);
+			Rectangle(m_pBackBuffTex->GetDC(), -1, -1, m_ptRenderResolution.x + 1, m_ptRenderResolution.y + 1);
 		}
 		else
 		{
 			CSelectGDI gdi(m_pBackBuffTex->GetDC(), BRUSH_TYPE::BLACK);
-			Rectangle(m_pBackBuffTex->GetDC(), -1, -1, m_ptResolution.x + 1, m_ptResolution.y + 1);
+			Rectangle(m_pBackBuffTex->GetDC(), -1, -1, m_ptRenderResolution.x + 1, m_ptRenderResolution.y + 1);
 		}
-
 	}
 	
 	CSceneMgr::GetInstance()->render(m_pBackBuffTex->GetDC());
@@ -126,17 +129,40 @@ void CCore::progress()
 	CCamera::GetInstance()->render(m_pBackBuffTex->GetDC());
 	
 
-	RECT rt;
-	GetClientRect(m_hWnd, &rt);
-	int iWindowWidth = rt.right - rt.left;
-	int iWindowHeight = rt.bottom - rt.top;				
-	SetStretchBltMode(m_hDC, COLORONCOLOR);
-	StretchBlt(m_hDC, 0, 0, iWindowWidth, iWindowHeight,
-		m_pBackBuffTex->GetDC(), 0, 0, m_ptResolution.x / 2, m_ptResolution.y / 2, SRCCOPY);
+	if (CSceneMgr::GetInstance()->GetCurScene()->GetSceneType() == SCENE_TYPE::TOOL)
+	{
+		/*BitBlt(m_hDC, 0, 0, m_ptWindowSize.x, m_ptWindowSize.y,
+			m_pBackBuffTex->GetDC(), 0, 0, SRCCOPY);
 
-	/*BitBlt(m_hDC, 0, 0, m_ptResolution.x, m_ptResolution.y,
-		m_pBackBuffTex->GetDC(), 0, 0, SRCCOPY);*/
-
+		m_ptRenderResolution = m_ptWindowSize;*/
+		RECT rt;
+		GetClientRect(m_hWnd, &rt);
+		int iWindowWidth = rt.right - rt.left;
+		int iWindowHeight = rt.bottom - rt.top;
+		SetStretchBltMode(m_hDC, COLORONCOLOR);
+		StretchBlt(m_hDC,
+			0, 0,
+			iWindowWidth, iWindowHeight,
+			m_pBackBuffTex->GetDC(),
+			0, 0,
+			1920.f, 1200.f,
+			SRCCOPY);
+	}
+	else
+	{
+		RECT rt;
+		GetClientRect(m_hWnd, &rt);
+		int iWindowWidth = rt.right - rt.left;
+		int iWindowHeight = rt.bottom - rt.top;
+		SetStretchBltMode(m_hDC, COLORONCOLOR);
+		StretchBlt(m_hDC,
+			0, 0,
+			iWindowWidth, iWindowHeight,
+			m_pBackBuffTex->GetDC(),
+			0, 0,
+			m_ptRenderResolution.x, m_ptRenderResolution.y,
+			SRCCOPY);
+	}
 
 
 	// ============
@@ -150,16 +176,12 @@ void CCore::progress()
 
 void CCore::ShrinkWindow()
 {
-	//POINT pResolution = { 1920,1080 };
-	//SetResolution(pResolution);
 	SetMenu(m_hWnd, m_hMenu);
 	ChangeWindowSize(true);
 }
 
 void CCore::ExpandWindow()
 {
-	//POINT pResolution = { 1080,720 };
-	//SetResolution(pResolution);
 	SetMenu(m_hWnd, nullptr);
 	ChangeWindowSize(false);
 }
@@ -168,10 +190,12 @@ void CCore::ChangeWindowSize(bool _bMenu)
 {
 	if (_bMenu)
 	{
+		SetWindowLong(m_hWnd, GWL_STYLE, WS_OVERLAPPEDWINDOW | WS_VISIBLE);
+
 		// 해상도에 맞게 윈도우 크기 조정
-		RECT rt = { 0, 0, m_ptResolution.x, m_ptResolution.y };
+		RECT rt = { 0, 0, m_ptWindowSize.x, m_ptWindowSize.y };
 		AdjustWindowRect(&rt, WS_OVERLAPPEDWINDOW, _bMenu);
-		SetWindowPos(m_hWnd, nullptr, 300, 200, rt.right - rt.left, rt.bottom - rt.top, 0);
+		SetWindowPos(m_hWnd, nullptr, 0, 0, rt.right - rt.left, rt.bottom - rt.top, SWP_NOZORDER | SWP_FRAMECHANGED);
 	}
 	else
 	{
@@ -180,10 +204,24 @@ void CCore::ChangeWindowSize(bool _bMenu)
 		int iScreenHeight = GetSystemMetrics(SM_CYSCREEN);
 		RECT rt = { 0, 0, iScreenWidth, iScreenHeight };
 
-		AdjustWindowRect(&rt, WS_OVERLAPPEDWINDOW, _bMenu);
+		//AdjustWindowRect(&rt, WS_OVERLAPPEDWINDOW, _bMenu);
+		SetWindowLong(m_hWnd, GWL_STYLE, WS_POPUP | WS_VISIBLE);
 
 		// 모니터 크기에 맞게 윈도우 크기설정
-		SetWindowPos(m_hWnd, nullptr, rt.left, rt.top, rt.right - rt.left, rt.bottom - rt.top, 0);
+		SetWindowPos(m_hWnd, nullptr, 0, 0, m_ptWindowSize.x, m_ptWindowSize.y, 0);
+	}
+}
+
+void CCore::ChangeBackBuffSize(Vec2 _vSize)
+{
+	CTexture* pBackBuffer = CResMgr::GetInstance()->FindTexture(L"BackBuffer");
+
+	if (pBackBuffer != nullptr)
+	{
+		pBackBuffer->Create((UINT)_vSize.x, (UINT)_vSize.y);
+		m_pBackBuffTex = pBackBuffer;
+
+		m_ptRenderResolution = POINT{ (LONG)_vSize.x, (LONG)_vSize.y };
 	}
 }
 

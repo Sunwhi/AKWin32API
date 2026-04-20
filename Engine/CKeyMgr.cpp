@@ -97,12 +97,28 @@ void CKeyMgr::update()
 			}
 		}
 
-		// Mouse 위치 계산
-		POINT ptCursor;
-		GetCursorPos(&ptCursor);
-		ScreenToClient(CCore::GetInstance()->GetMainHwnd(), &ptCursor);
+		// 1. 윈도우 창 기준 순수 마우스 좌표 얻기
+		POINT pt = {};
+		GetCursorPos(&pt);
+		ScreenToClient(CCore::GetInstance()->GetMainHwnd(), &pt);
 
-		m_vCurMousePos = ptCursor;
+		// 2. 타이틀 바와 테두리를 제외한 '순수 윈도우 도화지(Client Rect)' 크기 구하기
+		RECT rt = {};
+		GetClientRect(CCore::GetInstance()->GetMainHwnd(), &rt);
+		float fClientWidth = (float)(rt.right - rt.left);
+		float fClientHeight = (float)(rt.bottom - rt.top);
+
+		// 3. 엔진 내부의 진짜 도화지(Backbuffer) 크기 구하기
+		Vec2 vResolution = CCore::GetInstance()->GetResolution();
+
+		// 4. 물리적 화면과 논리적 화면의 '오차 비율' 계산 (가장 중요 )
+		// (만약 Client 넓이가 1920이고 Resolution이 1920이면 fRatioX는 딱 1.0이 됩니다)
+		float fRatioX = vResolution.x / fClientWidth;
+		float fRatioY = vResolution.y / fClientHeight;
+
+		// 5. 마우스 좌표에 비율을 곱해서 엔진 내부 좌표계로 완벽히 동기화!
+		m_vCurMousePos.x = (float)pt.x * fRatioX;
+		m_vCurMousePos.y = (float)pt.y * fRatioY;
 	}
 	else
 	{

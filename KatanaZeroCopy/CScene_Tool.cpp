@@ -18,8 +18,8 @@
 #include "CTileMap.h"
 
 CScene_Tool::CScene_Tool()
-	: m_pUI{ nullptr }, m_vGridCount{}, m_pTileSetTex{ nullptr }
-	, m_pTileMap{ nullptr }, m_iTileSize{ 36 }, m_bIsDragging{ false }
+	: CScene(SCENE_TYPE::TOOL), m_pUI{ nullptr }, m_vGridCount{}, m_pTileSetTex{ nullptr }
+	, m_pTileMap{ nullptr }, m_iTileSize{ 36 }, m_bIsDragging{ false }, m_vToolResolution{ Vec2(1920.f,1200.f) }
 	, m_iSelectedImgIdx{ -1 }
 {
 }
@@ -31,13 +31,14 @@ void ChangeScene(DWORD_PTR, DWORD_PTR);
 
 void CScene_Tool::Enter()
 {
+	CCore::GetInstance()->ChangeBackBuffSize(m_vToolResolution);
 	CCore::GetInstance()->ShrinkWindow();
 
 	EnterUISet();
 	LoadStoredObj();
 
-	Vec2 vResolution = CCore::GetInstance()->GetResolution();
-	Vec2 vInitLook = vResolution / 2;
+	Vec2 vWindowSize = CCore::GetInstance()->GetWindowSize();
+	Vec2 vInitLook = vWindowSize / 2;
 	CCamera::GetInstance()->SetLookAt(vInitLook);
 	CCamera::GetInstance()->SetCurLookAt(vInitLook);
 }
@@ -160,6 +161,133 @@ void CScene_Tool::update()
 			//if (0 <= iTMIdx && iTMIdx <= iTMEndIdx) 
 			// 이거 안됨. idx x에서 -더라도 y값이 크면 양수가 된다.
 		}
+	}
+
+	if (m_pTileMap != nullptr)
+	{
+		// Tilemap 건드리는 update
+		update_tilemap();
+	}
+}
+
+void CScene_Tool::update_tilemap()
+{
+	if (KEY_HOLD(KEY::Z))
+	{
+		m_pTileMap->SetTMEditType(EDIT_TYPE::SWAP);
+	}
+	else if (KEY_HOLD(KEY::X))
+	{
+		m_pTileMap->SetTMEditType(EDIT_TYPE::ERASE);
+	}
+	else if (KEY_HOLD(KEY::C))
+	{
+		m_pTileMap->SetTMEditType(EDIT_TYPE::COPY);
+	}
+	else if (KEY_HOLD(KEY::V))
+	{
+		m_pTileMap->SetTMEditType(EDIT_TYPE::SOLID);
+	}
+	else
+	{
+		m_pTileMap->SetTMEditType(EDIT_TYPE::NONE);
+	}
+
+	// 마우스 현재 위치
+	Vec2 vMousePos = MOUSE_POS;
+	vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
+
+	// 타일맵 밖에서는 마우스와의 어떤 상호작용도 x
+	if (vMousePos.x < m_pTileMap->GetPos().x || vMousePos.y < m_pTileMap->GetPos().y ||
+		vMousePos.x > m_pTileMap->GetPos().x + m_iTileSize * m_vGridCount.x || vMousePos.y > m_pTileMap->GetPos().y + m_iTileSize * m_vGridCount.y)
+	{
+		return;
+	}
+
+	// 타일맵 클릭 -> 좌표 구해서 몇번째 idx인지 확인 -> 타일 잘라서 이동 -> 붙여넣는 곳에 타일 정보 입력
+	// Tilemap 내에 타일 드래그 이동 구현
+	if (KEY_TAP(KEY::LBTN))
+	{
+		// CTileMap의 시작위치. LeftTop
+		Vec2 vStartPos = m_pTileMap->GetPos();
+
+		// 마우스의 x,y 격자 인덱스
+		int iXGridIdx = (int)vMousePos.x / m_iTileSize;
+		int iYGridIdx = (int)vMousePos.y / m_iTileSize;
+
+		// 선택한 타일의 인덱스 계산
+		m_pTileMap->SetTMSelectedIdx(iYGridIdx * (int)m_vGridCount.x + iXGridIdx);
+	}
+
+	if (KEY_HOLD(KEY::LBTN))
+	{
+		int iTMSelectedIdx = m_pTileMap->GetTMSelectedIdx();
+		int iTileIdxEnd = (int)m_vGridCount.x * (int)m_vGridCount.y;
+
+		// 만약 선택된 타일 idx가 grid안이고 LBTN을 hold 중이라면 drag!!!!!
+		if (0 <= iTMSelectedIdx && iTMSelectedIdx < iTileIdxEnd)
+			m_pTileMap->SetTMIsDragging(true);
+	}
+
+	if (KEY_AWAY(KEY::LBTN))
+	{
+		if (m_pTileMap->GetTMSelectedIdx() < 0) return;
+
+
+		int iXGridIdx = (int)vMousePos.x / m_iTileSize;
+		int iYGridIdx = (int)vMousePos.y / m_iTileSize;
+		int iCurTileIdx = iYGridIdx * (int)m_vGridCount.x + iXGridIdx;	// 현재 마우스 위치 타일인덱스
+
+		int iTileIdxEnd = (int)m_vGridCount.x * (int)m_vGridCount.y;
+
+		// tilemap 안에서 왼쪽 클릭을 떼면 
+		if (0 <= iCurTileIdx && iCurTileIdx < iTileIdxEnd)
+		{
+			int iSelectedIdx = m_pTileMap->GetTMSelectedIdx();
+			vector<CTileMap::tTile>& vecTile = m_pTileMap->GetTMVecTile();
+			CTileMap::tTile dragTile = vecTile[iSelectedIdx];	// 처음 누른 타일. 드래그하는 타일
+			CTileMap::tTile curTile = vecTile[iCurTileIdx];			// 누른 상태로 마우스 커서가 올라가 있는 타일
+			CTileMap::tTile nullTile = {};							// erase 전용
+
+			switch (m_pTileMap->GetTMEditType())
+			{
+				// 타일을 서로 바꾼다
+			case EDIT_TYPE::SWAP:
+			{
+				CTileMap::tTile temp = dragTile;
+
+				vecTile[iSelectedIdx] = curTile;
+				vecTile[iCurTileIdx] = temp;
+			}
+			break;
+
+			// 타일을 지운다
+			case EDIT_TYPE::ERASE:
+			{
+				vecTile[iSelectedIdx] = nullTile;
+			}
+			break;
+
+			// 타일을 복사한다.
+			case EDIT_TYPE::COPY:
+			{
+				vecTile[iCurTileIdx] = dragTile;
+			}
+			break;
+
+			// tile을 solid상태로 만든다.
+			case EDIT_TYPE::SOLID:
+			{
+				dragTile.bSolid = true;
+				vecTile[iSelectedIdx] = dragTile;
+			}
+			break;
+			}
+
+		}
+
+		m_pTileMap->SetTMSelectedIdx(-1);
+		m_pTileMap->SetTMIsDragging(false);
 	}
 }
 

@@ -12,7 +12,7 @@
 #include "CCore.h"
 
 CScene_Stage1::CScene_Stage1()
-	: m_pTileMap{nullptr}, m_pPlayer{nullptr}
+	: CScene(SCENE_TYPE::STAGE_01), m_pTileMap{nullptr}, m_pPlayer{nullptr}
 {
 }
 

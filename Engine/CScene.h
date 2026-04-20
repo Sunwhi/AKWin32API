@@ -6,6 +6,7 @@ class CScene
 {
 private:
 	vector<CObject*> m_arrObj[(UINT)GROUP_TYPE::END];	// 오브젝트를 저장 및 관리할 벡터를 그룹 개수만큼 선언
+	SCENE_TYPE		 m_eSceneType;						// scene 타입
 	wstring			 m_strName;							// Scene 이름
 
 public:
@@ -42,8 +43,9 @@ public:
 	
 	bool LoadStoredObj();	// 이전 씬에서 가져올 obj들 load
 
+	SCENE_TYPE GetSceneType() { return m_eSceneType; }
 public:
-	CScene();
+	CScene(SCENE_TYPE _eType);
 	virtual ~CScene();
 };
 

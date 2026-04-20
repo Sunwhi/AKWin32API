@@ -5,7 +5,9 @@
 CTexture::CTexture()
 	: m_dc{ 0 },
 	  m_hBit{ 0 },
-	  m_bitInfo{}
+	  m_bitInfo{},
+	m_dc_Rev{},
+	m_hBit_Rev{}
 {
 }
 

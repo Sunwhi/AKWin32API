@@ -8,7 +8,8 @@
 #include "CPathMgr.h"
 #include "CCore.h"
 
-CScene::CScene()
+CScene::CScene(SCENE_TYPE _eType)
+	: m_eSceneType{ _eType }
 {
 }
 

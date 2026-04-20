@@ -26,123 +26,123 @@ CTileMap::~CTileMap()
 
 
 
-void CTileMap::update()
-{
-	if (KEY_HOLD(KEY::Z))
-	{
-		m_eEditType = EDIT_TYPE::SWAP;
-	}
-	else if (KEY_HOLD(KEY::X))
-	{
-		m_eEditType = EDIT_TYPE::ERASE;
-	}
-	else if (KEY_HOLD(KEY::C))
-	{
-		m_eEditType = EDIT_TYPE::COPY;
-	}
-	else if (KEY_HOLD(KEY::V))
-	{
-		m_eEditType = EDIT_TYPE::SOLID;
-	}
-	else
-	{
-		m_eEditType = EDIT_TYPE::NONE;
-	}
-
-	// 마우스 현재 위치
-	Vec2 vMousePos = MOUSE_POS;
-	vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
-
-	// 타일맵 밖에서는 마우스와의 어떤 상호작용도 x
-	if (vMousePos.x < GetPos().x || vMousePos.y < GetPos().y ||
-		vMousePos.x > GetPos().x + m_iTileSize * m_vGridCount.x || vMousePos.y > GetPos().y + m_iTileSize * m_vGridCount.y)
-	{
-		return;
-	}
-
-	// 타일맵 클릭 -> 좌표 구해서 몇번째 idx인지 확인 -> 타일 잘라서 이동 -> 붙여넣는 곳에 타일 정보 입력
-	// Tilemap 내에 타일 드래그 이동 구현
-	if (KEY_TAP(KEY::LBTN))
-	{
-		// CTileMap의 시작위치. LeftTop
-		Vec2 vStartPos = GetPos();
-
-		// 마우스의 x,y 격자 인덱스
-		int iXGridIdx = (int)vMousePos.x / m_iTileSize;
-		int iYGridIdx = (int)vMousePos.y / m_iTileSize;
-
-		// 선택한 타일의 인덱스 계산
-		m_iSelectedTileIdx = iYGridIdx * (int)m_vGridCount.x + iXGridIdx;
-
-	}
-
-	if (KEY_HOLD(KEY::LBTN))
-	{
-		int iTileIdxEnd = (int)m_vGridCount.x * (int)m_vGridCount.y;
-		// 만약 선택된 타일 idx가 grid안이고 LBTN을 hold 중이라면 drag!!!!!
-		if(0 <= m_iSelectedTileIdx && m_iSelectedTileIdx < iTileIdxEnd)
-			m_bIsDragging = true;
-	}
-
-	if (KEY_AWAY(KEY::LBTN))
-	{
-		if (m_iSelectedTileIdx < 0) return;
-
-
-		int iXGridIdx = (int)vMousePos.x / m_iTileSize;
-		int iYGridIdx = (int)vMousePos.y / m_iTileSize;
-		int iCurTileIdx = iYGridIdx * (int)m_vGridCount.x + iXGridIdx;
-
-		int iTileIdxEnd = (int)m_vGridCount.x * (int)m_vGridCount.y;
-
-		// tilemap 안에서 왼쪽 클릭을 떼면 
-		if(0 <= iCurTileIdx && iCurTileIdx < iTileIdxEnd)
-		{
-			tTile dragTile = m_vecTile[m_iSelectedTileIdx];	// 처음 누른 타일. 드래그하는 타일
-			tTile curTile = m_vecTile[iCurTileIdx];			// 누른 상태로 마우스 커서가 올라가 있는 타일
-			tTile nullTile = {};							// erase 전용
-
-			switch (m_eEditType)
-			{
-				// 타일을 서로 바꾼다
-				case EDIT_TYPE::SWAP:
-				{
-					tTile temp = dragTile;
-
-					m_vecTile[m_iSelectedTileIdx] = curTile;
-					m_vecTile[iCurTileIdx] = temp;
-				}
-				break;	
-
-				// 타일을 지운다
-				case EDIT_TYPE::ERASE:
-				{
-					m_vecTile[m_iSelectedTileIdx] = nullTile;
-				}
-				break;
-
-				// 타일을 복사한다.
-				case EDIT_TYPE::COPY:
-				{
-					m_vecTile[iCurTileIdx] = dragTile;
-				}
-				break;
-
-				// tile을 solid상태로 만든다.
-				case EDIT_TYPE::SOLID:
-				{
-					dragTile.bSolid = true;
-					m_vecTile[m_iSelectedTileIdx] = dragTile;
-				}
-				break;
-			}
-
-		}
-
-		m_iSelectedTileIdx = -1;
-		m_bIsDragging = false;
-	}
-}
+//void CTileMap::update()
+//{
+//	if (KEY_HOLD(KEY::Z))
+//	{
+//		m_eEditType = EDIT_TYPE::SWAP;
+//	}
+//	else if (KEY_HOLD(KEY::X))
+//	{
+//		m_eEditType = EDIT_TYPE::ERASE;
+//	}
+//	else if (KEY_HOLD(KEY::C))
+//	{
+//		m_eEditType = EDIT_TYPE::COPY;
+//	}
+//	else if (KEY_HOLD(KEY::V))
+//	{
+//		m_eEditType = EDIT_TYPE::SOLID;
+//	}
+//	else
+//	{
+//		m_eEditType = EDIT_TYPE::NONE;
+//	}
+//
+//	// 마우스 현재 위치
+//	Vec2 vMousePos = MOUSE_POS;
+//	vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
+//
+//	// 타일맵 밖에서는 마우스와의 어떤 상호작용도 x
+//	if (vMousePos.x < GetPos().x || vMousePos.y < GetPos().y ||
+//		vMousePos.x > GetPos().x + m_iTileSize * m_vGridCount.x || vMousePos.y > GetPos().y + m_iTileSize * m_vGridCount.y)
+//	{
+//		return;
+//	}
+//
+//	// 타일맵 클릭 -> 좌표 구해서 몇번째 idx인지 확인 -> 타일 잘라서 이동 -> 붙여넣는 곳에 타일 정보 입력
+//	// Tilemap 내에 타일 드래그 이동 구현
+//	if (KEY_TAP(KEY::LBTN))
+//	{
+//		// CTileMap의 시작위치. LeftTop
+//		Vec2 vStartPos = GetPos();
+//
+//		// 마우스의 x,y 격자 인덱스
+//		int iXGridIdx = (int)vMousePos.x / m_iTileSize;
+//		int iYGridIdx = (int)vMousePos.y / m_iTileSize;
+//
+//		// 선택한 타일의 인덱스 계산
+//		m_iSelectedTileIdx = iYGridIdx * (int)m_vGridCount.x + iXGridIdx;
+//
+//	}
+//
+//	if (KEY_HOLD(KEY::LBTN))
+//	{
+//		int iTileIdxEnd = (int)m_vGridCount.x * (int)m_vGridCount.y;
+//		// 만약 선택된 타일 idx가 grid안이고 LBTN을 hold 중이라면 drag!!!!!
+//		if(0 <= m_iSelectedTileIdx && m_iSelectedTileIdx < iTileIdxEnd)
+//			m_bIsDragging = true;
+//	}
+//
+//	if (KEY_AWAY(KEY::LBTN))
+//	{
+//		if (m_iSelectedTileIdx < 0) return;
+//
+//
+//		int iXGridIdx = (int)vMousePos.x / m_iTileSize;
+//		int iYGridIdx = (int)vMousePos.y / m_iTileSize;
+//		int iCurTileIdx = iYGridIdx * (int)m_vGridCount.x + iXGridIdx;
+//
+//		int iTileIdxEnd = (int)m_vGridCount.x * (int)m_vGridCount.y;
+//
+//		// tilemap 안에서 왼쪽 클릭을 떼면 
+//		if(0 <= iCurTileIdx && iCurTileIdx < iTileIdxEnd)
+//		{
+//			tTile dragTile = m_vecTile[m_iSelectedTileIdx];	// 처음 누른 타일. 드래그하는 타일
+//			tTile curTile = m_vecTile[iCurTileIdx];			// 누른 상태로 마우스 커서가 올라가 있는 타일
+//			tTile nullTile = {};							// erase 전용
+//
+//			switch (m_eEditType)
+//			{
+//				// 타일을 서로 바꾼다
+//				case EDIT_TYPE::SWAP:
+//				{
+//					tTile temp = dragTile;
+//
+//					m_vecTile[m_iSelectedTileIdx] = curTile;
+//					m_vecTile[iCurTileIdx] = temp;
+//				}
+//				break;	
+//
+//				// 타일을 지운다
+//				case EDIT_TYPE::ERASE:
+//				{
+//					m_vecTile[m_iSelectedTileIdx] = nullTile;
+//				}
+//				break;
+//
+//				// 타일을 복사한다.
+//				case EDIT_TYPE::COPY:
+//				{
+//					m_vecTile[iCurTileIdx] = dragTile;
+//				}
+//				break;
+//
+//				// tile을 solid상태로 만든다.
+//				case EDIT_TYPE::SOLID:
+//				{
+//					dragTile.bSolid = true;
+//					m_vecTile[m_iSelectedTileIdx] = dragTile;
+//				}
+//				break;
+//			}
+//
+//		}
+//
+//		m_iSelectedTileIdx = -1;
+//		m_bIsDragging = false;
+//	}
+//}
 
 
 

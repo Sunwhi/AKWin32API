@@ -10,6 +10,7 @@ class CScene_Tool :
 private:
     CUI*        m_pUI;
 
+    Vec2        m_vToolResolution;   // tool scene만의 backbuffer resolution
 
     CTexture*   m_pTileSetTex;      // 배치할 원본 타일셋 이미지 텍스처
     Vec2        m_vGridCount;       // 원본 !!tileset의!!! 네모 격자 개수
@@ -25,6 +26,7 @@ private:
 
 public:
     virtual void update() override; 
+    void update_tilemap();
 
     virtual void Enter() override;
     void EnterUISet();
@@ -51,6 +53,9 @@ public:
     CTileMap* LoadTileMap(const wstring& _strRelativePath);
 
     CTexture* GetTileSetTex() { return m_pTileSetTex; }
+
+    Vec2    GetToolResolution() { return m_vToolResolution; }
+
 public:
     CScene_Tool();
     ~CScene_Tool();

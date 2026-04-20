@@ -20,6 +20,7 @@ class CTexture;
 class CTileMap :
     public CObject
 {
+public:
     struct tTile
     {
         int          iImgIdx;
@@ -40,7 +41,20 @@ private:
     bool        m_bIsDragging;
 
 public:
-    virtual void update();
+    vector<tTile>&  GetTMVecTile() { return m_vecTile; }
+
+    EDIT_TYPE       GetTMEditType() { return m_eEditType; }
+
+    void            SetTMEditType(EDIT_TYPE _eEditType) { m_eEditType = _eEditType; }
+
+    int             GetTMSelectedIdx() { return m_iSelectedTileIdx; }
+    void            SetTMSelectedIdx(int _iSelectedIdx) { m_iSelectedTileIdx = _iSelectedIdx; }
+
+    bool            GetTMIsDragging() { return m_bIsDragging; }
+    void            SetTMIsDragging(bool _bDragging) { m_bIsDragging = _bDragging; }
+
+public:
+    //virtual void update();
     virtual void render(HDC _dc);
     virtual CObject* CloneObj();
 
@@ -71,7 +85,7 @@ public:
     bool CheckTileSolid(int _iTMIdx) 
     {
         // tilemap 벗어나면 무조건 false로 반환
-        if (_iTMIdx >= m_vGridCount.x * m_vGridCount.y) return false;
+        if (_iTMIdx < 0 || _iTMIdx >= m_vGridCount.x * m_vGridCount.y) return false;
 
         if (m_vecTile[_iTMIdx].bSolid) return true;
         else return false;
