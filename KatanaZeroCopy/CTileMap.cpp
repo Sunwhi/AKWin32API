@@ -246,7 +246,7 @@ void CTileMap::render_tile(HDC _dc)
 				if (iOriginX == 0) iOriginX = -1;
 				if (iOriginY == 0) iOriginY = -1;
 
-				static BLENDFUNCTION bf = { AC_SRC_OVER, 0, 255, AC_SRC_ALPHA };
+				//static BLENDFUNCTION bf = { AC_SRC_OVER, 0, 255, AC_SRC_ALPHA };
 
 				TransparentBlt(_dc
 					, (int)vDestLT.x, (int)vDestLT.y

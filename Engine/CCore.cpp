@@ -46,17 +46,11 @@ HRESULT CCore::Init(HWND _hWnd, POINT _ptResolution)
 	int iScreenWidth = GetSystemMetrics(SM_CXSCREEN);
 	int iScreenHeight = GetSystemMetrics(SM_CYSCREEN);
 	RECT rt = { 0, 0, iScreenWidth,iScreenHeight };
-	// 타이틀 바 없애기
-	//SetWindowLong(m_hWnd, GWL_STYLE, WS_POPUP);
 
 	// 모니터 크기에 맞게 윈도우 크기설정
 	AdjustWindowRect(&rt, WS_OVERLAPPEDWINDOW, true);
 	SetWindowPos(m_hWnd, nullptr, rt.left, rt.top, rt.right - rt.left, rt.bottom - rt.top, 0);
 
-	// 해상도에 맞게 윈도우 크기 조정
-	//RECT rt = { 0, 0, m_ptResolution.x, m_ptResolution.y };
-	//AdjustWindowRect(&rt, WS_OVERLAPPEDWINDOW, true);
-	//SetWindowPos(m_hWnd, nullptr, 300, 300, rt.right - rt.left, rt.bottom - rt.top, 0);
 
 	m_hDC = GetDC(m_hWnd);
 
@@ -154,17 +148,20 @@ void CCore::progress()
 	CKeyMgr::GetInstance()->ClearKeyState();
 }
 
-void CCore::DockMenu()
+void CCore::ShrinkWindow()
 {
+	//POINT pResolution = { 1920,1080 };
+	//SetResolution(pResolution);
 	SetMenu(m_hWnd, m_hMenu);
 	ChangeWindowSize(true);
 }
 
-void CCore::DivideMenu()
+void CCore::ExpandWindow()
 {
+	//POINT pResolution = { 1080,720 };
+	//SetResolution(pResolution);
 	SetMenu(m_hWnd, nullptr);
 	ChangeWindowSize(false);
-	//DestroyMenu(m_hMenu);
 }
 
 void CCore::ChangeWindowSize(bool _bMenu)
@@ -182,7 +179,7 @@ void CCore::ChangeWindowSize(bool _bMenu)
 		int iScreenWidth = GetSystemMetrics(SM_CXSCREEN);
 		int iScreenHeight = GetSystemMetrics(SM_CYSCREEN);
 		RECT rt = { 0, 0, iScreenWidth, iScreenHeight };
-		//SetWindowLong(m_hWnd, GWL_STYLE, WS_POPUP);
+
 		AdjustWindowRect(&rt, WS_OVERLAPPEDWINDOW, _bMenu);
 
 		// 모니터 크기에 맞게 윈도우 크기설정

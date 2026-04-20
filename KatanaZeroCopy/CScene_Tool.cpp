@@ -31,7 +31,7 @@ void ChangeScene(DWORD_PTR, DWORD_PTR);
 
 void CScene_Tool::Enter()
 {
-	CCore::GetInstance()->DockMenu();
+	CCore::GetInstance()->ShrinkWindow();
 
 	EnterUISet();
 	LoadStoredObj();
@@ -48,7 +48,7 @@ void CScene_Tool::Exit()
 	DeleteObjSceneChange();
 	CCollisionMgr::GetInstance()->Reset();
 
-	CCore::GetInstance()->DivideMenu();
+	CCore::GetInstance()->ExpandWindow();
 }
 
 

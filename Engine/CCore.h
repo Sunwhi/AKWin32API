@@ -33,14 +33,16 @@ public:
 public:
 	HWND GetMainHwnd() { return m_hWnd; }
 	HDC  GetMainDC() { return m_hDC; }
+
 	POINT GetResolution() { return m_ptResolution; }
+	void SetResolution(POINT _ptResolution) { m_ptResolution = _ptResolution; }
 
 	HBRUSH GetBrush(BRUSH_TYPE _eType) { return m_arrBrush[(UINT)_eType]; }
 	HPEN GetPen(PEN_TYPE _eType) { return m_arrPen[(UINT)_eType]; }
 
 public:
-	void DockMenu();
-	void DivideMenu();
+	void ShrinkWindow();
+	void ExpandWindow();
 	void ChangeWindowSize(bool _bMenu);
 
 private:

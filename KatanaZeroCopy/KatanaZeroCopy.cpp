@@ -61,7 +61,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, // 실행된 프로세스의 시
 
     MSG msg;
 
-    if (FAILED(CCore::GetInstance()->Init(g_hWnd, POINT{ 1500,960 })))
+    if (FAILED(CCore::GetInstance()->Init(g_hWnd, POINT{ 1920, 1080 })))
     {
         MessageBox(nullptr, L"core init 실패!", L"확인", MB_OK);
 
