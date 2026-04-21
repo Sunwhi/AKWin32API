@@ -37,8 +37,8 @@ void CScene_Tool::Enter()
 	EnterUISet();
 	LoadStoredObj();
 
-	Vec2 vWindowSize = CCore::GetInstance()->GetWindowSize();
-	Vec2 vInitLook = vWindowSize / 2;
+	Vec2 vResolution = CCore::GetInstance()->GetResolution();
+	Vec2 vInitLook = vResolution / 2;
 	CCamera::GetInstance()->SetLookAt(vInitLook);
 	CCamera::GetInstance()->SetCurLookAt(vInitLook);
 }
@@ -197,9 +197,11 @@ void CScene_Tool::update_tilemap()
 	Vec2 vMousePos = MOUSE_POS;
 	vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
 
+	Vec2 vTMGridCount = m_pTileMap->GetGridCount();
+
 	// 타일맵 밖에서는 마우스와의 어떤 상호작용도 x
 	if (vMousePos.x < m_pTileMap->GetPos().x || vMousePos.y < m_pTileMap->GetPos().y ||
-		vMousePos.x > m_pTileMap->GetPos().x + m_iTileSize * m_vGridCount.x || vMousePos.y > m_pTileMap->GetPos().y + m_iTileSize * m_vGridCount.y)
+		vMousePos.x > m_pTileMap->GetPos().x + m_iTileSize * vTMGridCount.x || vMousePos.y > m_pTileMap->GetPos().y + m_iTileSize * vTMGridCount.y)
 	{
 		return;
 	}
@@ -216,13 +218,13 @@ void CScene_Tool::update_tilemap()
 		int iYGridIdx = (int)vMousePos.y / m_iTileSize;
 
 		// 선택한 타일의 인덱스 계산
-		m_pTileMap->SetTMSelectedIdx(iYGridIdx * (int)m_vGridCount.x + iXGridIdx);
+		m_pTileMap->SetTMSelectedIdx(iYGridIdx * (int)vTMGridCount.x + iXGridIdx);
 	}
 
 	if (KEY_HOLD(KEY::LBTN))
 	{
 		int iTMSelectedIdx = m_pTileMap->GetTMSelectedIdx();
-		int iTileIdxEnd = (int)m_vGridCount.x * (int)m_vGridCount.y;
+		int iTileIdxEnd = (int)vTMGridCount.x * (int)vTMGridCount.y;
 
 		// 만약 선택된 타일 idx가 grid안이고 LBTN을 hold 중이라면 drag!!!!!
 		if (0 <= iTMSelectedIdx && iTMSelectedIdx < iTileIdxEnd)
@@ -236,9 +238,9 @@ void CScene_Tool::update_tilemap()
 
 		int iXGridIdx = (int)vMousePos.x / m_iTileSize;
 		int iYGridIdx = (int)vMousePos.y / m_iTileSize;
-		int iCurTileIdx = iYGridIdx * (int)m_vGridCount.x + iXGridIdx;	// 현재 마우스 위치 타일인덱스
+		int iCurTileIdx = iYGridIdx * (int)vTMGridCount.x + iXGridIdx;	// 현재 마우스 위치 타일인덱스
 
-		int iTileIdxEnd = (int)m_vGridCount.x * (int)m_vGridCount.y;
+		int iTileIdxEnd = (int)vTMGridCount.x * (int)vTMGridCount.y;
 
 		// tilemap 안에서 왼쪽 클릭을 떼면 
 		if (0 <= iCurTileIdx && iCurTileIdx < iTileIdxEnd)
