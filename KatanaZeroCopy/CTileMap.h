@@ -1,19 +1,11 @@
 #pragma once
 #include "CObject.h"
 
-enum class EDIT_TYPE
+enum class TILE_LAYER
 {
-    NONE,
-    SWAP,   // Z
-    ERASE,  // X
-    COPY,   // C
-    SOLID,  // V
-};
-
-enum class RENDER_TYPE
-{
-    NORMAL,
-    ALPHA,
+    WALL,
+    FOREGROUND,
+    END
 };
 
 class CTexture;
@@ -23,9 +15,8 @@ class CTileMap :
 public:
     struct tTile
     {
-        int          iImgIdx;
-        bool         bSolid;
-        RENDER_TYPE  eRenderType;
+        int          iImgIdx = -1;
+        bool         bSolid = false;
     };
 
 private:
@@ -34,18 +25,17 @@ private:
     Vec2        m_vGridCount;
     int         m_iTileSize;
 
-    vector<tTile>   m_vecTile;
+    vector<tTile>   m_vecTile[(UINT)TILE_LAYER::END];
 
-    EDIT_TYPE   m_eEditType;
     int         m_iSelectedTileIdx;
     bool        m_bIsDragging;
 
 public:
-    vector<tTile>&  GetTMVecTile() { return m_vecTile; }
+    vector<tTile>*  GetTMVecTile() { return m_vecTile; }
 
-    EDIT_TYPE       GetTMEditType() { return m_eEditType; }
+    //EDIT_TYPE       GetTMEditType() { return m_eEditType; }
 
-    void            SetTMEditType(EDIT_TYPE _eEditType) { m_eEditType = _eEditType; }
+    //void            SetTMEditType(EDIT_TYPE _eEditType) { m_eEditType = _eEditType; }
 
     int             GetTMSelectedIdx() { return m_iSelectedTileIdx; }
     void            SetTMSelectedIdx(int _iSelectedIdx) { m_iSelectedTileIdx = _iSelectedIdx; }
@@ -54,7 +44,6 @@ public:
     void            SetTMIsDragging(bool _bDragging) { m_bIsDragging = _bDragging; }
 
 public:
-    //virtual void update();
     virtual void render(HDC _dc);
     virtual CObject* CloneObj();
 
@@ -73,13 +62,13 @@ public:
 
     Vec2 GetGridCount() { return m_vGridCount; }
 
-    void SetTileInfo(int _iTMIdx, int _iImgIdx, bool _bSolid)
+    void SetTileInfo(TILE_LAYER _eLayer, int _iTMIdx, int _iImgIdx, bool _bSolid)
     {
         tTile newtTile;
         newtTile.iImgIdx = _iImgIdx;
         newtTile.bSolid = _bSolid;
         
-        m_vecTile[_iTMIdx] = newtTile;
+        m_vecTile[(UINT)_eLayer][_iTMIdx] = newtTile;
     }
 
     bool CheckTileSolid(int _iTMIdx) 
@@ -87,11 +76,12 @@ public:
         // tilemap 벗어나면 무조건 false로 반환
         if (_iTMIdx < 0 || _iTMIdx >= m_vGridCount.x * m_vGridCount.y) return false;
 
-        if (m_vecTile[_iTMIdx].bSolid) return true;
+        if (m_vecTile[1][_iTMIdx].bSolid) return true;
         else return false;
     }
 
     int GetTileSize() { return m_iTileSize; }
+
 public:
     void SaveOpen();
     void SaveTileMap(const wstring& _strPath);

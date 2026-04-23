@@ -1,31 +1,56 @@
 #pragma once
 #include "CScene.h"
+#include "CTileMap.h"
+
+enum class EDIT_TYPE
+{
+    NONE,
+    DRAW,   // Z
+    ERASE,  // X
+    SOLID,  // C
+    SPOID,  // ALT
+    END
+};
+enum class BRUSH_SOURCE
+{
+    PALLETE,
+    TILEMAP,
+    END
+};
 
 class CUI;
 class CTexture;
 class CTileMap;
+class CPalleteUI;
 class CScene_Tool :
     public CScene
 {
 private:
-    CUI*        m_pUI;
+    CTileMap::tTile m_tBrush;       // 찍은 타일을 담고 있을 브러쉬
+    BRUSH_SOURCE    m_eBrushSource;
 
-    Vec2        m_vToolResolution;   // tool scene만의 backbuffer resolution
+    EDIT_TYPE       m_eEditType;
+    TILE_LAYER      m_eCurEditLayer;
 
-    CTexture*   m_pTileSetTex;      // 배치할 원본 타일셋 이미지 텍스처
-    Vec2        m_vGridCount;       // 원본 !!tileset의!!! 네모 격자 개수
-    int         m_iTileSize;        // 타일 하나 가로세로 크기 36x36
+    // UI
+    CUI*            m_pUI;
+    CPalleteUI*     m_pPallete;
+    Vec2            m_vPalleteSize;
+
+    Vec2            m_vToolResolution;  // tool scene만의 backbuffer resolution
+
+    CTexture*       m_pTileset;         // 배치할 원본 타일셋 이미지 텍스처
+    Vec2            m_vGridCount;       // 원본 !!tileset의!!! 네모 격자 개수
+    int             m_iTileSize;        // 타일 하나 가로세로 크기 36x36
 
 
-    CTileMap*   m_pTileMap;         // 옮길 타일을 배치할 새로운 타일맵
+    CTileMap*       m_pTileMap;         // 옮길 타일을 배치할 새로운 타일맵
                                     // 현재 메뉴바에 타일생성하면 new 할당됨
-    
-    // Drag 구현
-    bool        m_bIsDragging;       // 마우스를 드래그중인가?    
-    int         m_iSelectedImgIdx;  // 선택한 타일의 인덱스
+
 
 public:
     virtual void update() override; 
+    void update_key();
     void update_tilemap();
 
     virtual void Enter() override;
@@ -34,7 +59,6 @@ public:
     virtual void Exit()  override;
 
     virtual void render(HDC _dc) override;
-    void render_tex(HDC _dc);
     void render_selected_tile(HDC _dc);
 
 public:
@@ -52,10 +76,15 @@ public:
 
     CTileMap* LoadTileMap(const wstring& _strRelativePath);
 
-    CTexture* GetTileSetTex() { return m_pTileSetTex; }
+    CTexture* GetTileSetTex() { return m_pTileset; }
 
     Vec2    GetToolResolution() { return m_vToolResolution; }
 
+    void SetBrush(CTileMap::tTile _tTile, BRUSH_SOURCE _eSource)
+    {
+        m_tBrush = _tTile;
+        m_eBrushSource = _eSource;
+    }
 public:
     CScene_Tool();
     ~CScene_Tool();

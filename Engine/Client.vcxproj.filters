@@ -146,6 +146,9 @@
     <Filter Include="Engine\03. Manager\SoundMgr">
       <UniqueIdentifier>{387e1713-977c-49cc-aea7-ad0b349b4cbf}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Engine\04. Object\UI\CPalleteUI">
+      <UniqueIdentifier>{2dedc7fc-06cb-46a0-b700-6a3ef80ff7f5}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CCore.h">
@@ -279,6 +282,9 @@
     <ClInclude Include="CSoundMgr.h">
       <Filter>Engine\03. Manager\SoundMgr</Filter>
     </ClInclude>
+    <ClInclude Include="CPalleteUI.h">
+      <Filter>Engine\04. Object\UI\CPalleteUI</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CCore.cpp">
@@ -399,6 +405,9 @@
     </ClCompile>
     <ClCompile Include="CSoundMgr.cpp">
       <Filter>Engine\03. Manager\SoundMgr</Filter>
+    </ClCompile>
+    <ClCompile Include="CPalleteUI.cpp">
+      <Filter>Engine\04. Object\UI\CPalleteUI</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -5,6 +5,9 @@
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CGround.cpp"
 
 
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CPalleteUI.cpp"
+
+
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CSound.cpp"
 
 

@@ -51,6 +51,17 @@ enum class KEY
 
 	SCROLL,
 
+	ZERO,
+	ONE,
+	TWO,
+	THREE,
+	FOUR,
+	FIVE,
+	SIX,
+	SEVEN,
+	EIGHT,
+	NINE,
+
 	LAST,
 };
 
