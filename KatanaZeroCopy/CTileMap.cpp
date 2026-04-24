@@ -58,7 +58,14 @@ void CTileMap::render_grid(HDC _dc)
 			int iCurTileIdx = i * (int)m_vGridCount.x + j;
 
 			PEN_TYPE ePen;
-			ePen = m_vecTile[1][iCurTileIdx].bSolid ? PEN_TYPE::SOFTGREEN : PEN_TYPE::SOFTRED;
+			if (m_vecTile[1].empty())
+			{
+				ePen = PEN_TYPE::SOFTRED;
+			}
+			else
+			{
+				ePen = m_vecTile[1][iCurTileIdx].bSolid ? PEN_TYPE::SOFTGREEN : PEN_TYPE::SOFTRED;
+			}
 			
 			CSelectGDI gdi = CSelectGDI(_dc, ePen);
 

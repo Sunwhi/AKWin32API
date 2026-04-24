@@ -40,8 +40,8 @@ void CPalleteUI::update()
 				Vec2 vTexRelativeMousePos = vMousePos - vRenderPos;
 
 				// 마우스 위치가 가리키는 Texture의 grid index
-				int iXGridIdx = vTexRelativeMousePos.x / m_iTileSize;
-				int iYGridIdx = vTexRelativeMousePos.y / m_iTileSize;
+				int iXGridIdx = (int)vTexRelativeMousePos.x / m_iTileSize;
+				int iYGridIdx = (int)vTexRelativeMousePos.y / m_iTileSize;
 
 				int iXGridCount = iTexWidth / m_iTileSize;
 				if (KEY_HOLD(KEY::LBTN))
@@ -115,10 +115,10 @@ void CPalleteUI::render(HDC _dc)
 			for (int j = 0; j < iYGrid; j++)
 			{
 				Rectangle(_dc,
-					vPos.x + i * m_iTileSize,
-					vPos.y + j * m_iTileSize,
-					vPos.x + (i + 1) * m_iTileSize,
-					vPos.y + (j + 1) * m_iTileSize);
+					(int)vPos.x + i * m_iTileSize,
+					(int)vPos.y + j * m_iTileSize,
+					(int)vPos.x + (i + 1) * m_iTileSize,
+					(int)vPos.y + (j + 1) * m_iTileSize);
 			}
 		}
 

@@ -145,7 +145,7 @@ void CCore::progress()
 			iWindowWidth, iWindowHeight,
 			m_pBackBuffTex->GetDC(),
 			0, 0,
-			1920.f, 1200.f,
+			1920, 1200,
 			SRCCOPY);
 	}
 	else
