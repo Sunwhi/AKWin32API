@@ -21,7 +21,7 @@
 CScene_Tool::CScene_Tool()
 	: CScene(SCENE_TYPE::TOOL), m_pUI{ nullptr }, m_vGridCount{}, m_pTileset{ nullptr }
 	, m_pTileMap{ nullptr }, m_iTileSize{ 36 },  m_vToolResolution{ Vec2(1920.f,1200.f) }
-	, m_eCurEditLayer{ TILE_LAYER::WALL }, m_pPallete{ nullptr }, m_vPalleteSize{ 500.f,500.f }
+	, m_eCurLayer{ TILE_LAYER::WALL }, m_pPallete{ nullptr }, m_vPalleteSize{ 500.f,500.f }
 	, m_eBrushSource{BRUSH_SOURCE::END}
 {
 }
@@ -57,20 +57,16 @@ void CScene_Tool::Exit()
 
 void CScene_Tool::update()
 {
-	CScene::update();
+	// Tool Scene내 Object들 update
+	CScene::update(); 
 
+	// 카메라 이동, edit type 등등 키 관련 update
 	update_key();
 
+	// Palette에서 클릭된 타일이 있는지 검사. 있으면 Brush에 세팅
 	if (m_pTileset != nullptr)
 	{
-		int iClickedIdx = m_pPallete->GetClickedIdx();
-		if (iClickedIdx != -1)
-		{
-			CTileMap::tTile tTile;
-			tTile.iImgIdx = iClickedIdx;
-			tTile.bSolid = false;
-			SetBrush(tTile, BRUSH_SOURCE::PALLETE);
-		}
+		update_pallete();
 	}
 
 	if (m_pTileMap != nullptr)
@@ -108,6 +104,7 @@ void CScene_Tool::update_key()
 		CCamera::GetInstance()->SetLookAt(vLookAt);
 	}
 
+	// Tileset 로드
 	if (KEY_TAP(KEY::CTRL))
 	{
 		LoadResTileSet();
@@ -116,33 +113,51 @@ void CScene_Tool::update_key()
 	// Layer 선택
 	if (KEY_TAP(KEY::ONE))
 	{
-		m_eCurEditLayer = TILE_LAYER::WALL;
+		m_eCurLayer = TILE_LAYER::WALL;
 	}
 	if (KEY_TAP(KEY::TWO))
 	{
-		m_eCurEditLayer = TILE_LAYER::FOREGROUND;
+		m_eCurLayer = TILE_LAYER::FOREGROUND;
 	}
-}
 
-void CScene_Tool::update_tilemap()
-{
+	// Edit Type 설정
 	if (KEY_HOLD(KEY::Z))
 	{
 		m_eEditType = EDIT_TYPE::DRAW;
 	}
 	else if (KEY_HOLD(KEY::X))
 	{
+		m_tBrush = {};
 		m_eEditType = EDIT_TYPE::ERASE;
 	}
 	else if (KEY_HOLD(KEY::C))
 	{
+		m_tBrush = {};
 		m_eEditType = EDIT_TYPE::SOLID;
 	}
 	else if (KEY_HOLD(KEY::ALT))
 	{
 		m_eEditType = EDIT_TYPE::SPOID;
 	}
+}
 
+void CScene_Tool::update_pallete()
+{
+	if (m_eEditType == EDIT_TYPE::SPOID)
+	{
+		int iClickedIdx = m_pPallete->GetClickedIdx();
+		if (iClickedIdx != -1)
+		{
+			CTileMap::tTile tTile;
+			tTile.iImgIdx = iClickedIdx;
+			tTile.bSolid = false;
+			SetBrush(tTile, BRUSH_SOURCE::PALLETE);
+		}
+	}
+}
+
+void CScene_Tool::update_tilemap()
+{
 	// 마우스 현재 위치
 	Vec2 vMousePos = MOUSE_POS;
 	vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
@@ -164,96 +179,30 @@ void CScene_Tool::update_tilemap()
 				int iXGridIdx = (int)vMousePos.x / iTileSize;
 				int iYGridIdx = (int)vMousePos.y / iTileSize;
 
+				// 타일맵 내 선택 타일 인덱스
 				int iTMIdx = iYGridIdx * (int)vTMGridCount.x + iXGridIdx;
 
-				m_pTileMap->SetTileInfo(m_eCurEditLayer, iTMIdx, m_tBrush.iImgIdx, m_tBrush.bSolid);
+				if (m_eEditType == EDIT_TYPE::DRAW)
+				{
+					m_pTileMap->SetTileInfo(m_eCurLayer, iTMIdx, m_tBrush.iImgIdx, m_tBrush.bSolid);
+				}
+				else if (m_eEditType == EDIT_TYPE::ERASE)
+				{
+					m_pTileMap->SetTileInfo(m_eCurLayer, iTMIdx, -1, false);
+				}
+				else if (m_eEditType == EDIT_TYPE::SOLID)
+				{
+					CTileMap::tTile tile = m_pTileMap->GetTileInfo(m_eCurLayer, iTMIdx);
+					m_pTileMap->SetTileSolid(m_eCurLayer, iTMIdx, true);
+				}
+				else if (m_eEditType == EDIT_TYPE::SPOID)
+				{
+					CTileMap::tTile tile = {};
+					tile = m_pTileMap->GetTileInfo(m_eCurLayer, iTMIdx);
+					m_tBrush = tile;
+				}
 			}
 		}
-
-		//// 타일맵 클릭 -> 좌표 구해서 몇번째 idx인지 확인 -> 타일 잘라서 이동 -> 붙여넣는 곳에 타일 정보 입력
-		//// Tilemap 내에 타일 드래그 이동 구현
-		//if (KEY_TAP(KEY::LBTN))
-		//{
-		//	// CTileMap의 시작위치. LeftTop
-		//	Vec2 vStartPos = m_pTileMap->GetPos();
-
-		//	// 마우스의 x,y 격자 인덱스
-		//	int iXGridIdx = (int)vMousePos.x / m_iTileSize;
-		//	int iYGridIdx = (int)vMousePos.y / m_iTileSize;
-
-		//	// 선택한 타일의 인덱스 계산
-		//	m_pTileMap->SetTMSelectedIdx(iYGridIdx * (int)vTMGridCount.x + iXGridIdx);
-		//}
-
-		//if (KEY_HOLD(KEY::LBTN))
-		//{
-		//	int iTMSelectedIdx = m_pTileMap->GetTMSelectedIdx();
-		//	int iTileIdxEnd = (int)vTMGridCount.x * (int)vTMGridCount.y;
-
-		//	// 만약 선택된 타일 idx가 grid안이고 LBTN을 hold 중이라면 drag!!!!!
-		//	if (0 <= iTMSelectedIdx && iTMSelectedIdx < iTileIdxEnd)
-		//		m_pTileMap->SetTMIsDragging(true);
-		//}
-
-		//if (KEY_AWAY(KEY::LBTN))
-		//{
-		//	if (m_pTileMap->GetTMSelectedIdx() < 0) return;
-
-
-		//	int iXGridIdx = (int)vMousePos.x / m_iTileSize;
-		//	int iYGridIdx = (int)vMousePos.y / m_iTileSize;
-		//	int iCurTileIdx = iYGridIdx * (int)vTMGridCount.x + iXGridIdx;	// 현재 마우스 위치 타일인덱스
-
-		//	int iTileIdxEnd = (int)vTMGridCount.x * (int)vTMGridCount.y;
-
-		//	// tilemap 안에서 왼쪽 클릭을 떼면 
-		//	if (0 <= iCurTileIdx && iCurTileIdx < iTileIdxEnd)
-		//	{
-		//		int iSelectedIdx = m_pTileMap->GetTMSelectedIdx();
-		//		vector<CTileMap::tTile>& vecTile = m_pTileMap[m_eCurEditLayer]->GetTMVecTile();
-		//		CTileMap::tTile dragTile = vecTile[iSelectedIdx];	// 처음 누른 타일. 드래그하는 타일
-		//		CTileMap::tTile curTile = vecTile[iCurTileIdx];			// 누른 상태로 마우스 커서가 올라가 있는 타일
-		//		CTileMap::tTile nullTile = {};							// erase 전용
-
-		//		switch (m_pTileMap->GetTMEditType())
-		//		{
-		//			// 타일을 서로 바꾼다
-		//		case EDIT_TYPE::SWAP:
-		//		{
-		//			CTileMap::tTile temp = dragTile;
-
-		//			vecTile[iSelectedIdx] = curTile;
-		//			vecTile[iCurTileIdx] = temp;
-		//		}
-		//		break;
-
-		//		// 타일을 지운다
-		//		case EDIT_TYPE::ERASE:
-		//		{
-		//			vecTile[iSelectedIdx] = nullTile;
-		//		}
-		//		break;
-
-		//		// 타일을 복사한다.
-		//		case EDIT_TYPE::COPY:
-		//		{
-		//			vecTile[iCurTileIdx] = dragTile;
-		//		}
-		//		break;
-
-		//		// tile을 solid상태로 만든다.
-		//		case EDIT_TYPE::SOLID:
-		//		{
-		//			dragTile.bSolid = true;
-		//			vecTile[iSelectedIdx] = dragTile;
-		//		}
-		//		break;
-		//		}
-
-		//	}
-
-		//	m_pTileMap->SetTMSelectedIdx(-1);
-		//	m_pTileMap->SetTMIsDragging(false);
 	}
 }
 

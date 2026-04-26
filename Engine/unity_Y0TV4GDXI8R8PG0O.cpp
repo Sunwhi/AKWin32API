@@ -1,7 +1,4 @@
 
-#include "C:\Users\sunwh\Documents\AKWin32API\Engine\CPanelUI.cpp"
-
-
 #include "C:\Users\sunwh\Documents\AKWin32API\Engine\CRigidBody.cpp"
 
 
@@ -27,4 +24,10 @@
 
 
 #include "C:\Users\sunwh\Documents\AKWin32API\Engine\CScene.cpp"
+
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Engine\CSceneMgr.cpp"
+
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Engine\CStatComponent.cpp"
 

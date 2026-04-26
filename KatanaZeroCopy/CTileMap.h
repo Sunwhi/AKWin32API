@@ -70,6 +70,9 @@ public:
         
         m_vecTile[(UINT)_eLayer][_iTMIdx] = newtTile;
     }
+    tTile GetTileInfo(TILE_LAYER _eLayer, int _iTMIdx) { return m_vecTile[(UINT)_eLayer][_iTMIdx]; }
+
+    void SetTileSolid(TILE_LAYER _eLayer, int _iTMIdx, bool _bTF) { m_vecTile[(UINT)_eLayer][_iTMIdx].bSolid = _bTF; }
 
     bool CheckTileSolid(int _iTMIdx) 
     {

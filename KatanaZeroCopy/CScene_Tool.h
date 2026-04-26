@@ -30,7 +30,7 @@ private:
     BRUSH_SOURCE    m_eBrushSource;
 
     EDIT_TYPE       m_eEditType;
-    TILE_LAYER      m_eCurEditLayer;
+    TILE_LAYER      m_eCurLayer;
 
     // UI
     CUI*            m_pUI;
@@ -51,6 +51,7 @@ private:
 public:
     virtual void update() override; 
     void update_key();
+    void update_pallete();
     void update_tilemap();
 
     virtual void Enter() override;

@@ -1,10 +1,4 @@
 
-#include "C:\Users\sunwh\Documents\AKWin32API\Engine\CSceneMgr.cpp"
-
-
-#include "C:\Users\sunwh\Documents\AKWin32API\Engine\CStatComponent.cpp"
-
-
 #include "C:\Users\sunwh\Documents\AKWin32API\Engine\CState.cpp"
 
 
@@ -27,4 +21,7 @@
 
 
 #include "C:\Users\sunwh\Documents\AKWin32API\Engine\CUIMgr.cpp"
+
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Engine\Dummy_CUIMgr.cpp"
 
