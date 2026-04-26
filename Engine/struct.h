@@ -95,3 +95,9 @@ struct Vec2
 	~Vec2()
 	{}
 };
+
+struct tTile
+{
+	int          iImgIdx = -1; // 비어있는 타일 기본값
+	bool         bSolid = false;
+};

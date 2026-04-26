@@ -26,7 +26,7 @@ class CScene_Tool :
     public CScene
 {
 private:
-    CTileMap::tTile m_tBrush;       // 찍은 타일을 담고 있을 브러쉬
+    tTile           m_tBrush;           // 찍은 타일을 담고 있을 브러쉬
     BRUSH_SOURCE    m_eBrushSource;
 
     EDIT_TYPE       m_eEditType;
@@ -45,7 +45,7 @@ private:
 
 
     CTileMap*       m_pTileMap;         // 옮길 타일을 배치할 새로운 타일맵
-                                    // 현재 메뉴바에 타일생성하면 new 할당됨
+                                        // 현재 메뉴바에 타일생성하면 new 할당됨
 
 
 public:
@@ -81,11 +81,12 @@ public:
 
     Vec2    GetToolResolution() { return m_vToolResolution; }
 
-    void SetBrush(CTileMap::tTile _tTile, BRUSH_SOURCE _eSource)
+    void SetBrush(tTile _tTile, BRUSH_SOURCE _eSource)
     {
         m_tBrush = _tTile;
         m_eBrushSource = _eSource;
     }
+
 public:
     CScene_Tool();
     ~CScene_Tool();

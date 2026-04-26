@@ -22,7 +22,7 @@ CScene_Tool::CScene_Tool()
 	: CScene(SCENE_TYPE::TOOL), m_pUI{ nullptr }, m_vGridCount{}, m_pTileset{ nullptr }
 	, m_pTileMap{ nullptr }, m_iTileSize{ 36 },  m_vToolResolution{ Vec2(1920.f,1200.f) }
 	, m_eCurLayer{ TILE_LAYER::WALL }, m_pPallete{ nullptr }, m_vPalleteSize{ 500.f,500.f }
-	, m_eBrushSource{BRUSH_SOURCE::END}
+	, m_eBrushSource{ BRUSH_SOURCE::END }, m_eEditType{ EDIT_TYPE::NONE }
 {
 }
 
@@ -121,21 +121,21 @@ void CScene_Tool::update_key()
 	}
 
 	// Edit Type 설정
-	if (KEY_HOLD(KEY::Z))
+	if (KEY_TAP(KEY::Z))
 	{
 		m_eEditType = EDIT_TYPE::DRAW;
 	}
-	else if (KEY_HOLD(KEY::X))
+	else if (KEY_TAP(KEY::X))
 	{
 		m_tBrush = {};
 		m_eEditType = EDIT_TYPE::ERASE;
 	}
-	else if (KEY_HOLD(KEY::C))
+	else if (KEY_TAP(KEY::C))
 	{
 		m_tBrush = {};
 		m_eEditType = EDIT_TYPE::SOLID;
 	}
-	else if (KEY_HOLD(KEY::ALT))
+	else if (KEY_TAP(KEY::RBTN))
 	{
 		m_eEditType = EDIT_TYPE::SPOID;
 	}
@@ -143,12 +143,12 @@ void CScene_Tool::update_key()
 
 void CScene_Tool::update_pallete()
 {
-	if (m_eEditType == EDIT_TYPE::SPOID)
+	if (KEY_TAP(KEY::RBTN))
 	{
 		int iClickedIdx = m_pPallete->GetClickedIdx();
 		if (iClickedIdx != -1)
 		{
-			CTileMap::tTile tTile;
+			tTile tTile;
 			tTile.iImgIdx = iClickedIdx;
 			tTile.bSolid = false;
 			SetBrush(tTile, BRUSH_SOURCE::PALLETE);
@@ -165,16 +165,17 @@ void CScene_Tool::update_tilemap()
 	Vec2 vTMGridCount = m_pTileMap->GetGridCount();
 	int iTileSize = m_pTileMap->GetTileSize();
 
-	// 타일 맵 안에 마우스가 있을 때에만 상호작용
-	if (vMousePos.x > m_pTileMap->GetPos().x && 
-		vMousePos.y > m_pTileMap->GetPos().y &&
-		vMousePos.x < m_pTileMap->GetPos().x + m_iTileSize * vTMGridCount.x && 
-		vMousePos.y < m_pTileMap->GetPos().y + m_iTileSize * vTMGridCount.y)
+	// UI Palette랑 마우스가 겹치지 않을때.
+	if(!m_pPallete->IsMouseOn())
 	{
-		// TODO : 타일맵 안에서 클릭하고 어쩌고 저쩌고ㅓ 구현
-		if (m_tBrush.iImgIdx != -1)
+		// 타일 맵 안에 마우스가 있을 때에만 상호작용
+		if (vMousePos.x > m_pTileMap->GetPos().x &&
+			vMousePos.y > m_pTileMap->GetPos().y &&
+			vMousePos.x < m_pTileMap->GetPos().x + m_iTileSize * vTMGridCount.x &&
+			vMousePos.y < m_pTileMap->GetPos().y + m_iTileSize * vTMGridCount.y)
 		{
-			if (KEY_HOLD(KEY::LBTN))
+			// TODO : 타일맵 안에서 클릭하고 어쩌고 저쩌고ㅓ 구현
+			if (m_tBrush.iImgIdx != -1)
 			{
 				int iXGridIdx = (int)vMousePos.x / iTileSize;
 				int iYGridIdx = (int)vMousePos.y / iTileSize;
@@ -182,24 +183,28 @@ void CScene_Tool::update_tilemap()
 				// 타일맵 내 선택 타일 인덱스
 				int iTMIdx = iYGridIdx * (int)vTMGridCount.x + iXGridIdx;
 
-				if (m_eEditType == EDIT_TYPE::DRAW)
+				if (KEY_HOLD(KEY::LBTN))
 				{
-					m_pTileMap->SetTileInfo(m_eCurLayer, iTMIdx, m_tBrush.iImgIdx, m_tBrush.bSolid);
+					if (m_eEditType == EDIT_TYPE::DRAW)
+					{
+						m_pTileMap->SetTileInfo(m_eCurLayer, iTMIdx, m_tBrush.iImgIdx, m_tBrush.bSolid);
+					}
+					else if (m_eEditType == EDIT_TYPE::ERASE)
+					{
+						m_pTileMap->SetTileInfo(m_eCurLayer, iTMIdx, -1, false);
+					}
+					else if (m_eEditType == EDIT_TYPE::SOLID)
+					{
+						tTile tile = m_pTileMap->GetTileInfo(m_eCurLayer, iTMIdx);
+						m_pTileMap->SetTileSolid(m_eCurLayer, iTMIdx, true);
+					}
 				}
-				else if (m_eEditType == EDIT_TYPE::ERASE)
+				else if (KEY_TAP(KEY::RBTN))
 				{
-					m_pTileMap->SetTileInfo(m_eCurLayer, iTMIdx, -1, false);
-				}
-				else if (m_eEditType == EDIT_TYPE::SOLID)
-				{
-					CTileMap::tTile tile = m_pTileMap->GetTileInfo(m_eCurLayer, iTMIdx);
-					m_pTileMap->SetTileSolid(m_eCurLayer, iTMIdx, true);
-				}
-				else if (m_eEditType == EDIT_TYPE::SPOID)
-				{
-					CTileMap::tTile tile = {};
+					tTile tile = {};
 					tile = m_pTileMap->GetTileInfo(m_eCurLayer, iTMIdx);
 					m_tBrush = tile;
+					SetBrush(tile, BRUSH_SOURCE::TILEMAP);
 				}
 			}
 		}
@@ -231,6 +236,31 @@ void CScene_Tool::render_selected_tile(HDC _dc)
 		if (m_eBrushSource == BRUSH_SOURCE::PALLETE)
 		{
 			int iTileSize = m_pPallete->GetTileSize();
+			int iXGridCount = m_pTileset->GetWidth() / iTileSize;
+			int iYGridCount = m_pTileset->GetHeight() / iTileSize;
+
+			int iClickedIdx = m_tBrush.iImgIdx;
+
+			int iXClickedIdx = iClickedIdx % iXGridCount;
+			int iYClickedIdx = iClickedIdx / iXGridCount;
+
+			Vec2 vSelectedLT = Vec2((float)iXClickedIdx * iTileSize, (float)iYClickedIdx * iTileSize);
+
+			static BLENDFUNCTION bf = { AC_SRC_OVER, 0, 255, AC_SRC_ALPHA };
+
+			AlphaBlend(_dc
+				, (int)vMousePos.x - iTileSize / 2
+				, (int)vMousePos.y - iTileSize / 2
+				, iTileSize, iTileSize
+				, m_pTileset->GetDC()
+				, (int)vSelectedLT.x
+				, (int)vSelectedLT.y
+				, iTileSize, iTileSize
+				, bf);
+		}
+		else if (m_eBrushSource == BRUSH_SOURCE::TILEMAP)
+		{
+			int iTileSize = m_pTileMap->GetTileSize();
 			int iXGridCount = m_pTileset->GetWidth() / iTileSize;
 			int iYGridCount = m_pTileset->GetHeight() / iTileSize;
 

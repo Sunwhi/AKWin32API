@@ -44,7 +44,7 @@ void CPalleteUI::update()
 				int iYGridIdx = (int)vTexRelativeMousePos.y / m_iTileSize;
 
 				int iXGridCount = iTexWidth / m_iTileSize;
-				if (KEY_HOLD(KEY::LBTN))
+				if (KEY_HOLD(KEY::LBTN) || KEY_TAP(KEY::RBTN))
 				{
 					m_iClickedIdx = iXGridCount * iYGridIdx + iXGridIdx;
 				}

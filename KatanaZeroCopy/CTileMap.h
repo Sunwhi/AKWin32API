@@ -12,12 +12,6 @@ class CTexture;
 class CTileMap :
     public CObject
 {
-public:
-    struct tTile
-    {
-        int          iImgIdx = -1;
-        bool         bSolid = false;
-    };
 
 private:
     CTexture*   m_pOriginTex; // 오려갈 원본 타일맵 텍스처
