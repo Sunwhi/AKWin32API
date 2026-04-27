@@ -358,7 +358,8 @@ void CScene_Tool::LoadResTileSet()
 	ofn.nMaxFileTitle = 0;
 
 	wstring strTileFolder = CPathMgr::GetInstance()->GetContentPath();
-	strTileFolder += L"texture\\bg_tile";
+	wstring strMiddlePath = L"texture\\bg_tile";
+	strTileFolder += strMiddlePath;
 
 	ofn.lpstrInitialDir = strTileFolder.c_str();
 	ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST;
@@ -368,12 +369,19 @@ void CScene_Tool::LoadResTileSet()
 	{
 		wstring strRelativePath = CPathMgr::GetInstance()->GetRelativePath(szName);
 
+		// 경로에서 tile texture마다 다른 key name 뽑아내기
 		wstring& str = strRelativePath;
-		int size = strTileFolder.size();
-		int startIdx = size + 2; // \\ 포함
-		//while(str[start])
+		int size = strMiddlePath.size();
+		int startIdx = size + 1; // \\ 포함
 
-		LoadTex(L"ake", strRelativePath);
+		wstring strKeyName; 
+		while (str[startIdx] != L'.')
+		{
+			strKeyName.push_back(str[startIdx]);
+			startIdx++;
+		}
+
+		LoadTex(strKeyName, strRelativePath);
 	}
 }
 
