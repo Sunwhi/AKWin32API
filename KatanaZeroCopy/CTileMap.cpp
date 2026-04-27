@@ -29,14 +29,11 @@ void CTileMap::render(HDC _dc)
 {
 	// 원본 tilemap texture가 있을 때
 	if(m_pOriginTex != nullptr)	render_tile(_dc);
-	// drag중일 때, 선택된 타일이 있을때(iImgIdx가 0이 아닐때)
-	//if (m_pOriginTex != nullptr && m_bIsDragging && m_vecTile[m_iSelectedTileIdx].iImgIdx != 0) render_selected_tile(_dc);
 }
 
 void CTileMap::render_grid(HDC _dc)
 {
 	CSelectGDI gdi2 = CSelectGDI(_dc, BRUSH_TYPE::HOLLOW);
-
 
 	float fLeft = 0.f;
 	float fTop = 0.f;
@@ -131,9 +128,12 @@ void CTileMap::render_tile(HDC _dc)
 					int iOriginY = curTile.iImgIdx / iOriginGridCountX;
 					int iOriginX = curTile.iImgIdx % iOriginGridCountX;
 
-					// 0번째 이미지가 체크무늬라 그거 기본으로 안 깔리게 -1로 기본화
-					if (iOriginX == 0) iOriginX = -1;
-					if (iOriginY == 0) iOriginY = -1;
+					// 0번째 이미지가 체크무늬라 그거 기본으로 안 깔리게 origintex의 0번째 이미지를 -1로
+					if (iOriginX == 0 && iOriginY == 0)
+					{
+						iOriginX = -1;
+						iOriginY = -1;
+					}
 
 					static BLENDFUNCTION bf = { AC_SRC_OVER, 0, 255, AC_SRC_ALPHA };
 
@@ -149,48 +149,6 @@ void CTileMap::render_tile(HDC _dc)
 		}
 	}
 }
-
-// 드래그하는 타일을 마우스 따라서 렌더링
-/*void CTileMap::render_selected_tile(HDC _dc)
-{
-	Vec2 vMousePos = MOUSE_POS;
-	vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
-
-	int iSelectedTileYIdx = m_iSelectedTileIdx / (int)m_vGridCount.x;
-	int iSelectedTileXIdx = m_iSelectedTileIdx % (int)m_vGridCount.x;
-
-	// 원본 tileset 추적
-	//tTile tSelectedTile = m_vecTile[m_iSelectedTileIdx];
-	int iOrgImgIdx = tSelectedTile.iImgIdx;		// 원본의 선택된 인덱스
-
-	int iOrgGridCountX = m_pOriginTex->GetWidth() / m_iTileSize;
-	int iOrgGridCountY = m_pOriginTex->GetHeight() / m_iTileSize;
-
-	int iOrgGridY = iOrgImgIdx / iOrgGridCountX;
-	int iOrgGridX = iOrgImgIdx % iOrgGridCountX;
-
-	int iOrgLeft = iOrgGridX * m_iTileSize;
-	int iOrgTop = iOrgGridY * m_iTileSize;
-
-	// 현재 마우스로 들고있는 selectedTile
-	int	iSTLeft = iSelectedTileXIdx * m_iTileSize;
-	int iSTTop = iSelectedTileYIdx * m_iTileSize;
-
-	Vec2 vDragTileLT = Vec2((int)vMousePos.x - m_iTileSize / 2, (int)vMousePos.y - m_iTileSize / 2);
-	vDragTileLT = CCamera::GetInstance()->GetRenderPos(vDragTileLT);
-
-	static BLENDFUNCTION bf = { AC_SRC_OVER, 0, 255, AC_SRC_ALPHA };
-
-	AlphaBlend(_dc
-		, (int)vDragTileLT.x, (int)vDragTileLT.y
-		, m_iTileSize, m_iTileSize
-		, m_pOriginTex->GetDC()
-		, iOrgLeft, iOrgTop
-		, m_iTileSize, m_iTileSize
-		, bf);
-
-}*/
-
 
 //////////
 

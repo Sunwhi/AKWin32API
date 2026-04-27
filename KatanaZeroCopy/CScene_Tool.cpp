@@ -174,38 +174,34 @@ void CScene_Tool::update_tilemap()
 			vMousePos.x < m_pTileMap->GetPos().x + m_iTileSize * vTMGridCount.x &&
 			vMousePos.y < m_pTileMap->GetPos().y + m_iTileSize * vTMGridCount.y)
 		{
-			// TODO : 타일맵 안에서 클릭하고 어쩌고 저쩌고ㅓ 구현
-			if (m_tBrush.iImgIdx != -1)
+			int iXGridIdx = (int)vMousePos.x / iTileSize;
+			int iYGridIdx = (int)vMousePos.y / iTileSize;
+
+			// 타일맵 내 선택 타일 인덱스
+			int iTMIdx = iYGridIdx * (int)vTMGridCount.x + iXGridIdx;
+
+			if (KEY_HOLD(KEY::LBTN))
 			{
-				int iXGridIdx = (int)vMousePos.x / iTileSize;
-				int iYGridIdx = (int)vMousePos.y / iTileSize;
-
-				// 타일맵 내 선택 타일 인덱스
-				int iTMIdx = iYGridIdx * (int)vTMGridCount.x + iXGridIdx;
-
-				if (KEY_HOLD(KEY::LBTN))
+				if (m_eEditType == EDIT_TYPE::DRAW)
 				{
-					if (m_eEditType == EDIT_TYPE::DRAW)
-					{
-						m_pTileMap->SetTileInfo(m_eCurLayer, iTMIdx, m_tBrush.iImgIdx, m_tBrush.bSolid);
-					}
-					else if (m_eEditType == EDIT_TYPE::ERASE)
-					{
-						m_pTileMap->SetTileInfo(m_eCurLayer, iTMIdx, -1, false);
-					}
-					else if (m_eEditType == EDIT_TYPE::SOLID)
-					{
-						tTile tile = m_pTileMap->GetTileInfo(m_eCurLayer, iTMIdx);
-						m_pTileMap->SetTileSolid(m_eCurLayer, iTMIdx, true);
-					}
+					m_pTileMap->SetTileInfo(m_eCurLayer, iTMIdx, m_tBrush.iImgIdx, m_tBrush.bSolid);
 				}
-				else if (KEY_TAP(KEY::RBTN))
+				else if (m_eEditType == EDIT_TYPE::ERASE)
 				{
-					tTile tile = {};
-					tile = m_pTileMap->GetTileInfo(m_eCurLayer, iTMIdx);
-					m_tBrush = tile;
-					SetBrush(tile, BRUSH_SOURCE::TILEMAP);
+					m_pTileMap->SetTileInfo(m_eCurLayer, iTMIdx, -1, false);
 				}
+				else if (m_eEditType == EDIT_TYPE::SOLID)
+				{
+					tTile tile = m_pTileMap->GetTileInfo(m_eCurLayer, iTMIdx);
+					m_pTileMap->SetTileSolid(m_eCurLayer, iTMIdx, true);
+				}
+			}
+			else if (KEY_TAP(KEY::RBTN))
+			{
+				tTile tile = {};
+				tile = m_pTileMap->GetTileInfo(m_eCurLayer, iTMIdx);
+				m_tBrush = tile;
+				SetBrush(tile, BRUSH_SOURCE::TILEMAP);
 			}
 		}
 	}
@@ -218,12 +214,71 @@ void CScene_Tool::render(HDC _dc)
 	// 타일위에 그려지기 위해 TileMap의 render 아래에서 실행.
 	if (m_pTileMap != nullptr)
 	{
-		m_pTileMap->render_grid(_dc);
+		//m_pTileMap->render_grid(_dc);
+		render_tilemap_grid(_dc);
 	}
 
 	CScene::render(_dc);
 
 	render_selected_tile(_dc);
+}
+
+// Tilemap의 grid 그리기
+void CScene_Tool::render_tilemap_grid(HDC _dc)
+{
+	CSelectGDI gdi2 = CSelectGDI(_dc, BRUSH_TYPE::HOLLOW);
+
+	float fLeft = 0.f;
+	float fTop = 0.f;
+	float fRight = 0.f;
+	float fBottom = 0.f;
+
+	Vec2 vCurLook = CCamera::GetInstance()->GetCurLookAt();
+	Vec2 vResolution = CCore::GetInstance()->GetResolution();
+	float fLeftBound = vCurLook.x - vResolution.x / 2;
+	float fTopBound = vCurLook.y - vResolution.y / 2;
+	float fRightBound = vCurLook.x + vResolution.x / 2;
+	float fBottomBound = vCurLook.y + vResolution.y / 2;
+
+	int iXGridCount = m_pTileMap->GetGridCount().x;
+	int iYGridCount = m_pTileMap->GetGridCount().y;
+
+	vector<tTile>* vecTile = m_pTileMap->GetTMVecTile();
+	for (int i = 0; i < iYGridCount; i++)
+	{
+		for (int j = 0; j < iXGridCount; j++)
+		{
+			int iCurTileIdx = i * (int)iXGridCount + j;
+
+			PEN_TYPE ePen;
+			if (vecTile[1].empty())
+			{
+				ePen = PEN_TYPE::SOFTRED;
+			}
+			else
+			{
+				// 현재 GRID의 타일이 solid하다면 초록색 격자로 렌더링
+				ePen = vecTile[1][iCurTileIdx].bSolid ? PEN_TYPE::SOFTGREEN : PEN_TYPE::SOFTRED;
+			}
+
+			CSelectGDI gdi = CSelectGDI(_dc, ePen);
+
+
+			// Rectangle 그리기 
+			fLeft = (float)j * m_iTileSize;
+			fTop = (float)i * m_iTileSize;
+			fRight = (float)(j + 1) * m_iTileSize;
+			fBottom = (float)(i + 1) * m_iTileSize;
+
+			if (!(fRight < fLeftBound || fBottom < fTopBound
+				|| fLeft > fRightBound || fTop > fBottomBound))
+			{
+				Vec2 vLeftTop = CCamera::GetInstance()->GetRenderPos(Vec2(fLeft, fTop));
+				Vec2 vRightBottom = CCamera::GetInstance()->GetRenderPos(Vec2(fRight, fBottom));
+				Rectangle(_dc, (int)vLeftTop.x, (int)vLeftTop.y, (int)vRightBottom.x, (int)vRightBottom.y);
+			}
+		}
+	}
 }
 
 // 붓에 선택된 타일이 그려지는 과정
@@ -312,13 +367,21 @@ void CScene_Tool::LoadResTileSet()
 	if (GetOpenFileName(&ofn))
 	{
 		wstring strRelativePath = CPathMgr::GetInstance()->GetRelativePath(szName);
-		LoadTex(strRelativePath);
+
+		wstring& str = strRelativePath;
+		int size = strTileFolder.size();
+		int startIdx = size + 2; // \\ 포함
+		//while(str[start])
+
+		LoadTex(L"ake", strRelativePath);
 	}
 }
 
-void CScene_Tool::LoadTex(wstring& _strRelativePath)
+void CScene_Tool::LoadTex(const wstring& _strKey, wstring& _strRelativePath)
 {
-	m_pTileset = CResMgr::GetInstance()->LoadTexture(L"bg_factory", _strRelativePath, RGB(255, 255, 255));
+	// Tileset에 할당
+	m_pTileset = CResMgr::GetInstance()->LoadTexture(_strKey, _strRelativePath, RGB(255, 255, 255));
+	// Pallete에 할당
 	m_pPallete->SetTexture(m_pTileset);
 
 	float fGridX = (float)m_pTileset->GetWidth() / m_iTileSize;

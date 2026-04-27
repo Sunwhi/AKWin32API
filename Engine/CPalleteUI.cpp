@@ -80,6 +80,7 @@ void CPalleteUI::render(HDC _dc)
 
 	if (m_pTex != nullptr)
 	{
+		wstring& path = m_pTex->GetRelativePath();
 		/////////////////
 		// Texture ±×¸®±â
 		/////////////////

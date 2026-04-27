@@ -61,6 +61,7 @@ public:
 
     virtual void render(HDC _dc) override;
     void render_selected_tile(HDC _dc);
+    void render_tilemap_grid(HDC _dc);
 
 public:
     void SetGridIdx(Vec2 _vGrid) { m_vGridCount = _vGrid; }
@@ -70,7 +71,7 @@ public:
 
     // katanazero 원본 타일셋 리소스 불러오기
     void LoadResTileSet();
-    void LoadTex(wstring& _strRelativePath);
+    void LoadTex(const wstring& _strKey, wstring& _strRelativePath);
 
     void SaveTileMap();
     void LoadTileMap();

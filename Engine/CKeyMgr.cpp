@@ -51,7 +51,7 @@ int g_arrVK[(int)KEY::LAST] =
 	VK_NUMPAD9,
 };
 CKeyMgr::CKeyMgr()
-	:m_bKeyPressed{false}
+	:m_bKeyPressed{ false }, m_iWheelDir{ 1 }
 {
 }
 CKeyMgr::~CKeyMgr()
