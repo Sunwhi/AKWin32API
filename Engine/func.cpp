@@ -25,6 +25,26 @@ void EvDeleteObject(CObject* _pObj)
 	CEventMgr::GetInstance()->AddEvent(tEve);
 }
 
+void EvCreateUI(CUI* _pUI)
+{
+	tEvent tEve =
+	{
+		EVENT_TYPE::CREATE_UI,
+		(DWORD_PTR)_pUI
+	};
+	CEventMgr::GetInstance()->AddEvent(tEve);
+}
+
+void EvDeleteUI(CUI* _pUI)
+{
+	tEvent tEve =
+	{
+		EVENT_TYPE::DELETE_UI,
+		(DWORD_PTR)_pUI
+	};
+	CEventMgr::GetInstance()->AddEvent(tEve);
+}
+
 void EvReturnMissile(CMissile* _pObj)
 {
 	tEvent tEve =

@@ -30,7 +30,7 @@ void CPanelUI::update()
 	}
 }
 
-CObject* CPanelUI::CloneObj()
+CUI* CPanelUI::CloneObj()
 {
 	return new CPanelUI(*this);
 }

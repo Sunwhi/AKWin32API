@@ -9,7 +9,7 @@ private:
 
 public:
     virtual void update() override;
-    virtual CObject* CloneObj() override;
+    virtual CUI* CloneObj() override;
 public:
     virtual void MouseOn() override;
     virtual void MouseLbtnDown() override;

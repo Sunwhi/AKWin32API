@@ -4,8 +4,12 @@
 class CMissile;
 class CStateMachine;
 class CObject;
+class CUI;
 void EvCreateObject(CObject* _pObj, GROUP_TYPE _eGroup);
 void EvDeleteObject(CObject* _pObj);
+void EvCreateUI(CUI* _pUI);
+void EvDeleteUI(CUI* _pUI);
+
 void EvReturnMissile(CMissile* _pObj);
 void EvChangeScene(SCENE_TYPE _eNext);
 void EvChangeAIState(CStateMachine* _pAI, const wstring& _eNext);

@@ -11,8 +11,7 @@ CUI::CUI(bool _bCamAffected)
 }
 
 CUI::CUI(const CUI& _other)
-	: CObject(_other),
-	  m_pParentUI{ nullptr },
+	: m_pParentUI{ nullptr },
 	  m_bCamAffected{ _other.m_bCamAffected }, 
 	  m_bMouseOn{ false },
 	  m_bFocused{ false }
@@ -36,8 +35,6 @@ void CUI::update()
 
 void CUI::finalupdate()
 {
-	CObject::finalupdate();
-
 	// UI의 최종 좌표를 구한다.
 	m_vFinalPos = GetPos();
 
@@ -84,7 +81,7 @@ void CUI::render(HDC _dc)
 	render_child(_dc);
 }
 
-CObject* CUI::CloneObj()
+CUI* CUI::CloneObj()
 {
 	return new CUI(*this);
 }

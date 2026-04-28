@@ -19,7 +19,7 @@ public:
     CScene*         m_pSceneInst;
 
 public:
-    virtual CObject* CloneObj() override;
+    virtual CUI* CloneObj() override;
 
 public:
     virtual void MouseOn() override;

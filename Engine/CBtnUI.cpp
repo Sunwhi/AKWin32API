@@ -12,7 +12,7 @@ CBtnUI::~CBtnUI()
 {
 }
 
-CObject* CBtnUI::CloneObj()
+CUI* CBtnUI::CloneObj()
 {
 	return new CBtnUI(*this);
 }

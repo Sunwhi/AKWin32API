@@ -23,7 +23,7 @@ void CEventMgr::update()
 	CScene* pCurScene = CSceneMgr::GetInstance()->GetCurScene();
 
 	// =================================================
-	// 이전 프레임에서 등록해둔 Dead Object들을 삭제한다.
+	// 이전 프레임에서 등록해둔 Dead Object, UI들을 삭제한다.
 	// =================================================
 	for (size_t i = 0; i < m_vecDead.size(); i++)
 	{
@@ -32,6 +32,11 @@ void CEventMgr::update()
 	}
 	m_vecDead.clear();
 
+	for (size_t i = 0; i < m_vecDeadUI.size(); i++)
+	{
+		delete m_vecDeadUI[i];
+	}
+	m_vecDeadUI.clear();
 
 
 	// =================================
@@ -83,7 +88,24 @@ void CEventMgr::Execute(const tEvent& _eve)
 		m_vecDead.push_back(pObj);
 	}
 		break;
-	
+
+	case EVENT_TYPE::CREATE_UI:
+	{
+		// lParam : UI Address
+		// Scene의 UIVec에 새로운 UI 추가
+		CUI* pUI = (CUI*)_eve.lParam;
+		CSceneMgr::GetInstance()->GetCurScene()->AddUI(pUI);
+	}
+		break;
+
+	case EVENT_TYPE::DELETE_UI:
+	{
+		// lParam : UI Address
+		CUI* pUI = (CUI*)_eve.lParam;
+		m_vecDeadUI.push_back(pUI);
+	}
+		break;
+
 	// Object Pool로 반환
 	case EVENT_TYPE::RETURN_POOL:
 	{

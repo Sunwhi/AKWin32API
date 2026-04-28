@@ -7,6 +7,7 @@
 #include "CResMgr.h"
 #include "CPathMgr.h"
 #include "CCore.h"
+#include "CUI.h"
 
 CScene::CScene(SCENE_TYPE _eType)
 	: m_eSceneType{ _eType }
@@ -46,43 +47,20 @@ void CScene::start()
 void CScene::update()
 {
 	//ClearDeadObj();
-
-	for (UINT i = 0; i < (UINT)GROUP_TYPE::END; i++)
-	{
-		for (size_t j = 0; j < m_arrObj[i].size(); j++)
-		{
-			if (m_arrObj[i][j] == nullptr || m_arrObj[i][j]->IsDead()) continue;
-
-			m_arrObj[i][j]->update();
-		}
-	}
+	update_objects();
+	update_ui();
 }
 
 void CScene::finalupdate()
 {
-	for (UINT i = 0; i < (UINT)GROUP_TYPE::END; i++)
-	{
-		for (size_t j = 0; j < m_arrObj[i].size(); j++)
-		{
-			if (m_arrObj[i][j] != nullptr)
-				m_arrObj[i][j]->finalupdate();
-		}
-	}
+	finalupdate_objects();
+	finalupdate_ui();
 }
 
 void CScene::render(HDC _dc)
 {
-	for (UINT i = 0; i < (UINT)GROUP_TYPE::END; i++)
-	{
-		vector<CObject*>& vec = m_arrObj[i];
-		for (int j = 0; j < vec.size(); j++)
-		{
-			if (!vec[j]->IsDead())
-			{
-				vec[j]->render(_dc);
-			}
-		}
-	}
+	render_objects(_dc);
+	render_ui(_dc);
 }
 
 
@@ -98,7 +76,6 @@ void CScene::StoreLoadObj()
 				CSceneMgr::GetInstance()->PushLoadObject(vec[j]);
 			}
 		}
-
 	}
 }
 
@@ -168,4 +145,68 @@ bool CScene::LoadStoredObj()
 	CSceneMgr::GetInstance()->ClearLoadObjects();
 
 	return bReturn;
+}
+
+void CScene::update_objects()
+{
+	for (UINT i = 0; i < (UINT)GROUP_TYPE::END; i++)
+	{
+		for (size_t j = 0; j < m_arrObj[i].size(); j++)
+		{
+			if (m_arrObj[i][j] == nullptr || m_arrObj[i][j]->IsDead()) continue;
+
+			m_arrObj[i][j]->update();
+		}
+	}
+}
+
+void CScene::finalupdate_objects()
+{
+	for (UINT i = 0; i < (UINT)GROUP_TYPE::END; i++)
+	{
+		for (size_t j = 0; j < m_arrObj[i].size(); j++)
+		{
+			if (m_arrObj[i][j] != nullptr)
+				m_arrObj[i][j]->finalupdate();
+		}
+	}
+}
+
+void CScene::render_objects(HDC _dc)
+{
+	for (UINT i = 0; i < (UINT)GROUP_TYPE::END; i++)
+	{
+		vector<CObject*>& vec = m_arrObj[i];
+		for (int j = 0; j < vec.size(); j++)
+		{
+			if (!vec[j]->IsDead())
+			{
+				vec[j]->render(_dc);
+			}
+		}
+	}
+}
+
+void CScene::update_ui()
+{
+	for (size_t i = 0; i < m_vecUI.size(); i++)
+	{
+		m_vecUI[i]->update();
+	}
+}
+
+void CScene::finalupdate_ui()
+{
+	for (size_t i = 0; i < m_vecUI.size(); i++)
+	{
+		m_vecUI[i]->finalupdate();
+	}
+}
+
+void CScene::render_ui(HDC _dc)
+{
+	for (size_t i = 0; i < m_vecUI.size(); i++)
+	{
+		m_vecUI[i]->render(_dc);
+	}
 }

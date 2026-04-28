@@ -21,29 +21,14 @@ private:
 
     vector<tTile>   m_vecTile[(UINT)TILE_LAYER::END];
 
-    int         m_iSelectedTileIdx;
-    bool        m_bIsDragging;
-
 public:
     vector<tTile>*  GetTMVecTile() { return m_vecTile; }
-
-    //EDIT_TYPE       GetTMEditType() { return m_eEditType; }
-
-    //void            SetTMEditType(EDIT_TYPE _eEditType) { m_eEditType = _eEditType; }
-
-    int             GetTMSelectedIdx() { return m_iSelectedTileIdx; }
-    void            SetTMSelectedIdx(int _iSelectedIdx) { m_iSelectedTileIdx = _iSelectedIdx; }
-
-    bool            GetTMIsDragging() { return m_bIsDragging; }
-    void            SetTMIsDragging(bool _bDragging) { m_bIsDragging = _bDragging; }
 
 public:
     virtual void render(HDC _dc);
     virtual CObject* CloneObj();
 
-    void render_grid(HDC _dc);
     void render_tile(HDC _dc);
-    void render_selected_tile(HDC _dc);
 
 public:
     CTexture* GetOriginTex() 

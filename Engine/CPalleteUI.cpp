@@ -128,7 +128,7 @@ void CPalleteUI::render(HDC _dc)
 	}
 }
 
-CObject* CPalleteUI::CloneObj()
+CUI* CPalleteUI::CloneObj()
 {
     return nullptr;
 }

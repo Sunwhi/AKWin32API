@@ -2,10 +2,12 @@
 
 // 전방 선언
 class CObject;
+class CUI;
 class CScene
 {
 private:
 	vector<CObject*> m_arrObj[(UINT)GROUP_TYPE::END];	// 오브젝트를 저장 및 관리할 벡터를 그룹 개수만큼 선언
+	vector<CUI*>	 m_vecUI;							// UI 저장 벡터
 	SCENE_TYPE		 m_eSceneType;						// scene 타입
 	wstring			 m_strName;							// Scene 이름
 
@@ -24,16 +26,25 @@ public:
 	virtual void Exit() = 0;	// 해당 씬 나올 때 호출
 
 public:
+	void update_objects();
+	void finalupdate_objects();
+	void render_objects(HDC _dc);
+
+	void update_ui();
+	void finalupdate_ui();
+	void render_ui(HDC _dc);
+
+
+public:
 	void AddObject(CObject* _pObj, GROUP_TYPE _eType);
 	const vector<CObject*>& GetGroupObject(GROUP_TYPE _eType)
 	{
 		return	m_arrObj[(UINT)_eType];
 	}
-	vector<CObject*>& GetUIGroup()
-	{
-		return m_arrObj[(UINT)GROUP_TYPE::UI];
-	}
 
+public:
+	void AddUI(CUI* _pUI){	m_vecUI.push_back(_pUI);}
+	vector<CUI*>& GetVecUI() { return m_vecUI; }
 
 public:
 	void StoreLoadObj();	// 다음 씬으로 가져갈 obj들 저장

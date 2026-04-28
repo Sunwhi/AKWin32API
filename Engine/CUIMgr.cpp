@@ -126,10 +126,10 @@ CUI* CUIMgr::GetFocusedParent()
 	if (!bLbtnTap) return pFocusedUI;
 
 	CScene* pCurScene = CSceneMgr::GetInstance()->GetCurScene();
-	vector<CObject*>& vecUI =  pCurScene->GetUIGroup();
+	vector<CUI*>& vecUI =  pCurScene->GetVecUI();
 
-	vector<CObject*>::iterator target = vecUI.end();
-	vector<CObject*>::iterator iter = vecUI.begin();
+	vector<CUI*>::iterator target = vecUI.end();
+	vector<CUI*>::iterator iter = vecUI.begin();
 
 	for (; iter != vecUI.end(); iter++)
 	{
@@ -164,9 +164,9 @@ void CUIMgr::SetFocusedParent(CUI* _pUI)
 	m_pFocusedParentUI = _pUI;
 
 	CScene* pCurScene = CSceneMgr::GetInstance()->GetCurScene();
-	vector<CObject*>& vecObj = pCurScene->GetUIGroup();
+	vector<CUI*>& vecObj = pCurScene->GetVecUI();
 
-	vector<CObject*>::iterator iter = vecObj.begin();
+	vector<CUI*>::iterator iter = vecObj.begin();
 
 	for (; iter != vecObj.end(); iter++)
 	{

@@ -16,6 +16,7 @@ class CEventMgr
 private:
 	vector<tEvent>		 m_vecEvent;
 	vector<CObject*>	 m_vecDead;
+	vector<CUI*>		 m_vecDeadUI;
 	vector<CMissile*>	 m_vecPool;
 
 private:

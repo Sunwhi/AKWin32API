@@ -14,11 +14,11 @@ private:
     int         m_iClickedIdx; // Texture의 선택된 idx
 
 public:
-    virtual void update() override;
+    void update() override;
     void update_scroll();
     
     virtual void render(HDC _dc) override;
-    virtual CObject* CloneObj() override;
+    virtual CUI* CloneObj() override;
 
 public:
     Vec2 GetRenderPos(Vec2 _vPos)

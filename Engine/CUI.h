@@ -1,9 +1,12 @@
 #pragma once
 #include "CObject.h"
 
-class CUI :
-    public CObject
+class CUI
 {
+private:
+    Vec2            m_vPos;
+    Vec2            m_vScale;
+
 private:
     vector<CUI*>    m_vecChildUI;
     CUI*            m_pParentUI;
@@ -16,11 +19,11 @@ protected:
     bool            m_bFocused;     // 이 UI에 클릭을 하고 있는 상태이다. Focused
 
 public:
-    virtual void update() override;
-    virtual void finalupdate() override;
-    virtual void render(HDC _dc) override;
+    virtual void update();
+    virtual void finalupdate();
+    virtual void render(HDC _dc);
 
-    virtual CObject* CloneObj() override;
+    virtual CUI* CloneObj();
 
 public:
     void update_child();
@@ -28,6 +31,13 @@ public:
     void finalupdate_child();
 
     void MouseOnCheck(); 
+
+public:
+    Vec2 GetPos() { return m_vPos; }
+    void SetPos(Vec2 _vPos) { m_vPos = _vPos; }
+
+    Vec2 GetScale() { return m_vScale; }
+    void SetScale(Vec2 _vScale) { m_vScale = _vScale; }
 
 public:
     CUI* GetParent() { return m_pParentUI; }

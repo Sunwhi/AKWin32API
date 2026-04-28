@@ -57,8 +57,10 @@ void CScene_Tool::Exit()
 
 void CScene_Tool::update()
 {
-	// Tool Scene내 Object들 update
-	CScene::update(); 
+	// Tool Scene내 Object들 update  
+	CScene::update_objects();
+
+	CScene::update_ui();
 
 	// 카메라 이동, edit type 등등 키 관련 update
 	update_key();
@@ -74,6 +76,9 @@ void CScene_Tool::update()
 		// Tilemap 건드리는 update
 		update_tilemap();
 	}
+
+	//m_pUI->finalupdate();
+	//m_pPallete->finalupdate();
 }
 
 void CScene_Tool::update_key()
@@ -210,15 +215,17 @@ void CScene_Tool::update_tilemap()
 
 void CScene_Tool::render(HDC _dc)
 {
+	//CScene::render(_dc); ui하고 object하고 나눠서 render해야함. grid 겹침 문제때문에
+	CScene::render_objects(_dc);
+
 	// tilemap의 격자는 tool scene에서 그린다. -> 다른 씬에서는 안 그려지게
 	// 타일위에 그려지기 위해 TileMap의 render 아래에서 실행.
 	if (m_pTileMap != nullptr)
 	{
-		//m_pTileMap->render_grid(_dc);
 		render_tilemap_grid(_dc);
 	}
 
-	CScene::render(_dc);
+	CScene::render_ui(_dc);
 
 	render_selected_tile(_dc);
 }
@@ -240,8 +247,8 @@ void CScene_Tool::render_tilemap_grid(HDC _dc)
 	float fRightBound = vCurLook.x + vResolution.x / 2;
 	float fBottomBound = vCurLook.y + vResolution.y / 2;
 
-	int iXGridCount = m_pTileMap->GetGridCount().x;
-	int iYGridCount = m_pTileMap->GetGridCount().y;
+	int iXGridCount = (int)m_pTileMap->GetGridCount().x;
+	int iYGridCount = (int)m_pTileMap->GetGridCount().y;
 
 	vector<tTile>* vecTile = m_pTileMap->GetTMVecTile();
 	for (int i = 0; i < iYGridCount; i++)
@@ -371,7 +378,7 @@ void CScene_Tool::LoadResTileSet()
 
 		// 경로에서 tile texture마다 다른 key name 뽑아내기
 		wstring& str = strRelativePath;
-		int size = strMiddlePath.size();
+		int size = (int)strMiddlePath.size();
 		int startIdx = size + 1; // \\ 포함
 
 		wstring strKeyName; 
@@ -413,8 +420,7 @@ void CScene_Tool::EnterUISet()
 	CUI* pPanelUI = new CPanelUI(false);
 	pPanelUI->SetPos(Vec2(vResolution.x - 200.f, 0.f));
 	pPanelUI->SetScale(Vec2(200.f, 50.f));
-	pPanelUI->SetName(L"Panel");
-	EvCreateObject(pPanelUI, GROUP_TYPE::UI);
+	EvCreateUI(pPanelUI);
 
 	// 버튼 1 (Save)
 	CBtnUI* pBtnUI = new CBtnUI(false);
@@ -437,7 +443,7 @@ void CScene_Tool::EnterUISet()
 	pPallete->SetPos(Vec2(0.f, vResolution.y - m_vPalleteSize.y));
 	pPallete->SetScale(m_vPalleteSize);
 
-	EvCreateObject(pPallete, GROUP_TYPE::UI);
+	EvCreateUI(pPallete);
 
 	m_pUI = pPanelUI;
 	m_pPallete = pPallete;
