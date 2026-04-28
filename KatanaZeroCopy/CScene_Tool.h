@@ -69,15 +69,6 @@ public:
     void SetTileMap(CTileMap* _pTM) { m_pTileMap = _pTM; }
     CTileMap* GetTileMap() { return m_pTileMap; }
 
-    // katanazero 원본 타일셋 리소스 불러오기
-    void LoadResTileSet();
-    void LoadTex(const wstring& _strKey, wstring& _strRelativePath);
-
-    void SaveTileMap();
-    void LoadTileMap();
-
-    CTileMap* LoadTileMap(const wstring& _strRelativePath);
-
     CTexture* GetTileSetTex() { return m_pTileset; }
 
     Vec2    GetToolResolution() { return m_vToolResolution; }
@@ -87,6 +78,19 @@ public:
         m_tBrush = _tTile;
         m_eBrushSource = _eSource;
     }
+
+public:
+    // katanazero 원본 타일셋 리소스 불러오기
+    void LoadResTileSet();
+    void LoadTex(const wstring& _strKey, wstring& _strRelativePath);
+
+    void SaveTileMap();
+    void SaveTMFileOpen();
+    void SaveTMData(const wstring& _strPath);
+
+    void LoadTileMap();
+    void LoadTMFileOpen();
+    void LoadTMData(const wstring& _strPath);
 
 public:
     CScene_Tool();
