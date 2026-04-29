@@ -449,9 +449,14 @@ void CScene_Tool::EnterUISet()
 	m_pPallete = pPallete;
 }
 
+
+//////////////////////////////////////////////////////////
+// SAVE & LOAD TileMap
+//////////////////////////////////////////////////////////
+
 void CScene_Tool::SaveTileMap()
 {
-	if (m_pTileMap != nullptr)	SaveTMFileOpen();
+	if (m_pTileMap != nullptr && m_pTileMap != nullptr)	SaveTMFileOpen();
 }
 
 void CScene_Tool::SaveTMFileOpen()
@@ -496,24 +501,26 @@ void CScene_Tool::SaveTMData(const wstring& _strPath)
 	size_t iKeyLen = strOrgKey.length();
 	size_t iPathLen = strOrgRelativePath.length();
 
-	const wchar_t* szBuffer = strOrgKey.c_str();
 	fwrite(&iKeyLen, sizeof(size_t), 1, pFile);
-	fwrite(szBuffer, sizeof(wchar_t), iKeyLen, pFile);
+	fwrite(&strOrgKey[0], sizeof(wchar_t), iKeyLen, pFile);
 
-	szBuffer = strOrgRelativePath.c_str();
 	fwrite(&iPathLen, sizeof(size_t), 1, pFile);
-	fwrite(szBuffer, sizeof(wchar_t), iPathLen, pFile);
+	fwrite(&strOrgRelativePath[0], sizeof(wchar_t), iPathLen, pFile);
 
 	// m_vGridCount
-	fwrite(&m_vGridCount, sizeof(float), 2, pFile);
+	Vec2 vGridCount = m_pTileMap->GetGridCount();
+	fwrite(&vGridCount, sizeof(float), 2, pFile);
 
 	// m_iTileSize
-	fwrite(&m_iTileSize, sizeof(int), 1, pFile);
+	int iTileSize = m_pTileMap->GetTileSize();
+	fwrite(&iTileSize, sizeof(int), 1, pFile);
 
 	// m_vecTile
 	vector<tTile>* pVecTile = m_pTileMap->GetTMVecTile();
-
-	fwrite(pVecTile, sizeof(tTile), pVecTile[0].size() + pVecTile[1].size(), pFile);
+	int iVecSize = vGridCount.x * vGridCount.y;
+	int isze = pVecTile[0].size();
+	fwrite(pVecTile[0].data(), sizeof(tTile), iVecSize, pFile);
+	fwrite(pVecTile[1].data(), sizeof(tTile), iVecSize, pFile);
 
 
 	fclose(pFile);
@@ -527,11 +534,10 @@ void CScene_Tool::LoadTileMap()
 		EvDeleteObject(m_pTileMap);
 	}
 
-	m_pTileMap = new CTileMap;
-
 	LoadTMFileOpen();
 
-	AddObject(m_pTileMap, GROUP_TYPE::TILEMAP);
+	EvCreateObject(m_pTileMap, GROUP_TYPE::TILEMAP);
+	//AddObject(m_pTileMap, GROUP_TYPE::TILEMAP);
 }
 
 void CScene_Tool::LoadTMFileOpen()
@@ -558,7 +564,7 @@ void CScene_Tool::LoadTMFileOpen()
 	// Modal
 	if (GetOpenFileName(&ofn))
 	{
-		//wstring strRelativePath = CPathMgr::GetInstance()->GetRelativePath(szName);
+		m_pTileMap = new CTileMap;
 		LoadTMData(szName);
 	}
 }
@@ -575,41 +581,41 @@ void CScene_Tool::LoadTMData(const wstring& _strPath)
 	size_t iPathLen = 0;
 
 	// Key 불러오기
-	wchar_t* szBuffer = new wchar_t[256];
 	fread(&iKeyLen, sizeof(size_t), 1, pFile);
-	szBuffer[iKeyLen] = '\0';
-
-	fread(szBuffer, sizeof(wchar_t), iKeyLen, pFile);
-	wstring strKey = szBuffer;
-
+	wstring strKey;
+	strKey.resize(iKeyLen);
+	fread(&strKey[0], sizeof(wchar_t), iKeyLen, pFile);
 
 	// RelativePath 불러오기
-	szBuffer = new wchar_t[256];
 	fread(&iPathLen, sizeof(size_t), 1, pFile);
-	szBuffer[iPathLen] = '\0';
-
-	fread(szBuffer, sizeof(wchar_t), iPathLen, pFile);
-	wstring strRelativePath = szBuffer;
+	wstring strRelativePath;
+	strRelativePath.resize(iPathLen);
+	fread(&strRelativePath[0], sizeof(wchar_t), iPathLen, pFile);
 
 	// m_pOriginTex
 	CTexture* pTMOriginTex = CResMgr::GetInstance()->LoadTexture(strKey, strRelativePath, RGB(255, 255, 255));
 	m_pTileMap->SetOriginTex(pTMOriginTex);
 
 	// m_vGridCount
-	fread(&m_vGridCount, sizeof(float), 2, pFile);
+	Vec2 vGridCount;
+	fread(&vGridCount, sizeof(float), 2, pFile);
+	m_pTileMap->SetGridCount(vGridCount);
 
 	// m_iTileSize
-	fread(&m_iTileSize, sizeof(int), 1, pFile);
+	int iTileSize;
+	fread(&iTileSize, sizeof(int), 1, pFile);
+	m_pTileMap->SetTileSize(iTileSize);
 
 	// m_vecTile
 	vector<tTile>* pVecTile = m_pTileMap->GetTMVecTile();
-	size_t iVecSize = (size_t)m_vGridCount.x * (size_t)m_vGridCount.y;
+	size_t iVecSize = (size_t)vGridCount.x * (size_t)vGridCount.y;
 	pVecTile[0].clear();
 	pVecTile[1].clear();
 	pVecTile[0].resize(iVecSize);	// 사이즈만큼 메모리 공간을 잡아야함.
 	pVecTile[1].resize(iVecSize);	// 사이즈만큼 메모리 공간을 잡아야함.
 
-	fread(pVecTile, sizeof(tTile), iVecSize * 2, pFile);
+	fread(pVecTile[0].data(), sizeof(tTile), iVecSize, pFile);
+	fread(pVecTile[1].data(), sizeof(tTile), iVecSize, pFile);
 
 	fclose(pFile);
 }

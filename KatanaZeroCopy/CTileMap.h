@@ -40,6 +40,7 @@ public:
     void SetOriginTex(CTexture* _pTex) { m_pOriginTex = _pTex; }
 
     Vec2 GetGridCount() { return m_vGridCount; }
+    void SetGridCount(Vec2 _vGC) { m_vGridCount = _vGC; }
 
     void SetTileInfo(TILE_LAYER _eLayer, int _iTMIdx, int _iImgIdx, bool _bSolid)
     {
@@ -63,6 +64,7 @@ public:
     }
 
     int GetTileSize() { return m_iTileSize; }
+    void SetTileSize(int _iTs) { m_iTileSize = _iTs; }
 
 public:
     void SaveOpen();

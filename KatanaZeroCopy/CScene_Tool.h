@@ -47,7 +47,6 @@ private:
     CTileMap*       m_pTileMap;         // 옮길 타일을 배치할 새로운 타일맵
                                         // 현재 메뉴바에 타일생성하면 new 할당됨
 
-
 public:
     virtual void update() override; 
     void update_key();
