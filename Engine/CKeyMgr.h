@@ -36,6 +36,7 @@ enum class KEY
 	C,
 	V,
 	B,
+	N,
 	M,
 
 	ALT,

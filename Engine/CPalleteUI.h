@@ -1,17 +1,24 @@
 #pragma once
 #include "CUI.h"
 
+enum class BACKGROUND_COLOR 
+{
+    BLACK,
+    WHITE,
+};
 class CTexture;
 class CPalleteUI :
     public CUI
 {
 private:
-    CTexture*   m_pTex;
-    int         m_iTileSize;
+    CTexture*           m_pTex;
+    int                 m_iTileSize;
 
-    Vec2        m_vScroll;  // x,y축으로 이동한 정도
+    Vec2                m_vScroll;  // x,y축으로 이동한 정도
 
-    int         m_iClickedIdx; // Texture의 선택된 idx
+    int                 m_iClickedIdx; // Texture의 선택된 idx
+
+    BACKGROUND_COLOR    m_eBGColor;
 
 public:
     void update() override;

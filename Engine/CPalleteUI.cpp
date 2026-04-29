@@ -9,7 +9,7 @@
 #include "CScene.h"
 
 CPalleteUI::CPalleteUI(bool _bCamAffected)
-	: CUI(_bCamAffected), m_pTex{ nullptr }, m_vScroll{}, m_iTileSize{ 36 }, m_iClickedIdx{-1}
+	: CUI(_bCamAffected), m_pTex{ nullptr }, m_vScroll{}, m_iTileSize{ 36 }, m_iClickedIdx{ -1 }, m_eBGColor{ BACKGROUND_COLOR::WHITE }
 {
 }
 
@@ -72,11 +72,29 @@ void CPalleteUI::update_scroll()
 	{
 		m_vScroll.y += 300.f * fDT;
 	}
+
+	if (KEY_TAP(KEY::B))
+	{
+		m_eBGColor = BACKGROUND_COLOR::BLACK;
+	}
+	if (KEY_TAP(KEY::N))
+	{
+		m_eBGColor = BACKGROUND_COLOR::WHITE;
+	}
 }
 
 void CPalleteUI::render(HDC _dc)
 {
-	CUI::render(_dc);
+	if (m_eBGColor == BACKGROUND_COLOR::BLACK)
+	{
+		CSelectGDI gdi(_dc, BRUSH_TYPE::BLACK);
+		CUI::render(_dc);
+	}
+	else if (m_eBGColor == BACKGROUND_COLOR::WHITE)
+	{
+		CSelectGDI gdi(_dc, BRUSH_TYPE::WHITE);
+		CUI::render(_dc);
+	}
 
 	if (m_pTex != nullptr)
 	{

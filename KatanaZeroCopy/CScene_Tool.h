@@ -79,6 +79,9 @@ public:
     }
 
 public:
+    void ResizeTileMap(Vec2 _vResize);
+
+public:
     // katanazero 원본 타일셋 리소스 불러오기
     void LoadResTileSet();
     void LoadTex(const wstring& _strKey, wstring& _strRelativePath);

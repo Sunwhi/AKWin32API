@@ -76,9 +76,11 @@ void CScene_Tool::update()
 		// Tilemap 건드리는 update
 		update_tilemap();
 	}
-
-	//m_pUI->finalupdate();
-	//m_pPallete->finalupdate();
+	
+	if (KEY_TAP(KEY::G))
+	{
+		ResizeTileMap(Vec2(61, 39));
+	}
 }
 
 void CScene_Tool::update_key()
@@ -187,7 +189,7 @@ void CScene_Tool::update_tilemap()
 
 			if (KEY_HOLD(KEY::LBTN))
 			{
-				if (m_eEditType == EDIT_TYPE::DRAW)
+				if (m_eEditType == EDIT_TYPE::DRAW || m_eEditType == EDIT_TYPE::SPOID)
 				{
 					m_pTileMap->SetTileInfo(m_eCurLayer, iTMIdx, m_tBrush.iImgIdx, m_tBrush.bSolid);
 				}
@@ -348,6 +350,8 @@ void CScene_Tool::render_selected_tile(HDC _dc)
 	}
 }
 
+
+
 // 원본 타일셋 이미지 로드
 void CScene_Tool::LoadResTileSet()
 {
@@ -412,6 +416,7 @@ void CScene_Tool::LoadTex(const wstring& _strKey, wstring& _strRelativePath)
 }
 
 
+
 void CScene_Tool::EnterUISet()
 {
 	Vec2 vResolution = CCore::GetInstance()->GetResolution();
@@ -450,13 +455,14 @@ void CScene_Tool::EnterUISet()
 }
 
 
+
 //////////////////////////////////////////////////////////
 // SAVE & LOAD TileMap
 //////////////////////////////////////////////////////////
 
 void CScene_Tool::SaveTileMap()
 {
-	if (m_pTileMap != nullptr && m_pTileMap != nullptr)	SaveTMFileOpen();
+	if (m_pTileMap != nullptr)	SaveTMFileOpen();
 }
 
 void CScene_Tool::SaveTMFileOpen()
@@ -517,8 +523,8 @@ void CScene_Tool::SaveTMData(const wstring& _strPath)
 
 	// m_vecTile
 	vector<tTile>* pVecTile = m_pTileMap->GetTMVecTile();
-	int iVecSize = vGridCount.x * vGridCount.y;
-	int isze = pVecTile[0].size();
+	int iVecSize = (int)vGridCount.x * (int)vGridCount.y;
+	int isze = (int)pVecTile[0].size();
 	fwrite(pVecTile[0].data(), sizeof(tTile), iVecSize, pFile);
 	fwrite(pVecTile[1].data(), sizeof(tTile), iVecSize, pFile);
 
@@ -535,9 +541,6 @@ void CScene_Tool::LoadTileMap()
 	}
 
 	LoadTMFileOpen();
-
-	EvCreateObject(m_pTileMap, GROUP_TYPE::TILEMAP);
-	//AddObject(m_pTileMap, GROUP_TYPE::TILEMAP);
 }
 
 void CScene_Tool::LoadTMFileOpen()
@@ -565,6 +568,7 @@ void CScene_Tool::LoadTMFileOpen()
 	if (GetOpenFileName(&ofn))
 	{
 		m_pTileMap = new CTileMap;
+		EvCreateObject(m_pTileMap, GROUP_TYPE::TILEMAP);
 		LoadTMData(szName);
 	}
 }
@@ -619,6 +623,49 @@ void CScene_Tool::LoadTMData(const wstring& _strPath)
 
 	fclose(pFile);
 }
+
+
+
+
+// 현재 tilemap의 크기를 늘린다. 지금 X축만 구현되어있음
+void CScene_Tool::ResizeTileMap(Vec2 _vResize)
+{
+	vector<tTile>* vecTM = m_pTileMap->GetTMVecTile();
+
+	// 새로 늘린 tilemap을 담을 새로운 tilemap
+	vector<tTile>  vecNewTM0;
+	vector<tTile>  vecNewTM1;
+	vecNewTM0.resize((size_t)_vResize.x * (size_t)_vResize.y);
+	vecNewTM1.resize((size_t)_vResize.x * (size_t)_vResize.y);
+
+	// layer 0,1
+	for (int layer = 0; layer < 2; layer++)
+	{
+		// tilemap크기
+		// 원본 tilemap을 순회하면서, 각 자리에 맞는 새로운 사이즈 tilemap index들을 새로 계산하고, 각 위치에 tTile을 복사한다.
+		// 원본 tilemap크기만큼만 순회하고 복사함.
+		for (size_t iOrgIdx = 0; iOrgIdx < vecTM[0].size(); iOrgIdx++)
+		{
+			int iXDiff = (int)_vResize.x - (int)m_pTileMap->GetGridCount().x;
+			int iCurRow = (int)iOrgIdx / (int)m_pTileMap->GetGridCount().x;	// 0부터 시작
+			int iNewIdx = (int)iOrgIdx + (iXDiff * (iCurRow));
+
+			if (layer == 0)
+			{
+				vecNewTM0[iNewIdx] = vecTM[0][iOrgIdx];
+			}
+			else // layer == 1
+			{
+				vecNewTM1[iNewIdx] = vecTM[1][iOrgIdx];
+			}
+		}
+	}
+
+	m_pTileMap->SetGridCount(_vResize);
+	vecTM[0] = vecNewTM0;
+	vecTM[1] = vecNewTM1;
+}
+
 
 void ChangeScene(DWORD_PTR, DWORD_PTR)
 {

@@ -24,6 +24,7 @@ int g_arrVK[(int)KEY::LAST] =
 	'C',
 	'V',
 	'B',
+	'N',
 	'M',
 	
 	VK_MENU,//ALT,
