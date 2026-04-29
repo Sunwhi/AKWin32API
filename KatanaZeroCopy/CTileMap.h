@@ -70,7 +70,7 @@ public:
     void SaveOpen();
     void SaveTileMap(const wstring& _strPath);
     void LoadOpen();
-    void LoadTileMap(const wstring& _strePath);
+    void LoadTileMap(const wstring& _strPath);
 
 public:
     CTileMap();

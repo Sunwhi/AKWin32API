@@ -79,9 +79,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, // 실행된 프로세스의 시
 
     CScene* pToolScene = CSceneMgr::GetInstance()->GetScene(SCENE_TYPE::TOOL);
     CScene* pStage1 = CSceneMgr::GetInstance()->GetScene(SCENE_TYPE::STAGE_01);
-    CSceneMgr::GetInstance()->SetCurScene(pToolScene);
+    CSceneMgr::GetInstance()->SetCurScene(pStage1);
 
-    pToolScene->Enter();
+    pStage1->Enter();
 
 
 

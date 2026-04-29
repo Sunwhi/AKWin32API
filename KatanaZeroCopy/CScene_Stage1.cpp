@@ -24,30 +24,30 @@ void CScene_Stage1::update()
 {
 	CScene::update();
 
-	/*if (KEY_HOLD(KEY::A))
+	if (KEY_HOLD(KEY::LEFT))
 	{
 		Vec2 vLookAt = CCamera::GetInstance()->GetLookAt();
 		vLookAt.x -= 400.f * fDT;
 		CCamera::GetInstance()->SetLookAt(vLookAt);
 	}
-	if (KEY_HOLD(KEY::W))
+	if (KEY_HOLD(KEY::UP))
 	{
 		Vec2 vLookAt = CCamera::GetInstance()->GetLookAt();
 		vLookAt.y -= 400.f * fDT;
 		CCamera::GetInstance()->SetLookAt(vLookAt);
 	}
-	if (KEY_HOLD(KEY::D))
+	if (KEY_HOLD(KEY::RIGHT))
 	{
 		Vec2 vLookAt = CCamera::GetInstance()->GetLookAt();
 		vLookAt.x += 400.f * fDT;
 		CCamera::GetInstance()->SetLookAt(vLookAt);
 	}
-	if (KEY_HOLD(KEY::S))
+	if (KEY_HOLD(KEY::DOWN))
 	{
 		Vec2 vLookAt = CCamera::GetInstance()->GetLookAt();
 		vLookAt.y += 400.f * fDT;
 		CCamera::GetInstance()->SetLookAt(vLookAt);
-	}*/
+	}
 
 	if (KEY_TAP(KEY::T))
 	{
@@ -71,7 +71,7 @@ void CScene_Stage1::Enter()
 
 	// TileMap Ãß°¡
 	wstring strPath = CPathMgr::GetInstance()->GetContentPath();
-	strPath += L"tilemap\\stage1";
+	strPath += L"tilemap\\stage01";
 
 	m_pTileMap = new CTileMap();
 	m_pTileMap->LoadTileMap(strPath);

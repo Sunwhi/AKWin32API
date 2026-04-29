@@ -189,6 +189,7 @@ void CScene_Tool::update_tilemap()
 
 			if (KEY_HOLD(KEY::LBTN))
 			{
+				// spoid 상태에서 좌클릭으로 바로 그릴 수 있게
 				if (m_eEditType == EDIT_TYPE::DRAW || m_eEditType == EDIT_TYPE::SPOID)
 				{
 					m_pTileMap->SetTileInfo(m_eCurLayer, iTMIdx, m_tBrush.iImgIdx, m_tBrush.bSolid);

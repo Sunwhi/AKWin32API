@@ -187,11 +187,11 @@ void CTileMap::LoadOpen()
 	}
 }
 
-void CTileMap::LoadTileMap(const wstring& _strePath)
+void CTileMap::LoadTileMap(const wstring& _strPath)
 {
 	FILE* pFile = nullptr;
 
-	_wfopen_s(&pFile, _strePath.c_str(), L"rb");
+	_wfopen_s(&pFile, _strPath.c_str(), L"rb");
 	assert(pFile);
 
 	// m_pOriginTex
@@ -199,38 +199,41 @@ void CTileMap::LoadTileMap(const wstring& _strePath)
 	size_t iPathLen = 0;
 
 	// Key 불러오기
-	wchar_t* szBuffer = new wchar_t[256];
 	fread(&iKeyLen, sizeof(size_t), 1, pFile);
-	szBuffer[iKeyLen] = '\0';
-
-	fread(szBuffer, sizeof(wchar_t), iKeyLen, pFile);
-	wstring strKey = szBuffer;
-
+	wstring strKey;
+	strKey.resize(iKeyLen);
+	fread(&strKey[0], sizeof(wchar_t), iKeyLen, pFile);
 
 	// RelativePath 불러오기
-	szBuffer = new wchar_t[256];
 	fread(&iPathLen, sizeof(size_t), 1, pFile);
-	szBuffer[iPathLen] = '\0';
+	wstring strRelativePath;
+	strRelativePath.resize(iPathLen);
+	fread(&strRelativePath[0], sizeof(wchar_t), iPathLen, pFile);
 
-	fread(szBuffer, sizeof(wchar_t), iPathLen, pFile);
-	wstring strRelativePath = szBuffer;
-
-	m_pOriginTex = CResMgr::GetInstance()->LoadTexture(strKey, strRelativePath, RGB(255, 255, 255));
+	// m_pOriginTex
+	CTexture* pTMOriginTex = CResMgr::GetInstance()->LoadTexture(strKey, strRelativePath, RGB(255, 255, 255));
+	SetOriginTex(pTMOriginTex);
 
 	// m_vGridCount
-	fread(&m_vGridCount, sizeof(float), 2, pFile);
+	Vec2 vGridCount;
+	fread(&vGridCount, sizeof(float), 2, pFile);
+	SetGridCount(vGridCount);
 
 	// m_iTileSize
-	fread(&m_iTileSize, sizeof(int), 1, pFile);
+	int iTileSize;
+	fread(&iTileSize, sizeof(int), 1, pFile);
+	SetTileSize(iTileSize);
 
 	// m_vecTile
-	size_t iVecSize = (size_t)m_vGridCount.x * (size_t)m_vGridCount.y;
-	m_vecTile[0].clear();
-	m_vecTile[1].clear();
-	m_vecTile[0].resize(iVecSize);	// 사이즈만큼 메모리 공간을 잡아야함.
-	m_vecTile[1].resize(iVecSize);	// 사이즈만큼 메모리 공간을 잡아야함.
+	vector<tTile>* pVecTile = GetTMVecTile();
+	size_t iVecSize = (size_t)vGridCount.x * (size_t)vGridCount.y;
+	pVecTile[0].clear();
+	pVecTile[1].clear();
+	pVecTile[0].resize(iVecSize);	// 사이즈만큼 메모리 공간을 잡아야함.
+	pVecTile[1].resize(iVecSize);	// 사이즈만큼 메모리 공간을 잡아야함.
 
-	fread(&m_vecTile, sizeof(tTile), iVecSize * 2, pFile);
+	fread(pVecTile[0].data(), sizeof(tTile), iVecSize, pFile);
+	fread(pVecTile[1].data(), sizeof(tTile), iVecSize, pFile);
 
 	fclose(pFile);
 }
