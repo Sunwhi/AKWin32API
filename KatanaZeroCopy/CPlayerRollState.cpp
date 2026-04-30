@@ -19,12 +19,10 @@ void CPlayerRollState::update()
 {
     if (KEY_HOLD(KEY::A))
     {
-        //m_pRb->AddForce(Vec2(-500.f, 0.f));
         m_pRb->SetVelocity(Vec2(-550.f, 0.f));
     }
     if (KEY_HOLD(KEY::D))
     {
-        //m_pRb->AddForce(Vec2(500.f, 0.f));
         m_pRb->SetVelocity(Vec2(550.f, 0.f));
     }
 
@@ -33,8 +31,8 @@ void CPlayerRollState::update()
     if (KEY_TAP(KEY::W))
     {
         pCurAnim->SetFrame(0);
-
-        //m_pRb->SetMaxSpeedX(150.f);
+        m_pRb->SetMaxSpeedX(450.f);
+        
         m_pFSM->ChangeState(L"player_jump");
         return;
     }
