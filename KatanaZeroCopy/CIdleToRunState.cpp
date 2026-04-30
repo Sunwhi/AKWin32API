@@ -17,16 +17,14 @@ CIdleToRunState::~CIdleToRunState()
 
 void CIdleToRunState::update()
 {
-    if (KEY_HOLD(KEY::A))
-    {
-        //m_pRb->AddForce(Vec2(-500.f, 0.f));
-        m_pRb->SetVelocity(Vec2(-150.f, 0.f));
-    }
-    if (KEY_HOLD(KEY::D))
-    {
-        //m_pRb->AddForce(Vec2(500.f, 0.f));
-        m_pRb->SetVelocity(Vec2(150.f, 0.f));
-    }
+    //if (KEY_HOLD(KEY::A))
+    //{
+    //    m_pRb->SetVelocity(Vec2(-400.f, 0.f));
+    //}
+    //if (KEY_HOLD(KEY::D))
+    //{
+    //    m_pRb->SetVelocity(Vec2(400.f, 0.f));
+    //}
 
     CAnimation* pCurAnim = m_pAnim->FindAnimation(L"player_idle_to_run");
     // 이전 애니메이션이 끝나면 다음 동작

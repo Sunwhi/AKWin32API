@@ -30,7 +30,6 @@ void CRunToIdleState::update()
 
     if (KEY_HOLD(KEY::A))
     {
-        //m_pRb->AddForce(Vec2(-500.f, 0.f));
         m_pRb->SetVelocity(Vec2(-150.f, 0.f));
 
         m_pFSM->ChangeState(L"player_idle");
@@ -38,7 +37,6 @@ void CRunToIdleState::update()
     }
     if (KEY_HOLD(KEY::D))
     {
-        //m_pRb->AddForce(Vec2(500.f, 0.f));
         m_pRb->SetVelocity(Vec2(150.f, 0.f));
 
         m_pFSM->ChangeState(L"player_idle");
@@ -57,6 +55,16 @@ void CRunToIdleState::update()
 void CRunToIdleState::Enter()
 {
     CPlayerState::Enter();
+    
+    // RunToIdle로 들어오면 달리기 속도를 줄여야함. 안그러면 미끄러진다.
+    if (m_pAnim->GetDir() == 1)
+    {
+        m_pRb->SetVelocity(Vec2(200.f, 0.f));
+    }
+    else
+    {
+        m_pRb->SetVelocity(Vec2(-200.f, 0.f));
+    }
 
     m_pAnim->Play(L"player_run_to_idle", false);
 }

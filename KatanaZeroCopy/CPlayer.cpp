@@ -41,7 +41,7 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 
 	AddComponent(new CPlayerController(this, COMP_TYPE::PLAYER_CONTROL, 200.f));
 	
-	AddComponent(new CCollider(this, Vec2(0.f, 0.f), Vec2(25.f, 35.f)));
+	AddComponent(new CCollider(this, Vec2(0.f, 0.f), Vec2(35.f, 35.f)));
 	
 
 	CAnimator* pAnimator = new CAnimator(this);
@@ -95,7 +95,7 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 
 
 	CGravity* pGrav = new CGravity(this);
-	pGrav->SetGravityMag(700.f);
+	pGrav->SetGravityMag(1500.f);
 	AddComponent(pGrav);
 
 

@@ -20,12 +20,12 @@ void CPlayerRollState::update()
     if (KEY_HOLD(KEY::A))
     {
         //m_pRb->AddForce(Vec2(-500.f, 0.f));
-        m_pRb->SetVelocity(Vec2(-200.f, 0.f));
+        m_pRb->SetVelocity(Vec2(-550.f, 0.f));
     }
     if (KEY_HOLD(KEY::D))
     {
         //m_pRb->AddForce(Vec2(500.f, 0.f));
-        m_pRb->SetVelocity(Vec2(200.f, 0.f));
+        m_pRb->SetVelocity(Vec2(550.f, 0.f));
     }
 
     CAnimation* pCurAnim = m_pAnim->FindAnimation(L"player_roll");
@@ -44,7 +44,7 @@ void CPlayerRollState::update()
     {
         pCurAnim->ResetFinish();
 
-        m_pRb->SetMaxSpeedX(150.f);
+        m_pRb->SetMaxSpeedX(500.f);
 
         if (m_pAnim->GetDir() == 1)
         {
@@ -63,7 +63,7 @@ void CPlayerRollState::Enter()
 {
     CPlayerState::Enter();
 
-    m_pRb->SetMaxSpeedX(250.f);
+    m_pRb->SetMaxSpeedX(550.f);
     if (m_pAnim->GetDir() == 1)
     {
         m_pRb->AddVelocity(Vec2(100.f, 0.f));

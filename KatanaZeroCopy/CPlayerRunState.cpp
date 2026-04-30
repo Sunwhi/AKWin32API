@@ -92,7 +92,7 @@ void CPlayerRunState::update()
 
 		if (m_pGravity->GetGround())
 		{
-			// [핵심 1] 캔슬 최우선 순위: 구르기
+			// [핵심 1]캔슬 최우선 순위: 구르기
 			if (KEY_TAP(KEY::S) || KEY_HOLD(KEY::S))
 			{
 				m_pFSM->ChangeState(L"player_roll");
@@ -119,7 +119,7 @@ void CPlayerRunState::update()
 					EvCreateObject(new CEffect(L"player_stompercloud2", m_pOwner->GetPos() + Vec2(0.f, 5.f), m_pOwner->GetScale(), (-1) * m_pAnim->GetDir()), GROUP_TYPE::EFFECT);
 				}
 
-				m_pRb->SetVelocity(Vec2(-150.f, m_pRb->GetVelocity().y));
+				m_pRb->SetVelocity(Vec2(-450.f, m_pRb->GetVelocity().y));
 			}
 			else if (KEY_HOLD(KEY::D))
 			{
@@ -133,7 +133,7 @@ void CPlayerRunState::update()
 					EvCreateObject(new CEffect(L"player_stompercloud2", m_pOwner->GetPos() + Vec2(0.f, 5.f), m_pOwner->GetScale(), (-1)* m_pAnim->GetDir()), GROUP_TYPE::EFFECT);
 				}
 
-				m_pRb->SetVelocity(Vec2(150.f, m_pRb->GetVelocity().y));
+				m_pRb->SetVelocity(Vec2(450.f, m_pRb->GetVelocity().y));
 			}
 		}
 	}
@@ -143,7 +143,7 @@ void CPlayerRunState::Enter()
 {
 	CPlayerState::Enter();
 
-	m_pRb->SetMaxSpeedX(150.f);
+	m_pRb->SetMaxSpeedX(450.f);
 
 	// 달리기 시작할 때 stompercloud 생성
 	CEffect* effect = new CEffect();

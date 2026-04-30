@@ -8,7 +8,7 @@
 CRigidBody::CRigidBody(CObject* _pOwner)
 	: CComponent(_pOwner, COMP_TYPE::RIGIDBODY)
 	, m_vForce{}, m_vAccel{}, m_vVelocity{}, m_fMass{1.f}
-	, m_fFricCoeff{ 180.f }, m_fMaxSpeedX{ 150.f }, m_fMaxSpeedY{ 500.f }
+	, m_fFricCoeff{ 180.f }, m_fMaxSpeedX{ 1000.f }, m_fMaxSpeedY{ 1500.f }
 {
 }
 

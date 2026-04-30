@@ -29,29 +29,29 @@ void CPlayerJumpState::update()
 		if (KEY_HOLD(KEY::W))
 		{
 			m_fJumpAccTime += fDT;
-			if (m_fJumpAccTime < 0.125f)	m_pRb->AddVelocity(Vec2(0.f, -3.f));
+			if (m_fJumpAccTime < 0.1f)	m_pRb->AddVelocity(Vec2(0.f, -20.f));
 		}
 
 		// 공중에서 방향 전환. A,D 동시에 누르는 경우 고려
 		if (KEY_HOLD(KEY::A))
 		{
-			m_pRb->AddForce(Vec2(-100.f, 0.f));
+			m_pRb->AddForce(Vec2(-400.f, 0.f));
 		}
 		if (KEY_HOLD(KEY::D))
 		{
-			m_pRb->AddForce(Vec2(100.f, 0.f));
+			m_pRb->AddForce(Vec2(400.f, 0.f));
 		}
 
 		// 공중에서 기존 키를 떼고 순간적으로 반대 방향 키를 눌렀을 때
 		if (KEY_TAP(KEY::A) && KEY_NONE(KEY::D))
 		{
 			Vec2 vVel = m_pRb->GetVelocity();
-			m_pRb->AddVelocity(Vec2(-200.f, 0.f));
+			m_pRb->AddVelocity(Vec2(-500.f, 0.f));
 		}
 		if (KEY_TAP(KEY::D) && KEY_NONE(KEY::A))
 		{
 			Vec2 vVel = m_pRb->GetVelocity();
-			m_pRb->AddVelocity(Vec2(200.f, 0.f));
+			m_pRb->AddVelocity(Vec2(500.f, 0.f));
 		}
 
 		// animation 방향전환
@@ -81,7 +81,7 @@ void CPlayerJumpState::Enter()
 {
 	CPlayerState::Enter();
 
-	m_pRb->SetVelocity(Vec2(m_pRb->GetVelocity().x, -120.f));
+	m_pRb->SetVelocity(Vec2(m_pRb->GetVelocity().x, -250.f));
 	m_pGravity->SetGround(false);
 
 	CEffect* effect = new CEffect(L"player_jumpcloud", m_pOwner->GetPos() + Vec2(0.f, -5.f), m_pOwner->GetScale());

@@ -64,7 +64,7 @@ void CScene_Stage1::Enter()
 {
 	// 카메라 세팅
 	Vec2 vResolution = CCore::GetInstance()->GetResolution();
-	Vec2 vInitLook = vResolution / 2;
+	Vec2 vInitLook = Vec2(500, 1000);
 	CCamera::GetInstance()->SetLookAt(vInitLook);
 	CCamera::GetInstance()->SetCurLookAt(vInitLook);
 

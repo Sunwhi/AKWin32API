@@ -35,26 +35,26 @@ void CPlayerIdleState::update()
 	if (KEY_TAP(KEY::A))
 	{
 		if (m_pAnim->GetDir() == 1)	m_pAnim->SetDir(-1);
-		m_pRb->SetVelocity(Vec2(-50.f, m_pRb->GetVelocity().y));
+		m_pRb->SetVelocity(Vec2(-300.f, m_pRb->GetVelocity().y));
 		m_pFSM->ChangeState(L"player_idle_to_run");
 	}
 	if (KEY_TAP(KEY::D))
 	{
 		if (m_pAnim->GetDir() == -1)	m_pAnim->SetDir(1);
-		m_pRb->SetVelocity(Vec2(50.f, m_pRb->GetVelocity().y));
+		m_pRb->SetVelocity(Vec2(300.f, m_pRb->GetVelocity().y));
 		m_pFSM->ChangeState(L"player_idle_to_run");
 	}
 
 	if (KEY_HOLD(KEY::A) && !(KEY_HOLD(KEY::D)))
 	{
 		if (m_pAnim->GetDir() == 1)	m_pAnim->SetDir(-1);
-		m_pRb->SetVelocity(Vec2(-200.f, m_pRb->GetVelocity().y));
+		m_pRb->SetVelocity(Vec2(-400.f, m_pRb->GetVelocity().y));
 		m_pFSM->ChangeState(L"player_idle_to_run");
 	}
 	if (KEY_HOLD(KEY::D) && !(KEY_HOLD(KEY::A)))
 	{
 		if (m_pAnim->GetDir() == -1)	m_pAnim->SetDir(1);
-		m_pRb->SetVelocity(Vec2(200.f, m_pRb->GetVelocity().y));
+		m_pRb->SetVelocity(Vec2(400.f, m_pRb->GetVelocity().y));
 		m_pFSM->ChangeState(L"player_idle_to_run");
 	}
 
