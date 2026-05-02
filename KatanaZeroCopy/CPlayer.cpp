@@ -41,7 +41,7 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 
 	AddComponent(new CPlayerController(this, COMP_TYPE::PLAYER_CONTROL, 200.f));
 	
-	AddComponent(new CCollider(this, Vec2(0.f, 0.f), Vec2(35.f, 35.f)));
+	AddComponent(new CCollider(this, Vec2(0.f, 0.f), Vec2(35.f, 40.f)));
 	
 
 	CAnimator* pAnimator = new CAnimator(this);

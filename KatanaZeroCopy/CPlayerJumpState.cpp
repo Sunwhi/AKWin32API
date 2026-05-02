@@ -29,7 +29,7 @@ void CPlayerJumpState::update()
 		if (KEY_HOLD(KEY::W))
 		{
 			m_fJumpAccTime += fDT;
-			if (m_fJumpAccTime < 0.1f)	m_pRb->AddVelocity(Vec2(0.f, -20.f));
+			if (m_fJumpAccTime < 0.1f)	m_pRb->AddVelocity(Vec2(0.f, -25.f));
 		}
 
 		// 공중에서 방향 전환. A,D 동시에 누르는 경우 고려

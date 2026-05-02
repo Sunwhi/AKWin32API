@@ -95,11 +95,11 @@ void CAnimation::render(HDC _dc)
 
 	// 3. AlphaBlend 단 한 줄로 모든 렌더링 끝!
 	// 임시 도화지 생성/파괴 로직이 사라져서 성능이 비약적으로 상승합니다.
-	iDestX = iDestX - sliceW / 2 - 5.f;
-	iDestY = iDestY - sliceH / 2 - 9.f;
+	iDestX = iDestX - sliceW / 2 - 10.f;
+	iDestY = iDestY - sliceH / 2 - 17.f;
 	AlphaBlend(_dc
 		, iDestX, iDestY
-		, sliceW * 2.25f, sliceH * 1.75f
+		, sliceW * 2.5f, sliceH * 2.f
 		, hSrcDC
 		, iSrcX, iSrcY
 		, sliceW, sliceH
