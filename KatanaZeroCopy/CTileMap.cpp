@@ -94,41 +94,14 @@ void CTileMap::render_tile(HDC _dc)
 	}
 }
 
-//////////
+//////////////////////////////////////////////////////
+// Save, Load Data
+//////////////////////////////////////////////////////
 
-
-void CTileMap::SaveOpen()
-{
-	wchar_t szName[256] = {};
-
-	OPENFILENAME ofn = {};
-
-	ofn.lStructSize = sizeof(OPENFILENAME);
-	ofn.hwndOwner = CCore::GetInstance()->GetMainHwnd();
-	ofn.lpstrFile = szName;
-	ofn.nMaxFile = sizeof(szName);
-	ofn.lpstrFilter = L"ALL\0*.*\0Tilemap\0*.tilemap\0";
-	ofn.nFilterIndex = 0;
-	ofn.lpstrFileTitle = nullptr;
-	ofn.nMaxFileTitle = 0;
-
-	wstring strTileFolder = CPathMgr::GetInstance()->GetContentPath();
-	strTileFolder += L"tilemap";
-
-	ofn.lpstrInitialDir = strTileFolder.c_str();
-	ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST;
-
-	// Modal
-	if (GetSaveFileName(&ofn))
-	{
-		SaveTileMap(szName);
-	}
-}
-
-void CTileMap::SaveTileMap(const wstring& _strPath)
+void CTileMap::SaveDate(FILE* _pFile)
 {
 	FILE* pFile = nullptr;
-
+	
 	_wfopen_s(&pFile, _strPath.c_str(), L"wb");
 	assert(pFile);
 
@@ -158,36 +131,7 @@ void CTileMap::SaveTileMap(const wstring& _strPath)
 	fclose(pFile);
 }
 
-void CTileMap::LoadOpen()
-{
-	wchar_t szName[256] = {};
-
-	OPENFILENAME ofn = {};
-
-	ofn.lStructSize = sizeof(OPENFILENAME);
-	ofn.hwndOwner = CCore::GetInstance()->GetMainHwnd();
-	ofn.lpstrFile = szName;
-	ofn.nMaxFile = sizeof(szName);
-	ofn.lpstrFilter = L"ALL\0*.*\0Tilemap\0*.tilemap\0";
-	ofn.nFilterIndex = 0;
-	ofn.lpstrFileTitle = nullptr;
-	ofn.nMaxFileTitle = 0;
-
-	wstring strTileFolder = CPathMgr::GetInstance()->GetContentPath();
-	strTileFolder += L"tilemap";
-
-	ofn.lpstrInitialDir = strTileFolder.c_str();
-	ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST;
-
-	// Modal
-	if (GetOpenFileName(&ofn))
-	{
-		//wstring strRelativePath = CPathMgr::GetInstance()->GetRelativePath(szName);
-		LoadTileMap(szName);
-	}
-}
-
-void CTileMap::LoadTileMap(const wstring& _strPath)
+void CTileMap::LoadData(FILE* _pFile)
 {
 	FILE* pFile = nullptr;
 

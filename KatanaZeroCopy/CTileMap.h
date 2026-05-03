@@ -67,10 +67,8 @@ public:
     void SetTileSize(int _iTs) { m_iTileSize = _iTs; }
 
 public:
-    void SaveOpen();
-    void SaveTileMap(const wstring& _strPath);
-    void LoadOpen();
-    void LoadTileMap(const wstring& _strPath);
+    virtual void SaveDate(FILE* _pFile);
+    virtual void LoadData(FILE* _pFile);
 
 public:
     CTileMap();

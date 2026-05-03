@@ -80,10 +80,15 @@ public:
 	virtual void DeleteObj();
 
 	virtual CObject* CloneObj() = 0;
+
 public:
 	virtual void OnCollision(CCollider* _pOther) {}
 	virtual void OnCollisionEnter(CCollider* _pOther) {}
 	virtual void OnCollisionExit(CCollider* _pOther) {}
+
+public:
+	virtual void SaveData(FILE* _pFile);
+	virtual void LoadData(FILE* _pFile);
 
 public:
 	CObject();
