@@ -11,7 +11,7 @@ private:
 	SCENE_TYPE		 m_eSceneType;						// scene 타입
 	wstring			 m_strName;							// Scene 이름
 
-public:
+public:		
 	const wstring& GetName()	{ return m_strName; }
 	void SetName(const wstring& _strName) { m_strName = _strName; }
 	
@@ -25,6 +25,10 @@ public:
 	virtual void Enter() = 0;	// 해당 씬에 진입시 호출
 	virtual void Exit() = 0;	// 해당 씬 나올 때 호출
 
+	// Scene에 포함된 object들을 순회하며 Save,Load한다.
+	virtual void SaveSceneData(const wstring& _strPath);
+	virtual void LoadSceneData(const wstring& _strPath);
+
 public:
 	void update_objects();
 	void finalupdate_objects();
@@ -37,6 +41,7 @@ public:
 
 public:
 	void AddObject(CObject* _pObj, GROUP_TYPE _eType);
+
 	const vector<CObject*>& GetGroupObject(GROUP_TYPE _eType)
 	{
 		return	m_arrObj[(UINT)_eType];
@@ -55,6 +60,7 @@ public:
 	bool LoadStoredObj();	// 이전 씬에서 가져올 obj들 load
 
 	SCENE_TYPE GetSceneType() { return m_eSceneType; }
+
 public:
 	CScene(SCENE_TYPE _eType);
 	virtual ~CScene();

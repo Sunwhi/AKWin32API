@@ -87,8 +87,8 @@ public:
 	virtual void OnCollisionExit(CCollider* _pOther) {}
 
 public:
-	virtual void SaveData(FILE* _pFile);
-	virtual void LoadData(FILE* _pFile);
+	virtual void SaveData(FILE* _pFile) {}
+	virtual void LoadData(FILE* _pFile) {}
 
 public:
 	CObject();

@@ -86,13 +86,11 @@ public:
     void LoadResTileSet();
     void LoadTex(const wstring& _strKey, wstring& _strRelativePath);
 
-    void SaveTileMap();
-    void SaveTMFileOpen();
-    void SaveTMData(const wstring& _strPath);
-
-    void LoadTileMap();
-    void LoadTMFileOpen();
-    void LoadTMData(const wstring& _strPath);
+    void SaveScene();
+    void SaveFileExOpen();
+    
+    void LoadScene();
+    void LoadFileExOpen();
 
 public:
     CScene_Tool();

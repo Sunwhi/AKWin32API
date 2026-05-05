@@ -6,6 +6,8 @@
 #include "CCore.h"
 #include "CPathMgr.h"
 #include "CKeyMgr.h"
+#include "CSceneMgr.h"
+#include "CScene.h"
 
 CTileMap::CTileMap()
 	: m_pOriginTex{}, m_vGridCount{}, m_iTileSize{}, m_vecTile{}
@@ -100,10 +102,9 @@ void CTileMap::render_tile(HDC _dc)
 
 void CTileMap::SaveDate(FILE* _pFile)
 {
-	FILE* pFile = nullptr;
-	
-	_wfopen_s(&pFile, _strPath.c_str(), L"wb");
-	assert(pFile);
+	// ObjectGroup
+	GROUP_TYPE eGroup = GetGroup();
+	fwrite(&eGroup, sizeof(GROUP_TYPE), 1, _pFile);
 
 	// m_pOriginTex
 	wstring strOrgKey = m_pOriginTex->GetKey();
@@ -112,47 +113,43 @@ void CTileMap::SaveDate(FILE* _pFile)
 	size_t iPathLen = strOrgRelativePath.length();
 
 	const wchar_t* szBuffer = strOrgKey.c_str();
-	fwrite(&iKeyLen, sizeof(size_t), 1, pFile);
-	fwrite(szBuffer, sizeof(wchar_t), iKeyLen, pFile);
+	fwrite(&iKeyLen, sizeof(size_t), 1, _pFile);
+	fwrite(szBuffer, sizeof(wchar_t), iKeyLen, _pFile);
 
 	szBuffer = strOrgRelativePath.c_str();
-	fwrite(&iPathLen, sizeof(size_t), 1, pFile);
-	fwrite(szBuffer, sizeof(wchar_t), iPathLen, pFile);
+	fwrite(&iPathLen, sizeof(size_t), 1, _pFile);
+	fwrite(szBuffer, sizeof(wchar_t), iPathLen, _pFile);
 
 	// m_vGridCount
-	fwrite(&m_vGridCount, sizeof(float), 2, pFile);
+	fwrite(&m_vGridCount, sizeof(float), 2, _pFile);
 
 	// m_iTileSize
-	fwrite(&m_iTileSize, sizeof(int), 1, pFile);
+	fwrite(&m_iTileSize, sizeof(int), 1, _pFile);
 
 	// m_vecTile
-	fwrite(&m_vecTile, sizeof(tTile), m_vecTile[0].size() + m_vecTile[1].size(), pFile);
+	fwrite(&m_vecTile, sizeof(tTile), m_vecTile[0].size() + m_vecTile[1].size(), _pFile);
 
-	fclose(pFile);
+	fclose(_pFile);
 }
 
 void CTileMap::LoadData(FILE* _pFile)
 {
-	FILE* pFile = nullptr;
-
-	_wfopen_s(&pFile, _strPath.c_str(), L"rb");
-	assert(pFile);
-
 	// m_pOriginTex
 	size_t iKeyLen = 0;
 	size_t iPathLen = 0;
 
 	// Key 불러오기
-	fread(&iKeyLen, sizeof(size_t), 1, pFile);
+	fread(&iKeyLen, sizeof(size_t), 1, _pFile);
 	wstring strKey;
 	strKey.resize(iKeyLen);
-	fread(&strKey[0], sizeof(wchar_t), iKeyLen, pFile);
+	fread(&strKey[0], sizeof(wchar_t), iKeyLen, _pFile);
 
 	// RelativePath 불러오기
-	fread(&iPathLen, sizeof(size_t), 1, pFile);
+	fread(&iPathLen, sizeof(size_t), 1, _pFile);
 	wstring strRelativePath;
 	strRelativePath.resize(iPathLen);
-	fread(&strRelativePath[0], sizeof(wchar_t), iPathLen, pFile);
+	fread(&strRelativePath[0], sizeof(wchar_t), iPathLen, _pFile);
+
 
 	// m_pOriginTex
 	CTexture* pTMOriginTex = CResMgr::GetInstance()->LoadTexture(strKey, strRelativePath, RGB(255, 255, 255));
@@ -160,12 +157,12 @@ void CTileMap::LoadData(FILE* _pFile)
 
 	// m_vGridCount
 	Vec2 vGridCount;
-	fread(&vGridCount, sizeof(float), 2, pFile);
+	fread(&vGridCount, sizeof(float), 2, _pFile);
 	SetGridCount(vGridCount);
 
 	// m_iTileSize
 	int iTileSize;
-	fread(&iTileSize, sizeof(int), 1, pFile);
+	fread(&iTileSize, sizeof(int), 1, _pFile);
 	SetTileSize(iTileSize);
 
 	// m_vecTile
@@ -176,10 +173,10 @@ void CTileMap::LoadData(FILE* _pFile)
 	pVecTile[0].resize(iVecSize);	// 사이즈만큼 메모리 공간을 잡아야함.
 	pVecTile[1].resize(iVecSize);	// 사이즈만큼 메모리 공간을 잡아야함.
 
-	fread(pVecTile[0].data(), sizeof(tTile), iVecSize, pFile);
-	fread(pVecTile[1].data(), sizeof(tTile), iVecSize, pFile);
+	fread(pVecTile[0].data(), sizeof(tTile), iVecSize, _pFile);
+	fread(pVecTile[1].data(), sizeof(tTile), iVecSize, _pFile);
 
-	fclose(pFile);
+	fclose(_pFile);
 }
 
 CObject* CTileMap::CloneObj()

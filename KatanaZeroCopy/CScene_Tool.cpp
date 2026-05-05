@@ -432,13 +432,13 @@ void CScene_Tool::EnterUISet()
 	CBtnUI* pBtnUI = new CBtnUI(false);
 	pBtnUI->SetPos(Vec2(20.f, 12.5f));
 	pBtnUI->SetScale(Vec2(70.f, 25.f));
-	pBtnUI->SetClickedCallBack(static_cast<SCENE_MEMFUNC>(&CScene_Tool::SaveTileMap), static_cast<CScene*>(this));
+	pBtnUI->SetClickedCallBack(static_cast<SCENE_MEMFUNC>(&CScene_Tool::SaveScene), static_cast<CScene*>(this));
 
 	// 버튼 2 (Load)
 	CBtnUI* pBtnUI2 = new CBtnUI(false);
 	pBtnUI2->SetPos(Vec2(110.f, 12.5f));
 	pBtnUI2->SetScale(Vec2(70.f, 25.f));
-	pBtnUI2->SetClickedCallBack(static_cast<SCENE_MEMFUNC>(&CScene_Tool::LoadTileMap), static_cast<CScene*>(this));
+	pBtnUI2->SetClickedCallBack(static_cast<SCENE_MEMFUNC>(&CScene_Tool::LoadScene), static_cast<CScene*>(this));
 
 
 	pPanelUI->AddChildUI(pBtnUI);
@@ -458,15 +458,16 @@ void CScene_Tool::EnterUISet()
 
 
 //////////////////////////////////////////////////////////
-// SAVE & LOAD TileMap
+// SAVE & LOAD Scene
 //////////////////////////////////////////////////////////
 
-void CScene_Tool::SaveTileMap()
+void CScene_Tool::SaveScene()
 {
-	if (m_pTileMap != nullptr)	SaveTMFileOpen();
+	SaveFileExOpen();
 }
 
-void CScene_Tool::SaveTMFileOpen()
+// 파일탐색기 오픈
+void CScene_Tool::SaveFileExOpen()
 {
 	wchar_t szName[256] = {};
 
@@ -476,7 +477,7 @@ void CScene_Tool::SaveTMFileOpen()
 	ofn.hwndOwner = CCore::GetInstance()->GetMainHwnd();
 	ofn.lpstrFile = szName;
 	ofn.nMaxFile = sizeof(szName);
-	ofn.lpstrFilter = L"ALL\0*.*\0Tilemap\0*.tilemap\0";
+	ofn.lpstrFilter = L"ALL\0*.*\Scene\0*.scene\0";
 	ofn.nFilterIndex = 0;
 	ofn.lpstrFileTitle = nullptr;
 	ofn.nMaxFileTitle = 0;
@@ -490,61 +491,23 @@ void CScene_Tool::SaveTMFileOpen()
 	// Modal
 	if (GetSaveFileName(&ofn))
 	{
-		SaveTMData(szName);
+		SaveSceneData(szName);
 	}
 }
 
-void CScene_Tool::SaveTMData(const wstring& _strPath)
-{
-	FILE* pFile = nullptr;
 
-	_wfopen_s(&pFile, _strPath.c_str(), L"wb");
-	assert(pFile);
-	
-	CTexture* pTMOriginTex = m_pTileMap->GetOriginTex();
-	// m_pOriginTex
-	wstring strOrgKey = pTMOriginTex->GetKey();
-	wstring strOrgRelativePath = pTMOriginTex->GetRelativePath();
-	size_t iKeyLen = strOrgKey.length();
-	size_t iPathLen = strOrgRelativePath.length();
-
-	fwrite(&iKeyLen, sizeof(size_t), 1, pFile);
-	fwrite(&strOrgKey[0], sizeof(wchar_t), iKeyLen, pFile);
-
-	fwrite(&iPathLen, sizeof(size_t), 1, pFile);
-	fwrite(&strOrgRelativePath[0], sizeof(wchar_t), iPathLen, pFile);
-
-	// m_vGridCount
-	Vec2 vGridCount = m_pTileMap->GetGridCount();
-	fwrite(&vGridCount, sizeof(float), 2, pFile);
-
-	// m_iTileSize
-	int iTileSize = m_pTileMap->GetTileSize();
-	fwrite(&iTileSize, sizeof(int), 1, pFile);
-
-	// m_vecTile
-	vector<tTile>* pVecTile = m_pTileMap->GetTMVecTile();
-	int iVecSize = (int)vGridCount.x * (int)vGridCount.y;
-	int isze = (int)pVecTile[0].size();
-	fwrite(pVecTile[0].data(), sizeof(tTile), iVecSize, pFile);
-	fwrite(pVecTile[1].data(), sizeof(tTile), iVecSize, pFile);
-
-
-	fclose(pFile);
-}
-
-void CScene_Tool::LoadTileMap()
+void CScene_Tool::LoadScene()
 {
 	// 이미 타일맵이 존재하면 삭제시키고 새로운 타일맵 할당
-	if (m_pTileMap != nullptr)
-	{
-		EvDeleteObject(m_pTileMap);
-	}
+	//if (m_pTileMap != nullptr)
+	//{
+	//	EvDeleteObject(m_pTileMap);
+	//}
 
-	LoadTMFileOpen();
+	LoadFileExOpen();
 }
 
-void CScene_Tool::LoadTMFileOpen()
+void CScene_Tool::LoadFileExOpen()
 {
 	wchar_t szName[256] = {};
 
@@ -554,7 +517,7 @@ void CScene_Tool::LoadTMFileOpen()
 	ofn.hwndOwner = CCore::GetInstance()->GetMainHwnd();
 	ofn.lpstrFile = szName;
 	ofn.nMaxFile = sizeof(szName);
-	ofn.lpstrFilter = L"ALL\0*.*\0Tilemap\0*.tilemap\0";
+	ofn.lpstrFilter = L"ALL\0*.*\Scene\0*.scene\0";
 	ofn.nFilterIndex = 0;
 	ofn.lpstrFileTitle = nullptr;
 	ofn.nMaxFileTitle = 0;
@@ -568,63 +531,12 @@ void CScene_Tool::LoadTMFileOpen()
 	// Modal
 	if (GetOpenFileName(&ofn))
 	{
-		m_pTileMap = new CTileMap;
-		EvCreateObject(m_pTileMap, GROUP_TYPE::TILEMAP);
-		LoadTMData(szName);
+		//m_pTileMap = new CTileMap;
+		//EvCreateObject(m_pTileMap, GROUP_TYPE::TILEMAP);
+
+		LoadSceneData(szName);
 	}
 }
-
-void CScene_Tool::LoadTMData(const wstring& _strPath)
-{
-	FILE* pFile = nullptr;
-
-	_wfopen_s(&pFile, _strPath.c_str(), L"rb");
-	assert(pFile);
-
-	// m_pOriginTex
-	size_t iKeyLen = 0;
-	size_t iPathLen = 0;
-
-	// Key 불러오기
-	fread(&iKeyLen, sizeof(size_t), 1, pFile);
-	wstring strKey;
-	strKey.resize(iKeyLen);
-	fread(&strKey[0], sizeof(wchar_t), iKeyLen, pFile);
-
-	// RelativePath 불러오기
-	fread(&iPathLen, sizeof(size_t), 1, pFile);
-	wstring strRelativePath;
-	strRelativePath.resize(iPathLen);
-	fread(&strRelativePath[0], sizeof(wchar_t), iPathLen, pFile);
-
-	// m_pOriginTex
-	CTexture* pTMOriginTex = CResMgr::GetInstance()->LoadTexture(strKey, strRelativePath, RGB(255, 255, 255));
-	m_pTileMap->SetOriginTex(pTMOriginTex);
-
-	// m_vGridCount
-	Vec2 vGridCount;
-	fread(&vGridCount, sizeof(float), 2, pFile);
-	m_pTileMap->SetGridCount(vGridCount);
-
-	// m_iTileSize
-	int iTileSize;
-	fread(&iTileSize, sizeof(int), 1, pFile);
-	m_pTileMap->SetTileSize(iTileSize);
-
-	// m_vecTile
-	vector<tTile>* pVecTile = m_pTileMap->GetTMVecTile();
-	size_t iVecSize = (size_t)vGridCount.x * (size_t)vGridCount.y;
-	pVecTile[0].clear();
-	pVecTile[1].clear();
-	pVecTile[0].resize(iVecSize);	// 사이즈만큼 메모리 공간을 잡아야함.
-	pVecTile[1].resize(iVecSize);	// 사이즈만큼 메모리 공간을 잡아야함.
-
-	fread(pVecTile[0].data(), sizeof(tTile), iVecSize, pFile);
-	fread(pVecTile[1].data(), sizeof(tTile), iVecSize, pFile);
-
-	fclose(pFile);
-}
-
 
 
 

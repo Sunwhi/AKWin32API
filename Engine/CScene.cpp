@@ -8,10 +8,17 @@
 #include "CPathMgr.h"
 #include "CCore.h"
 #include "CUI.h"
+#include "CTileMap.h"
 
 CScene::CScene(SCENE_TYPE _eType)
 	: m_eSceneType{ _eType }
 {
+
+	vector<CObject*>::iterator iter = m_arrObj->begin();
+	for (; iter != m_arrObj->end(); iter++)
+	{
+		CObject* pObj = *iter;
+	}
 }
 
 CScene::~CScene()
@@ -147,6 +154,7 @@ bool CScene::LoadStoredObj()
 	return bReturn;
 }
 
+
 void CScene::update_objects()
 {
 	for (UINT i = 0; i < (UINT)GROUP_TYPE::END; i++)
@@ -209,4 +217,71 @@ void CScene::render_ui(HDC _dc)
 	{
 		m_vecUI[i]->render(_dc);
 	}
+}
+
+//////////////////////////////////
+// Object의 data를 save,load
+//////////////////////////////////
+void CScene::SaveSceneData(const wstring& _strPath)
+{
+	FILE* pFile = nullptr;
+	_wfopen_s(&pFile, _strPath.c_str(), L"wb");
+	assert(pFile);
+
+	// TODO : Tag를 file에 써야함
+	for (UINT i = 0; i < (UINT)GROUP_TYPE::END; i++)
+	{
+		vector<CObject*>::iterator iter = m_arrObj[i].begin();
+		for (; iter != m_arrObj[i].end(); iter++)
+		{
+			CObject* pObj = *iter;
+
+			GROUP_TYPE eGroup = pObj->GetGroup();
+			fwrite(&eGroup, sizeof(GROUP_TYPE), 1, pFile);
+
+			pObj->SaveData(pFile);
+		}
+	}
+
+	fclose(pFile);
+}
+
+void CScene::LoadSceneData(const wstring& _strPath)
+{
+	FILE* pFile = nullptr;
+	_wfopen_s(&pFile, _strPath.c_str(), L"rb");
+	assert(pFile);
+
+	while (true)
+	{
+		GROUP_TYPE eGroup;
+		fread(&eGroup, sizeof(GROUP_TYPE), 1, pFile);
+
+		CObject* pObj;
+
+		switch (eGroup)
+		{
+		case GROUP_TYPE::TILEMAP:
+			pObj = new CTileMap();
+			break;
+		case GROUP_TYPE::GROUND:
+			break;
+		case GROUP_TYPE::MONSTER:
+			break;
+		case GROUP_TYPE::EFFECT:
+			break;
+		case GROUP_TYPE::PLAYER:
+			break;
+		case GROUP_TYPE::SPAWNER:
+			break;
+		case GROUP_TYPE::END:
+			break;
+		default:
+			break;
+		}
+
+		pObj->LoadData(pFile);
+	}
+
+	fclose(pFile);
 }
