@@ -6,7 +6,7 @@
 #include "CCamera.h"
 
 CTexComponent::CTexComponent(CObject* _pOwner, const wstring& _strKey, const wstring& _strRelativePath, COLORREF _tTransparentRGB)
-	: CRenderComponent(_pOwner), m_tTransperantRGB{ _tTransparentRGB }
+	: CRenderComponent(_pOwner)
 {
 	m_pTex = CResMgr::GetInstance()->LoadTexture(_strKey, _strRelativePath, _tTransparentRGB);
 }
@@ -25,20 +25,13 @@ void CTexComponent::render(HDC _dc)
 
 	Vec2 vRenderPos = CCamera::GetInstance()->GetRenderPos(vPos);
 
-	/*TransparentBlt(_dc
-		, (int)(vRenderPos.x - (float)iWidth / 2), (int)(vRenderPos.y - (float)iHeight / 2)
-		, iWidth, iHeight
-		, m_pTex->GetDC()
-		, 0, 0
-		, iWidth, iHeight
-		, m_tTransperantRGB);*/
-
 	BLENDFUNCTION bf = {};
 
 	bf.BlendOp = AC_SRC_OVER;
 	bf.BlendFlags = 0;
 	bf.AlphaFormat = AC_SRC_ALPHA;
 	bf.SourceConstantAlpha = 255;
+
 	if (m_pOwner->GetName() == L"Player")
 	{
 		bf.SourceConstantAlpha = 127;
@@ -57,4 +50,13 @@ void CTexComponent::render(HDC _dc)
 CComponent* CTexComponent::Clone()
 {
 	return new CTexComponent(*this);
+}
+
+void CTexComponent::SaveComponent(FILE* _pFile)
+{
+	
+}
+
+void CTexComponent::LoadComponent(FILE* _pFile)
+{
 }

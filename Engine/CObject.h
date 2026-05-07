@@ -2,6 +2,7 @@
 
 #include "CCamera.h"
 
+class CScript;
 class CComponent;
 class CCollider;
 class CObject
@@ -45,6 +46,20 @@ public:
 		const vector<CComponent*>& vecComp = m_arrComp[(UINT)_eType];
 		return vecComp[_iIdx];
 	}
+
+	CComponent* GetScript(SCRIPT_TYPE _eType)
+	{
+		const vector<CComponent*>& vecScript = m_arrComp[(UINT)COMP_TYPE::SCRIPT];
+		for (size_t i = 0; i < vecScript.size(); i++)
+		{
+			CComponent* pComp = vecScript[i];
+			CScript* pScript = (CScript*)pComp;
+
+			if (pScript->GetScriptType() == _eType) return pScript;
+		}
+		assert(nullptr);
+		return nullptr;
+	}
 	vector<CComponent*>& GetComponentVec(COMP_TYPE _eType) { return m_arrComp[(UINT)_eType]; }
 
 public:
@@ -79,7 +94,7 @@ public:
 
 	virtual void DeleteObj();
 
-	virtual CObject* CloneObj() = 0;
+	virtual CObject* CloneObj() {};
 
 public:
 	virtual void OnCollision(CCollider* _pOther) {}
@@ -87,8 +102,8 @@ public:
 	virtual void OnCollisionExit(CCollider* _pOther) {}
 
 public:
-	virtual void SaveData(FILE* _pFile) {}
-	virtual void LoadData(FILE* _pFile) {}
+	virtual void SaveData(FILE* _pFile);
+	virtual void LoadData(FILE* _pFile);
 
 public:
 	CObject();

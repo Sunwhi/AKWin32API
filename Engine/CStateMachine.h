@@ -14,6 +14,9 @@ public:
 	void update();
 	virtual CComponent* Clone() override;
 
+	virtual void SaveComponent(FILE* _pFile) override;
+	virtual void LoadComponent(FILE* _pFile) override;
+
 public:
 	void AddState(CState* _pState);
 	CState* GetState(const wstring& _eState);
@@ -24,7 +27,7 @@ public:
 	void ChangeState(const wstring& _eState);
 
 public:
-	CStateMachine(CObject* _pOwner);
+	CStateMachine();
 	CStateMachine(const CStateMachine& _origin);
 	~CStateMachine();
 };

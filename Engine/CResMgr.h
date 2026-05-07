@@ -10,6 +10,7 @@ class CResMgr
 private:
 	map<wstring, CRes*>		m_mapTex;
 	map<wstring, CSound*>	m_mapSound;
+	map<wstring, CRes*>		m_mapPrefab;
 
 public:
 	CTexture* LoadTexture(const wstring& _strKey, const wstring& _strRelativePath, COLORREF _tTransparentRGB);

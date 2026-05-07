@@ -1,4 +1,13 @@
 
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CMissileMgr.cpp"
+
+
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\COutOfBound.cpp"
+
+
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CPanelUI.cpp"
+
+
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CRigidBody.cpp"
 
 
@@ -24,10 +33,4 @@
 
 
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CScene.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CSceneMgr.cpp"
-
-
-#include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CStatComponent.cpp"
 

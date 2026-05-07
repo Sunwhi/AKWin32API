@@ -48,9 +48,6 @@
     <Filter Include="KatanaZero\02.Component\State\PlayerState">
       <UniqueIdentifier>{060edef9-e1f4-475e-b66b-fae6ae09783a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KatanaZero\02.Component\Controller">
-      <UniqueIdentifier>{468d029b-f813-4b04-80ad-d7c2a3ffb940}</UniqueIdentifier>
-    </Filter>
     <Filter Include="KatanaZero\02.Component\State\MonsterState">
       <UniqueIdentifier>{a512ef2d-9d8e-442b-bc97-aa78b397a6d0}</UniqueIdentifier>
     </Filter>
@@ -68,9 +65,6 @@
     </Filter>
     <Filter Include="KatanaZero\02.Component\Monster">
       <UniqueIdentifier>{db73a881-4621-4234-a554-53155509a3fd}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="KatanaZero\02.Component\Monster\Spawn">
-      <UniqueIdentifier>{7f75f576-ecf1-494b-9b65-95c4cf6eb277}</UniqueIdentifier>
     </Filter>
     <Filter Include="KatanaZero\01.Object\Effect">
       <UniqueIdentifier>{5236d46d-cbe1-42c9-94eb-38cbd0e9e9fd}</UniqueIdentifier>
@@ -98,6 +92,12 @@
     </Filter>
     <Filter Include="KatanaZero\02.Component\State\PlayerState\Movement\Roll">
       <UniqueIdentifier>{61412f63-5493-4d65-a37f-397f51938e9c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KatanaZero\02.Component\Script">
+      <UniqueIdentifier>{7027b694-1dce-42d2-9293-b0251dc77429}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="KatanaZero\02.Component\ClientFactory">
+      <UniqueIdentifier>{086796d9-e30a-46fa-a146-6bb052d8e129}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -143,9 +143,6 @@
     <ClInclude Include="CPlayerRunState.h">
       <Filter>KatanaZero\02.Component\State\PlayerState\Movement\Run</Filter>
     </ClInclude>
-    <ClInclude Include="CPlayerController.h">
-      <Filter>KatanaZero\02.Component\Controller</Filter>
-    </ClInclude>
     <ClInclude Include="CMonIdleState.h">
       <Filter>KatanaZero\02.Component\State\MonsterState\Idle</Filter>
     </ClInclude>
@@ -157,9 +154,6 @@
     </ClInclude>
     <ClInclude Include="CMonsterFactory.h">
       <Filter>KatanaZero\01.Object\MonsterFactory</Filter>
-    </ClInclude>
-    <ClInclude Include="CSpawnComponent.h">
-      <Filter>KatanaZero\02.Component\Monster\Spawn</Filter>
     </ClInclude>
     <ClInclude Include="CEffect.h">
       <Filter>KatanaZero\01.Object\Effect</Filter>
@@ -175,6 +169,12 @@
     </ClInclude>
     <ClInclude Include="CPlayerRollState.h">
       <Filter>KatanaZero\02.Component\State\PlayerState\Movement\Roll</Filter>
+    </ClInclude>
+    <ClInclude Include="CPlayerController.h">
+      <Filter>KatanaZero\02.Component\Script</Filter>
+    </ClInclude>
+    <ClInclude Include="CClientFactory.h">
+      <Filter>KatanaZero\02.Component\ClientFactory</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -211,9 +211,6 @@
     <ClCompile Include="CPlayerJumpState.cpp">
       <Filter>KatanaZero\02.Component\State\PlayerState\Movement\Jump</Filter>
     </ClCompile>
-    <ClCompile Include="CPlayerController.cpp">
-      <Filter>KatanaZero\02.Component\Controller</Filter>
-    </ClCompile>
     <ClCompile Include="CMonIdleState.cpp">
       <Filter>KatanaZero\02.Component\State\MonsterState\Idle</Filter>
     </ClCompile>
@@ -225,9 +222,6 @@
     </ClCompile>
     <ClCompile Include="CMonsterFactory.cpp">
       <Filter>KatanaZero\01.Object\MonsterFactory</Filter>
-    </ClCompile>
-    <ClCompile Include="CSpawnComponent.cpp">
-      <Filter>KatanaZero\02.Component\Monster\Spawn</Filter>
     </ClCompile>
     <ClCompile Include="CEffect.cpp">
       <Filter>KatanaZero\01.Object\Effect</Filter>
@@ -243,6 +237,12 @@
     </ClCompile>
     <ClCompile Include="CPlayerRollState.cpp">
       <Filter>KatanaZero\02.Component\State\PlayerState\Movement\Roll</Filter>
+    </ClCompile>
+    <ClCompile Include="CPlayerController.cpp">
+      <Filter>KatanaZero\02.Component\Script</Filter>
+    </ClCompile>
+    <ClCompile Include="CClientFactory.cpp">
+      <Filter>KatanaZero\02.Component\ClientFactory</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

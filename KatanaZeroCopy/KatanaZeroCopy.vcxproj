@@ -159,7 +159,7 @@
     <ClInclude Include="CScene_Stage1.h" />
     <ClInclude Include="CScene_Start.h" />
     <ClInclude Include="CScene_Tool.h" />
-    <ClInclude Include="CSpawnComponent.h" />
+    <ClInclude Include="CClientFactory.h" />
     <ClInclude Include="CTileMap.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="KatanaZeroCopy.h" />
@@ -186,7 +186,7 @@
     <ClCompile Include="CScene_Stage1.cpp" />
     <ClCompile Include="CScene_Start.cpp" />
     <ClCompile Include="CScene_Tool.cpp" />
-    <ClCompile Include="CSpawnComponent.cpp" />
+    <ClCompile Include="CClientFactory.cpp" />
     <ClCompile Include="CTileMap.cpp" />
     <ClCompile Include="KatanaZeroCopy.cpp" />
     <ClCompile Include="pch.cpp">

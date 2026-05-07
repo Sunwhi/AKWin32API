@@ -161,11 +161,16 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="CEngineFactory.h" />
     <ClInclude Include="CGravity.h" />
     <ClInclude Include="CGround.h" />
     <ClInclude Include="CPalleteUI.h" />
+    <ClInclude Include="CPrefab.h" />
+    <ClInclude Include="CPrefabMgr.h" />
+    <ClInclude Include="CScript.h" />
     <ClInclude Include="CSound.h" />
     <ClInclude Include="CSoundMgr.h" />
+    <ClInclude Include="CSpawnComponent.h" />
     <ClInclude Include="CStateMachine.h" />
     <ClInclude Include="CAnimation.h" />
     <ClInclude Include="CAnimator.h" />
@@ -209,11 +214,16 @@
     <ClInclude Include="CUIMgr.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="CEngineFactory.cpp" />
     <ClCompile Include="CGravity.cpp" />
     <ClCompile Include="CGround.cpp" />
     <ClCompile Include="CPalleteUI.cpp" />
+    <ClCompile Include="CPrefab.cpp" />
+    <ClCompile Include="CPrefabMgr.cpp" />
+    <ClCompile Include="CScript.cpp" />
     <ClCompile Include="CSound.cpp" />
     <ClCompile Include="CSoundMgr.cpp" />
+    <ClCompile Include="CSpawnComponent.cpp" />
     <ClCompile Include="CStateMachine.cpp" />
     <ClCompile Include="CAnimation.cpp" />
     <ClCompile Include="CAnimator.cpp" />

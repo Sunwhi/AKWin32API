@@ -99,7 +99,7 @@ CPlayer::CPlayer(Vec2 _vPos, Vec2 _vScale)
 	AddComponent(pGrav);
 
 
-	CStateMachine* pFSM = new CStateMachine(this);
+	CStateMachine* pFSM = new CStateMachine();
 	pFSM->AddState(new CPlayerIdleState);
 	pFSM->AddState(new CPlayerRunState);
 	pFSM->AddState(new CPlayerJumpState);

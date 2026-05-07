@@ -483,7 +483,7 @@ void CScene_Tool::SaveFileExOpen()
 	ofn.nMaxFileTitle = 0;
 
 	wstring strTileFolder = CPathMgr::GetInstance()->GetContentPath();
-	strTileFolder += L"tilemap";
+	strTileFolder += L"scene";
 
 	ofn.lpstrInitialDir = strTileFolder.c_str();
 	ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST;
@@ -523,7 +523,7 @@ void CScene_Tool::LoadFileExOpen()
 	ofn.nMaxFileTitle = 0;
 
 	wstring strTileFolder = CPathMgr::GetInstance()->GetContentPath();
-	strTileFolder += L"tilemap";
+	strTileFolder += L"scene";
 
 	ofn.lpstrInitialDir = strTileFolder.c_str();
 	ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST;

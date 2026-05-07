@@ -2,7 +2,7 @@
 #include "CState.h"
 
 CState::CState(const wstring& _strState)
-	: m_strState{ _strState }, m_pFSM{ nullptr }
+	: m_strStateName{ _strState }, m_pFSM{ nullptr }
 {
 }
 

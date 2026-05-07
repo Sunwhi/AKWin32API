@@ -33,56 +33,6 @@ void CPlayerRunState::update()
 	// ¶¥¿¡ ÀÖÀ» ¶§
 	if (m_pGravity->GetGround())
 	{
-		/*
-		if (KEY_HOLD(KEY::A))
-		{
-			if (KEY_NONE(KEY::D))
-			{
-				if (m_pAnim->GetDir() == 1)	m_pAnim->SetDir(-1);
-
-				//m_pRb->AddForce(Vec2(-500.f, 0.f));
-				m_pRb->SetVelocity(Vec2(-150.f, 0.f));
-			}
-
-			if (KEY_HOLD(KEY::D))	 m_pFSM->ChangeState(L"player_run_to_idle");
-			if (KEY_TAP(KEY::D))	m_pFSM->ChangeState(L"player_run_to_idle");
-
-			if (KEY_HOLD(KEY::S))	 m_pFSM->ChangeState(L"player_roll");
-		}
-		if (KEY_HOLD(KEY::D))
-		{
-			if (KEY_NONE(KEY::A))
-			{
-				if (m_pAnim->GetDir() == -1)	m_pAnim->SetDir(1);
-
-				//m_pRb->AddForce(Vec2(500.f, 0.f));
-				m_pRb->SetVelocity(Vec2(150.f, 0.f));
-			}
-
-			if (KEY_HOLD(KEY::A))	m_pFSM->ChangeState(L"player_run_to_idle");
-			if (KEY_TAP(KEY::A))	m_pFSM->ChangeState(L"player_run_to_idle");
-
-			if (KEY_HOLD(KEY::S))	m_pFSM->ChangeState(L"player_roll");
-		}
-
-		
-		// ¸ØÃèÀ»¶§ »ìÂ¦¸¸ ¹Ì²ô·¯Áö°Ô
-		if (KEY_AWAY(KEY::A) && KEY_NONE(KEY::D))
-		{
-			m_pRb->SetVelocity(Vec2(0.f, m_pRb->GetVelocity().y));
-			m_pFSM->ChangeState(L"player_run_to_idle");
-		}
-		if (KEY_AWAY(KEY::D) && KEY_NONE(KEY::A))
-		{
-			m_pRb->SetVelocity(Vec2(0.f, m_pRb->GetVelocity().y));
-			m_pFSM->ChangeState(L"player_run_to_idle");
-		}
-
-
-		if (KEY_NONE(KEY::A) && KEY_NONE(KEY::D))
-		{
-			m_pFSM->ChangeState(L"player_run_to_idle");
-		}*/
 		// w ´©¸£¸é ¹«Á¶°Ç jump state
 		if (KEY_TAP(KEY::W))
 		{

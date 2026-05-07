@@ -22,10 +22,14 @@ public:
 	COMP_TYPE GetType() { return m_eCompType; }
 
 public:
+	virtual void SaveComponent(FILE* _pFile) = 0;
+	virtual void LoadComponent(FILE* _pFile) = 0;
+
+public:
 	virtual CComponent* Clone() = 0;
 
 public:
-	CComponent(CObject* _pOwner, COMP_TYPE _eType);
+	CComponent();
 	virtual ~CComponent() {}
 };
 

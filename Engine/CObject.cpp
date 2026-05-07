@@ -63,6 +63,7 @@ CObject::~CObject()
 
 void CObject::AddComponent(CComponent* _pComponent)
 {
+	_pComponent->SetOwner(this);
 	m_arrComp[(UINT)_pComponent->GetType()].push_back(_pComponent);
 }
 
@@ -116,5 +117,71 @@ void CObject::OnSceneEnter()
 		{
 			vecComp[j]->OnSceneEnter();
 		}
+	}
+}
+
+void CObject::SaveData(FILE* _pFile)
+{
+	///////////////////////
+	// Object 저장
+	///////////////////////
+	fwrite(&m_vPos, sizeof(Vec2), 1, _pFile);
+	fwrite(&m_vScale, sizeof(Vec2), 1, _pFile);
+	fwrite(&m_bPersistent, sizeof(bool), 1, _pFile);
+	fwrite(&m_eGroup, sizeof(GROUP_TYPE), 1, _pFile);
+	size_t iLen = m_strName.length();
+	fwrite(&iLen, sizeof(size_t), 1, _pFile);
+	fwrite(m_strName.c_str(), sizeof(wchar_t), iLen, _pFile);
+
+	///////////////////////
+	// Component 저장
+	///////////////////////
+	UINT iCompNum = 0;
+	for (size_t i = 0; i < (UINT)COMP_TYPE::END; i++)
+	{
+		iCompNum += m_arrComp[i].size();
+	}
+	fwrite(&iCompNum, sizeof(UINT), 1, _pFile);
+
+	for (UINT i = 0; i < (UINT)COMP_TYPE::END; i++)
+	{
+		vector<CComponent*>& vecComp = m_arrComp[i];
+		for (size_t j = 0; j < vecComp.size(); j++)
+		{
+			CComponent* pComp = vecComp[j];
+			COMP_TYPE eType = pComp->GetType();
+
+			// Comp Type먼저 저장
+			fwrite(&eType, sizeof(COMP_TYPE), 1, _pFile);
+
+			pComp->SaveComponent(_pFile);
+		}
+	}
+}
+
+void CObject::LoadData(FILE* _pFile)
+{
+	// Object 로드
+	fread(&m_vPos, sizeof(Vec2), 1, _pFile);
+	fread(&m_vScale, sizeof(Vec2), 1, _pFile);
+	fread(&m_bPersistent, sizeof(bool), 1, _pFile);
+	fread(&m_eGroup, sizeof(GROUP_TYPE), 1, _pFile);
+
+	m_bIsAlive = true;
+
+	size_t iLen = 0;
+	fread(&iLen, sizeof(size_t), 1, _pFile);
+	wchar_t szName[256];
+	fread(szName, sizeof(wchar_t), iLen, _pFile);
+	m_strName = szName;
+
+
+	// Component 로드
+	UINT iCompNum = 0;
+	fread(&iCompNum, sizeof(UINT), 1, _pFile);
+
+	for (UINT i = 0; i < iCompNum; i++)
+	{
+		fread(&, sizeof(COMP_TYPE), 1, _pFile);
 	}
 }

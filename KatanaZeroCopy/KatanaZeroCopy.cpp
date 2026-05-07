@@ -10,6 +10,8 @@
 #include "CScene_Tool.h"
 #include "CSceneMgr.h"
 #include "CScene_Stage1.h"
+#include "CEngineFactory.h"
+#include "CClientFactory.h"
 
 #define MAX_LOADSTRING 100
 
@@ -70,7 +72,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, // 실행된 프로세스의 시
         return FALSE;
     }
 
-
+    
 
     // Scene 등록 및 시작
     //CSceneMgr::GetInstance()->RegisterScene(SCENE_TYPE::START, new CScene_Start);
@@ -83,7 +85,12 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, // 실행된 프로세스의 시
 
     pToolScene->Enter();
 
-
+    
+    // Factory 초기화
+    // ScriptFactory를 CCompFactory에 등록(client를 engine에 등록)
+    CClientFactory::Init();
+    CEngineFactory::InitScript(&CClientFactory::CreateScript);
+    CEngineFactory::InitScript(&CClientFactory::CreateState);
 
 
     // 기본 메시지 루프입니다:

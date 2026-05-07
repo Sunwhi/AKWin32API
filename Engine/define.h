@@ -95,7 +95,6 @@ enum class EVENT_TYPE
 
 enum class COMP_TYPE
 {
-	PLAYER_CONTROL,
 	FSM,
 	SPAWN,
 	SHOOT,
@@ -106,5 +105,11 @@ enum class COMP_TYPE
 	RIGIDBODY,
 	RENDER,
 	COLLIDER,
+	SCRIPT,
 	END,
+};
+
+enum class SCRIPT_TYPE
+{
+	PLAYER_CONTROLLER
 };

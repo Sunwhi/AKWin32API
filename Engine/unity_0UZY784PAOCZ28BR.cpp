@@ -1,4 +1,10 @@
 
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CSceneMgr.cpp"
+
+
+#include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CStatComponent.cpp"
+
+
 #include "C:\Users\Sunwhi\source\repos\AKWin32API\Engine\CState.cpp"
 
 
