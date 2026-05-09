@@ -6,7 +6,7 @@
 #include "CKeyMgr.h"
 #include "CGravity.h"
 #include "CRigidBody.h"
-#include "CPlayerController.h"
+#include "CPlayerScript.h"
 #include "CPlayerState.h"
 #include "CAnimation.h"
 #include "CEffect.h"

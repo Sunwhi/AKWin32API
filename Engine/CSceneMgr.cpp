@@ -30,10 +30,10 @@ void CSceneMgr::render(HDC _dc)
 	m_pCurScene->render(_dc);
 }
 
-CPlayer* CSceneMgr::GetCurPlayer()
+CObject* CSceneMgr::GetCurPlayer()
 {
 	const vector<CObject*>& vecPlayer = CSceneMgr::GetInstance()->GetCurScene()->GetGroupObject(GROUP_TYPE::PLAYER);
-	CPlayer* pPlayer = (CPlayer*)vecPlayer[0];
+	CObject* pPlayer = vecPlayer[0];
 	return pPlayer;
 }
 

@@ -2,7 +2,7 @@
 #include "CComponent.h"
 #include "CScript.h"
 class CObject;
-class CPlayerController :
+class CPlayerScript :
 	public CScript
 {
 private:
@@ -19,12 +19,13 @@ public:
 public:
 	void update_skill();
 	void update_KeyPressed();
+	void update_tile_collide();
 
 public:
 	bool IsAnyKeyPressed() { return m_bKeyPressed; }
 
 public:
-	CPlayerController();
-	~CPlayerController();
+	CPlayerScript();
+	~CPlayerScript();
 };
 

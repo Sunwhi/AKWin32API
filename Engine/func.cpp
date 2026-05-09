@@ -45,15 +45,15 @@ void EvDeleteUI(CUI* _pUI)
 	CEventMgr::GetInstance()->AddEvent(tEve);
 }
 
-void EvReturnMissile(CMissile* _pObj)
-{
-	tEvent tEve =
-	{
-		EVENT_TYPE::RETURN_POOL,
-		(DWORD_PTR)_pObj
-	};
-	CEventMgr::GetInstance()->AddEvent(tEve);
-}
+//void EvReturnMissile(CMissile* _pObj)
+//{
+//	tEvent tEve =
+//	{
+//		EVENT_TYPE::RETURN_POOL,
+//		(DWORD_PTR)_pObj
+//	};
+//	CEventMgr::GetInstance()->AddEvent(tEve);
+//}
 
 void EvChangeScene(SCENE_TYPE _eNext)
 {

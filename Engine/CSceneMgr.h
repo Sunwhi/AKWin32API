@@ -2,7 +2,6 @@
 
 class CScene;
 class CObject;
-class CPlayer;
 class CSceneMgr
 {
 	SINGLE(CSceneMgr);
@@ -22,7 +21,7 @@ public:
 	CScene* GetCurScene() { assert(m_pCurScene); return m_pCurScene; }
 	void SetCurScene(CScene* _pScene) { m_pCurScene = _pScene; }
 
-	CPlayer* GetCurPlayer();
+	CObject* GetCurPlayer();
 
 	vector<CObject*>& GetVecLoadObjects() { return m_vecLoadObjects; }
 	void PushLoadObject(CObject* _pObj) { m_vecLoadObjects.push_back(_pObj); }

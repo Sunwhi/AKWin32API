@@ -10,7 +10,7 @@ protected:
 public:
 	virtual void update() = 0;
 	virtual void Enter() = 0;
-	virtual void Exit();
+	virtual void Exit() {};
 
 public:
 	virtual CState* Clone() = 0;

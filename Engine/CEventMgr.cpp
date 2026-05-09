@@ -3,8 +3,6 @@
 #include "CSceneMgr.h"
 #include "CScene.h"
 #include "CObject.h"
-#include "CMissileMgr.h"
-#include "CMissile.h"
 #include "CUIMgr.h"
 #include "CState.h"
 #include "CStateMachine.h"
@@ -42,12 +40,12 @@ void CEventMgr::update()
 	// =================================
 	// Pool로 반환할 Object들을 반환한다.
 	// =================================
-	for (size_t i = 0; i < m_vecPool.size(); i++)
-	{
-		pCurScene->ClearDeadObj();
-		CMissileMgr::GetInstance()->ReturnMissile(m_vecPool[i]->GetID());
-	}
-	m_vecPool.clear();
+	//for (size_t i = 0; i < m_vecPool.size(); i++)
+	//{
+	//	pCurScene->ClearDeadObj();
+	//	//CMissileMgr::GetInstance()->ReturnMissile(m_vecPool[i]->GetID());
+	//}
+	//m_vecPool.clear();
 
 
 
@@ -110,9 +108,9 @@ void CEventMgr::Execute(const tEvent& _eve)
 	case EVENT_TYPE::RETURN_POOL:
 	{
 		// lParam : Object Address
-		CMissile* pObj = (CMissile*)_eve.lParam;
-		static_cast<CObject*>(pObj)->SetDead();
-		m_vecPool.push_back(pObj); 
+		//CMissile* pObj = (CMissile*)_eve.lParam;
+		//static_cast<CObject*>(pObj)->SetDead();
+		//m_vecPool.push_back(pObj); 
 	}
 		break;
 

@@ -4,6 +4,7 @@
 #include "CTimeMgr.h"
 #include "CComponent.h"
 #include "CUI.h"
+#include "CEngineFactory.h"
 
 CObject::CObject()
 	: m_vPos{}, m_vScale{}, m_arrComp{},
@@ -63,7 +64,9 @@ CObject::~CObject()
 
 void CObject::AddComponent(CComponent* _pComponent)
 {
+	// 주인 바꾸기!!
 	_pComponent->SetOwner(this);
+
 	m_arrComp[(UINT)_pComponent->GetType()].push_back(_pComponent);
 }
 
@@ -125,6 +128,7 @@ void CObject::SaveData(FILE* _pFile)
 	///////////////////////
 	// Object 저장
 	///////////////////////
+
 	fwrite(&m_vPos, sizeof(Vec2), 1, _pFile);
 	fwrite(&m_vScale, sizeof(Vec2), 1, _pFile);
 	fwrite(&m_bPersistent, sizeof(bool), 1, _pFile);
@@ -133,9 +137,11 @@ void CObject::SaveData(FILE* _pFile)
 	fwrite(&iLen, sizeof(size_t), 1, _pFile);
 	fwrite(m_strName.c_str(), sizeof(wchar_t), iLen, _pFile);
 
+
 	///////////////////////
 	// Component 저장
 	///////////////////////
+
 	UINT iCompNum = 0;
 	for (size_t i = 0; i < (UINT)COMP_TYPE::END; i++)
 	{
@@ -154,6 +160,14 @@ void CObject::SaveData(FILE* _pFile)
 			// Comp Type먼저 저장
 			fwrite(&eType, sizeof(COMP_TYPE), 1, _pFile);
 
+			if (eType == COMP_TYPE::SCRIPT)
+			{
+				CScript* pScript = (CScript*)pComp;
+				SCRIPT_TYPE eScriptType = pScript->GetScriptType();
+
+				fwrite(&eScriptType, sizeof(SCRIPT_TYPE), 1, _pFile);
+			}
+
 			pComp->SaveComponent(_pFile);
 		}
 	}
@@ -161,7 +175,10 @@ void CObject::SaveData(FILE* _pFile)
 
 void CObject::LoadData(FILE* _pFile)
 {
+	/////////////////
 	// Object 로드
+	/////////////////
+
 	fread(&m_vPos, sizeof(Vec2), 1, _pFile);
 	fread(&m_vScale, sizeof(Vec2), 1, _pFile);
 	fread(&m_bPersistent, sizeof(bool), 1, _pFile);
@@ -173,15 +190,64 @@ void CObject::LoadData(FILE* _pFile)
 	fread(&iLen, sizeof(size_t), 1, _pFile);
 	wchar_t szName[256];
 	fread(szName, sizeof(wchar_t), iLen, _pFile);
+	szName[iLen] = L'\0';
 	m_strName = szName;
 
 
+
+	///////////////////
 	// Component 로드
+	///////////////////
+
 	UINT iCompNum = 0;
 	fread(&iCompNum, sizeof(UINT), 1, _pFile);
 
 	for (UINT i = 0; i < iCompNum; i++)
 	{
-		fread(&, sizeof(COMP_TYPE), 1, _pFile);
+		COMP_TYPE eType = COMP_TYPE::END;
+		fread(&eType, sizeof(COMP_TYPE), 1, _pFile);
+
+		CComponent* pComp = nullptr;
+		if (eType == COMP_TYPE::SCRIPT)
+		{
+			SCRIPT_TYPE eScriptType = SCRIPT_TYPE::END;
+			fread(&eScriptType, sizeof(SCRIPT_TYPE), 1, _pFile);
+
+			pComp = CEngineFactory::CreateScript(eScriptType);
+		}
+		else
+		{
+			pComp = CEngineFactory::CreateComponent(eType);
+		}
+
+		if (pComp != nullptr)
+		{
+			pComp->LoadComponent(_pFile);
+			AddComponent(pComp);
+		}
 	}
+}
+
+CObject* CObject::CloneObj()
+{
+	CObject* pNewObj = new CObject();
+	pNewObj->m_vPos = m_vPos;
+	pNewObj->m_vScale = m_vScale;
+	pNewObj->m_bIsAlive = true;
+	pNewObj->m_bPersistent = m_bPersistent;
+	pNewObj->m_eGroup = m_eGroup;
+	pNewObj->m_strName = m_strName;
+	
+	for (UINT i = 0; i < (UINT)COMP_TYPE::END; i++)
+	{
+		vector<CComponent*>& vecComp = m_arrComp[i];
+		for (size_t j = 0; j < vecComp.size(); j++)
+		{
+			CComponent* pCopyComp = vecComp[j]->Clone();
+			// 여기서 새로운 m_pOwner 설정
+			pNewObj->AddComponent(pCopyComp);
+		}
+	}
+
+	return pNewObj;
 }

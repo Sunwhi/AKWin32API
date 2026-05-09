@@ -4,19 +4,19 @@
 #include "CSelectGDI.h"
 #include "CCamera.h"
 
-CCollider::CCollider(CObject* _pOwner, Vec2 _vOffsetPos, Vec2 _vScale)
-	: CComponent(_pOwner, COMP_TYPE::COLLIDER), m_vOffsetPos{ _vOffsetPos }, m_vScale{ _vScale },
-	  m_iID{ g_iNextID++ }, m_iColCount{ 0 }
+CCollider::CCollider()
+	: m_iID{ g_iNextID++ }, m_iColCount{ 0 }
 {
+	m_eCompType = COMP_TYPE::COLLIDER;
 }
 
 CCollider::CCollider(const CCollider& _origin)
-	:	CComponent{ _origin.m_pOwner ,COMP_TYPE::COLLIDER},
-		m_vOffsetPos{ _origin.m_vOffsetPos },
+	:	m_vOffsetPos{ _origin.m_vOffsetPos },
 		m_vScale{ _origin.m_vScale },
 		m_iID{ g_iNextID++ },
 		m_iColCount{ _origin.m_iColCount }
 {
+	m_eCompType = COMP_TYPE::COLLIDER;
 }
 
 CCollider::~CCollider()
@@ -74,4 +74,19 @@ void CCollider::OnCollisionExit(CCollider* _pOther)
 {
 	m_iColCount--;
 	m_pOwner->OnCollisionExit(_pOther);
+}
+
+void CCollider::SaveComponent(FILE* _pFile)
+{
+	fwrite(&m_vOffsetPos, sizeof(Vec2), 1, _pFile);
+	fwrite(&m_vScale, sizeof(Vec2), 1, _pFile);
+}
+
+void CCollider::LoadComponent(FILE* _pFile)
+{
+	fread(&m_vOffsetPos, sizeof(Vec2), 1, _pFile);
+	fread(&m_vScale, sizeof(Vec2), 1, _pFile);
+
+	m_iColCount = 0;
+	m_vFinalPos = Vec2(0.f, 0.f);
 }

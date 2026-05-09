@@ -42,12 +42,17 @@ public:
 	void render(HDC _dc);
 
 	void Create(const wstring& _strAnimName, CTexture* _pTex, Vec2 _vLT, Vec2 _vSliceSize, Vec2 _vStep, Vec2 _vOffset, float _fDuration, int _iFrameCount);
+
 	void Save(const wstring& _strRelativePath);
 	void Load(const wstring& _strRelativePath, COLORREF _tTransparent);
+
+	void Save(FILE* _pFile);
+	void Load(FILE* _pFile);
 
 public:
 	CAnimation();
 	CAnimation(const wstring& _strName, CAnimator* _pAnimator);
+	CAnimation(CAnimation& _origin);
 	~CAnimation();
 
 	friend class CAnimator;

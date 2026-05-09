@@ -6,7 +6,7 @@ class CObject;
 class CGravity;
 class CAnimator;
 class CRigidBody;
-class CPlayerController;
+class CPlayerScript;
 class CPlayerState :
     public CState
 {
@@ -15,7 +15,7 @@ protected:
     CGravity* m_pGravity;
     CAnimator* m_pAnim;
     CRigidBody* m_pRb;
-    CPlayerController* m_pPlayerController;
+    CPlayerScript* m_pPlayerController;
 
 public:
     virtual void Enter() override;

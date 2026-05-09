@@ -5,11 +5,19 @@
 #include "CTimeMgr.h"
 
 
-CRigidBody::CRigidBody(CObject* _pOwner)
-	: CComponent(_pOwner, COMP_TYPE::RIGIDBODY)
-	, m_vForce{}, m_vAccel{}, m_vVelocity{}, m_fMass{1.f}
+CRigidBody::CRigidBody()
+	:  m_vForce{}, m_vAccel{}, m_vVelocity{}, m_fMass{1.f}
 	, m_fFricCoeff{ 180.f }, m_fMaxSpeedX{ 450 }, m_fMaxSpeedY{ 1500.f }
 {
+	m_eCompType = COMP_TYPE::RIGIDBODY;
+}
+
+CRigidBody::CRigidBody(CRigidBody& _origin)
+	: m_vForce{}, m_vAccel{}, m_vVelocity{}, m_fMass{ _origin.m_fMass }, 
+	m_fFricCoeff {_origin.m_fFricCoeff}, m_fMaxSpeedX{ _origin.m_fMaxSpeedX }, 
+	m_fMaxSpeedY{ m_fMaxSpeedY }
+{
+	m_eCompType = COMP_TYPE::RIGIDBODY;
 }
 
 CRigidBody::~CRigidBody()
@@ -81,4 +89,26 @@ void CRigidBody::Move()
 CComponent* CRigidBody::Clone()
 {
 	return new CRigidBody(*this);
+}
+
+void CRigidBody::SaveComponent(FILE* _pFile)
+{
+	fwrite(&m_fMass, sizeof(float), 1, _pFile);
+	fwrite(&m_fMaxSpeedX, sizeof(float), 1, _pFile);
+	fwrite(&m_fMaxSpeedY, sizeof(float), 1, _pFile);
+	fwrite(&m_fFricCoeff, sizeof(float), 1, _pFile);
+}
+
+void CRigidBody::LoadComponent(FILE* _pFile)
+{
+	fread(&m_fMass, sizeof(float), 1, _pFile);
+	fread(&m_fMaxSpeedX, sizeof(float), 1, _pFile);
+	fread(&m_fMaxSpeedY, sizeof(float), 1, _pFile);
+	fread(&m_fFricCoeff, sizeof(float), 1, _pFile);
+
+	m_vForce = { 0.f,0.f };
+	m_vVelocity = { 0.f,0.f };
+	m_vAccel = { 0.f,0.f };
+	m_vAccelA = { 0.f,0.f };
+
 }

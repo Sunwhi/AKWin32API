@@ -1,7 +1,7 @@
 #pragma once
 #include "pch.h"
 
-class CMissile;
+//class CMissile;
 class CStateMachine;
 class CObject;
 class CUI;
@@ -10,7 +10,7 @@ void EvDeleteObject(CObject* _pObj);
 void EvCreateUI(CUI* _pUI);
 void EvDeleteUI(CUI* _pUI);
 
-void EvReturnMissile(CMissile* _pObj);
+//void EvReturnMissile(CMissile* _pObj);
 void EvChangeScene(SCENE_TYPE _eNext);
 void EvChangeAIState(CStateMachine* _pAI, const wstring& _eNext);
 

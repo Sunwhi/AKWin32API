@@ -8,8 +8,10 @@
 #include "CTimeMgr.h"
 #include "CCamera.h"
 #include "CCollisionMgr.h"
-#include "CPlayer.h"
 #include "CCore.h"
+#include "CResMgr.h"
+#include "CPrefab.h"
+#include "CStateMachine.h"
 
 CScene_Stage1::CScene_Stage1()
 	: CScene(SCENE_TYPE::STAGE_01), m_pTileMap{nullptr}, m_pPlayer{nullptr}
@@ -71,17 +73,24 @@ void CScene_Stage1::Enter()
 
 	// TileMap 추가
 	wstring strPath = CPathMgr::GetInstance()->GetContentPath();
-	strPath += L"tilemap\\stage01";
+	//strPath += L"tilemap\\stage01";
 
+	FILE* pFile = nullptr;
 	m_pTileMap = new CTileMap();
-	//m_pTileMap->LoadTileMap(strPath);
+	m_pTileMap->LoadTMData(L"tilemap\\stage01");
 	m_pTileMap->SetPos(Vec2(0.f, 0.f));
 	AddObject(m_pTileMap, GROUP_TYPE::TILEMAP);
 
 
 	// Player 추가
-	m_pPlayer = new CPlayer(Vec2(0.f,0.f), Vec2(30.f,30.f));
-	AddObject(m_pPlayer, GROUP_TYPE::PLAYER);
+	CPrefab* pPlayerPrefab = CResMgr::GetInstance()->LoadPrefab(L"player_prefab");
+
+	CObject* pPlayer = pPlayerPrefab->Instantiate();
+	//m_pPlayer = new CPlayer(Vec2(0.f,0.f), Vec2(30.f,30.f));
+	AddObject(pPlayer, GROUP_TYPE::PLAYER);
+
+	//CStateMachine* pFSM = (CStateMachine*)pPlayer->GetComponent(COMP_TYPE::FSM);
+	//pFSM->SetCurState(L"player_idle");
 }
 
 void CScene_Stage1::Exit()

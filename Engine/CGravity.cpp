@@ -2,9 +2,16 @@
 #include "CGravity.h"
 #include "CRigidBody.h"
 
-CGravity::CGravity(CObject* _pOwner)
-	:CComponent(_pOwner, COMP_TYPE::GRAVITY), m_bIsGround{ false }, m_fGravityMag{ 500.f }
+CGravity::CGravity()
+	: m_bIsGround{ false }, m_fGravityMag{ 500.f }
 {
+	m_eCompType = COMP_TYPE::GRAVITY;
+}
+
+CGravity::CGravity(CGravity& _pOrigin)
+	: m_bIsGround{ _pOrigin.m_bIsGround }, m_fGravityMag{ _pOrigin.m_fGravityMag }
+{
+	m_eCompType = COMP_TYPE::GRAVITY;
 }
 
 CGravity::~CGravity()
@@ -44,3 +51,15 @@ void CGravity::SetGround(bool _bGround)
 	}
 }
 
+
+void CGravity::SaveComponent(FILE* _pFile)
+{
+	fwrite(&m_fGravityMag, sizeof(float), 1, _pFile);
+}
+
+void CGravity::LoadComponent(FILE* _pFile)
+{
+	fread(&m_fGravityMag, sizeof(float), 1, _pFile);
+	
+	m_bIsGround = false;
+}

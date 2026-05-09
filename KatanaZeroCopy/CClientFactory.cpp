@@ -1,5 +1,6 @@
+#include "pch.h"
 #include "CClientFactory.h"
-#include "CPlayerController.h"
+#include "CPlayerScript.h"
 #include "CScript.h"
 #include "CState.h"
 
@@ -33,8 +34,8 @@ CScript* CClientFactory::CreateScript(SCRIPT_TYPE _eType)
 {
 	switch (_eType)
 	{
-	case SCRIPT_TYPE::PLAYER_CONTROLLER:
-		return new CPlayerController();
+	case SCRIPT_TYPE::PLAYER_SCRIPT:
+		return new CPlayerScript();
 	default:
 		break;
 	}

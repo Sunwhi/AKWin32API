@@ -21,6 +21,12 @@ CAnimation::CAnimation(const wstring& _strName, CAnimator* _pAnimator)
 {
 }
 
+CAnimation::CAnimation(CAnimation& _origin)
+	:m_strName{ _origin.m_strName }, m_pAnimator{ nullptr },m_pTex {_origin.m_pTex},
+	m_iCurFrm{ 0 }, m_fAcc{ 0 }, m_bFinish{ false }, m_vecFrm{ _origin.m_vecFrm }
+{
+}
+
 CAnimation::~CAnimation()
 {
 }
@@ -123,6 +129,95 @@ void CAnimation::Create(const wstring& _strAnimName, CTexture* _pTex, Vec2 _vLT,
 
 		m_vecFrm.push_back(frm);
 	}
+}
+
+
+void CAnimation::Save(FILE* _pFile)
+{
+	// m_strName
+	size_t iNameLen = m_strName.length();
+	fwrite(&iNameLen, sizeof(size_t), 1, _pFile);
+	fwrite(m_strName.c_str(), sizeof(wchar_t), iNameLen, _pFile);
+
+	// Texture 있는 경우에만 저장하기
+	bool bHasTex = (m_pTex != nullptr);
+	fwrite(&bHasTex, sizeof(bool), 1, _pFile);
+
+	if (bHasTex)
+	{
+		wstring& strKey = m_pTex->GetKey();
+		size_t iKeyLen = strKey.length();
+		fwrite(&iKeyLen, sizeof(size_t), 1, _pFile);
+		fwrite(strKey.c_str(), sizeof(wchar_t), iKeyLen, _pFile);
+
+		wstring& strRelativePath = m_pTex->GetRelativePath();
+		size_t iPathLen = strRelativePath.length();
+		fwrite(&iPathLen, sizeof(size_t), 1, _pFile);
+		fwrite(strRelativePath.c_str(), sizeof(wchar_t), iPathLen, _pFile);
+	}
+
+
+	size_t iVecfrmSize = m_vecFrm.size();
+	fwrite(&iVecfrmSize, sizeof(size_t), 1, _pFile);
+	for (int i = 0; i < m_vecFrm.size(); i++)
+	{
+		tAnimFrm frm = m_vecFrm[i];
+
+		fwrite(&frm.vLT, sizeof(Vec2), 1, _pFile);
+		fwrite(&frm.vSliceSize, sizeof(Vec2), 1, _pFile);
+		fwrite(&frm.vOffset, sizeof(Vec2), 1, _pFile);
+		fwrite(&frm.fDuration, sizeof(float), 1, _pFile);
+	}
+}
+void CAnimation::Load(FILE* _pFile)
+{
+	wchar_t strName[256];
+	size_t iNameLen = 0;
+	fread(&iNameLen, sizeof(size_t), 1, _pFile);
+	fread(strName, sizeof(wchar_t), iNameLen, _pFile);
+	strName[iNameLen] = L'\0';
+	m_strName = strName;
+
+
+	bool bHasTex = false;
+	fread(&bHasTex, sizeof(bool), 1, _pFile);
+
+	if (bHasTex)
+	{
+		wchar_t strKeyBuffer[256];
+		size_t iKeyLen = 0;
+		fread(&iKeyLen, sizeof(size_t), 1, _pFile);
+		fread(strKeyBuffer, sizeof(wchar_t), iKeyLen, _pFile);
+		strKeyBuffer[iKeyLen] = L'\0';
+		wstring strKey = strKeyBuffer;
+
+		wchar_t strPathBuffer[256];
+		size_t iPathLen = 0;
+		fread(&iPathLen, sizeof(size_t), 1, _pFile);
+		fread(strPathBuffer, sizeof(wchar_t), iPathLen, _pFile);
+		strPathBuffer[iPathLen] = L'\0';
+		wstring strRelativePath = strPathBuffer;
+
+		m_pTex = CResMgr::GetInstance()->LoadTexture(strKey, strRelativePath, RGB(255, 255, 255));
+	}
+
+
+	size_t iVecfrmSize = 0;
+	fread(&iVecfrmSize, sizeof(size_t), 1, _pFile);
+	// 빈공간 만들어두기
+	m_vecFrm.resize(iVecfrmSize);
+
+	for (int i = 0; i < iVecfrmSize; i++)
+	{
+		fread(&m_vecFrm[i].vLT, sizeof(Vec2), 1, _pFile);
+		fread(&m_vecFrm[i].vSliceSize, sizeof(Vec2), 1, _pFile);
+		fread(&m_vecFrm[i].vOffset, sizeof(Vec2), 1, _pFile);
+		fread(&m_vecFrm[i].fDuration, sizeof(float), 1, _pFile);
+	}
+
+	m_iCurFrm = 0;
+	m_fAcc = 0.f;
+	m_bFinish = false;
 }
 
 void CAnimation::Save(const wstring& _strRelativePath)
@@ -259,6 +354,7 @@ void CAnimation::Load(const wstring& _strRelativePath, COLORREF _tTransparent)
 
 	fclose(pFile);
 }
+
 
 		//// [~번째 프레임]
 		//ReadString(pFile); 

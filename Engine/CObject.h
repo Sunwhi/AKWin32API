@@ -1,8 +1,7 @@
 #pragma once
-
 #include "CCamera.h"
+#include "CScript.h"
 
-class CScript;
 class CComponent;
 class CCollider;
 class CObject
@@ -94,7 +93,7 @@ public:
 
 	virtual void DeleteObj();
 
-	virtual CObject* CloneObj() {};
+	virtual CObject* CloneObj();
 
 public:
 	virtual void OnCollision(CCollider* _pOther) {}

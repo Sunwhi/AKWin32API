@@ -121,3 +121,20 @@ CSound* CResMgr::FindSound(const wstring& _strKey)
 //
 //	return pSound;
 //}
+
+void CResMgr::RegisterPrefab(const wstring& _strKey, CPrefab* _pPrefab)
+{
+	m_mapPrefab[_strKey] = _pPrefab;
+}
+
+CPrefab* CResMgr::LoadPrefab(const wstring& _strKey)
+{
+	auto iter = m_mapPrefab.begin();
+	iter = m_mapPrefab.find(_strKey);
+
+	if (iter != m_mapPrefab.end())
+	{
+		return iter->second;
+	}
+	return nullptr;
+}

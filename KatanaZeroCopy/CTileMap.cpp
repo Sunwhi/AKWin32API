@@ -100,11 +100,16 @@ void CTileMap::render_tile(HDC _dc)
 // Save, Load Data
 //////////////////////////////////////////////////////
 
-void CTileMap::SaveDate(FILE* _pFile)
+void CTileMap::SaveTMData(const wstring& _strRelativePath)
 {
+	wstring strPath = CPathMgr::GetInstance()->GetContentPath();
+	strPath += _strRelativePath;
+	FILE* pFile = nullptr;
+	_wfopen_s(&pFile, strPath.c_str(), L"wb");
+
 	// ObjectGroup
 	GROUP_TYPE eGroup = GetGroup();
-	fwrite(&eGroup, sizeof(GROUP_TYPE), 1, _pFile);
+	fwrite(&eGroup, sizeof(GROUP_TYPE), 1, pFile);
 
 	// m_pOriginTex
 	wstring strOrgKey = m_pOriginTex->GetKey();
@@ -113,42 +118,48 @@ void CTileMap::SaveDate(FILE* _pFile)
 	size_t iPathLen = strOrgRelativePath.length();
 
 	const wchar_t* szBuffer = strOrgKey.c_str();
-	fwrite(&iKeyLen, sizeof(size_t), 1, _pFile);
-	fwrite(szBuffer, sizeof(wchar_t), iKeyLen, _pFile);
+	fwrite(&iKeyLen, sizeof(size_t), 1, pFile);
+	fwrite(szBuffer, sizeof(wchar_t), iKeyLen, pFile);
 
 	szBuffer = strOrgRelativePath.c_str();
-	fwrite(&iPathLen, sizeof(size_t), 1, _pFile);
-	fwrite(szBuffer, sizeof(wchar_t), iPathLen, _pFile);
+	fwrite(&iPathLen, sizeof(size_t), 1, pFile);
+	fwrite(szBuffer, sizeof(wchar_t), iPathLen, pFile);
 
 	// m_vGridCount
-	fwrite(&m_vGridCount, sizeof(float), 2, _pFile);
+	fwrite(&m_vGridCount, sizeof(float), 2, pFile);
 
 	// m_iTileSize
-	fwrite(&m_iTileSize, sizeof(int), 1, _pFile);
+	fwrite(&m_iTileSize, sizeof(int), 1, pFile);
 
 	// m_vecTile
-	fwrite(&m_vecTile, sizeof(tTile), m_vecTile[0].size() + m_vecTile[1].size(), _pFile);
+	fwrite(m_vecTile[0].data(), sizeof(tTile), m_vecTile[0].size(), pFile);
+	fwrite(m_vecTile[1].data(), sizeof(tTile), m_vecTile[1].size(), pFile);
 
-	fclose(_pFile);
+	fclose(pFile);
 }
 
-void CTileMap::LoadData(FILE* _pFile)
+void CTileMap::LoadTMData(const wstring& _strRelativePath)
 {
+	wstring strPath = CPathMgr::GetInstance()->GetContentPath();
+	strPath += _strRelativePath;
+	FILE* pFile = nullptr;
+	_wfopen_s(&pFile, strPath.c_str(), L"rb");
+
 	// m_pOriginTex
 	size_t iKeyLen = 0;
 	size_t iPathLen = 0;
 
 	// Key 불러오기
-	fread(&iKeyLen, sizeof(size_t), 1, _pFile);
+	fread(&iKeyLen, sizeof(size_t), 1, pFile);
 	wstring strKey;
 	strKey.resize(iKeyLen);
-	fread(&strKey[0], sizeof(wchar_t), iKeyLen, _pFile);
+	fread(&strKey[0], sizeof(wchar_t), iKeyLen, pFile);
 
 	// RelativePath 불러오기
-	fread(&iPathLen, sizeof(size_t), 1, _pFile);
+	fread(&iPathLen, sizeof(size_t), 1, pFile);
 	wstring strRelativePath;
 	strRelativePath.resize(iPathLen);
-	fread(&strRelativePath[0], sizeof(wchar_t), iPathLen, _pFile);
+	fread(&strRelativePath[0], sizeof(wchar_t), iPathLen, pFile);
 
 
 	// m_pOriginTex
@@ -157,12 +168,12 @@ void CTileMap::LoadData(FILE* _pFile)
 
 	// m_vGridCount
 	Vec2 vGridCount;
-	fread(&vGridCount, sizeof(float), 2, _pFile);
+	fread(&vGridCount, sizeof(float), 2, pFile);
 	SetGridCount(vGridCount);
 
 	// m_iTileSize
 	int iTileSize;
-	fread(&iTileSize, sizeof(int), 1, _pFile);
+	fread(&iTileSize, sizeof(int), 1, pFile);
 	SetTileSize(iTileSize);
 
 	// m_vecTile
@@ -173,10 +184,10 @@ void CTileMap::LoadData(FILE* _pFile)
 	pVecTile[0].resize(iVecSize);	// 사이즈만큼 메모리 공간을 잡아야함.
 	pVecTile[1].resize(iVecSize);	// 사이즈만큼 메모리 공간을 잡아야함.
 
-	fread(pVecTile[0].data(), sizeof(tTile), iVecSize, _pFile);
-	fread(pVecTile[1].data(), sizeof(tTile), iVecSize, _pFile);
+	fread(pVecTile[0].data(), sizeof(tTile), iVecSize, pFile);
+	fread(pVecTile[1].data(), sizeof(tTile), iVecSize, pFile);
 
-	fclose(_pFile);
+	fclose(pFile);
 }
 
 CObject* CTileMap::CloneObj()

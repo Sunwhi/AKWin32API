@@ -4,7 +4,7 @@
 #include "CAnimator.h"
 #include "CStateMachine.h"
 #include "CKeyMgr.h"
-#include "CPlayerController.h"
+#include "CPlayerScript.h"
 #include "CRigidBody.h"
 
 CPlayerLandState::CPlayerLandState()

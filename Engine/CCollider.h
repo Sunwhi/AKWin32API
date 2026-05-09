@@ -20,12 +20,16 @@ public:
 
     virtual void OnSceneEnter() override;
 
+    virtual void SaveComponent(FILE* _pFile) override;
+    virtual void LoadComponent(FILE* _pFile) override;
+
 public:
     UINT GetID() const { return m_iID; };
     Vec2 GetFinalPos() const { return m_vFinalPos; };
 	Vec2 GetScale() const { return m_vScale; };
 
     void SetScale(Vec2 _vScale) { m_vScale = _vScale; }
+    void SetOffsetPos(Vec2 _vOffset) { m_vOffsetPos = _vOffset; }
 
 public:
     CCollider& operator=(const CCollider& _other) = delete;
@@ -38,7 +42,7 @@ public:
 	void OnCollisionExit(CCollider* _pOther);   // 막 충돌이 끝났을 때 호출하는 함수
 
 public:
-    CCollider(CObject* _pOwner,Vec2 _vOffsetPos, Vec2 _vScale);
+    CCollider();
     CCollider(const CCollider& _origin);
     ~CCollider();
 };

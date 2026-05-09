@@ -122,9 +122,6 @@
     <ClInclude Include="CScene_Tool.h">
       <Filter>KatanaZero\03.Scene\Scene_Tool</Filter>
     </ClInclude>
-    <ClInclude Include="CPlayer.h">
-      <Filter>KatanaZero\01.Object\Player</Filter>
-    </ClInclude>
     <ClInclude Include="CTileMap.h">
       <Filter>KatanaZero\01.Object\Tilemap</Filter>
     </ClInclude>
@@ -142,12 +139,6 @@
     </ClInclude>
     <ClInclude Include="CPlayerRunState.h">
       <Filter>KatanaZero\02.Component\State\PlayerState\Movement\Run</Filter>
-    </ClInclude>
-    <ClInclude Include="CMonIdleState.h">
-      <Filter>KatanaZero\02.Component\State\MonsterState\Idle</Filter>
-    </ClInclude>
-    <ClInclude Include="CMonTraceState.h">
-      <Filter>KatanaZero\02.Component\State\MonsterState\trace</Filter>
     </ClInclude>
     <ClInclude Include="CMonster.h">
       <Filter>KatanaZero\01.Object\Monster</Filter>
@@ -170,7 +161,7 @@
     <ClInclude Include="CPlayerRollState.h">
       <Filter>KatanaZero\02.Component\State\PlayerState\Movement\Roll</Filter>
     </ClInclude>
-    <ClInclude Include="CPlayerController.h">
+    <ClInclude Include="CPlayerScript.h">
       <Filter>KatanaZero\02.Component\Script</Filter>
     </ClInclude>
     <ClInclude Include="CClientFactory.h">
@@ -190,9 +181,6 @@
     <ClCompile Include="CScene_Tool.cpp">
       <Filter>KatanaZero\03.Scene\Scene_Tool</Filter>
     </ClCompile>
-    <ClCompile Include="CPlayer.cpp">
-      <Filter>KatanaZero\01.Object\Player</Filter>
-    </ClCompile>
     <ClCompile Include="CTileMap.cpp">
       <Filter>KatanaZero\01.Object\Tilemap</Filter>
     </ClCompile>
@@ -210,12 +198,6 @@
     </ClCompile>
     <ClCompile Include="CPlayerJumpState.cpp">
       <Filter>KatanaZero\02.Component\State\PlayerState\Movement\Jump</Filter>
-    </ClCompile>
-    <ClCompile Include="CMonIdleState.cpp">
-      <Filter>KatanaZero\02.Component\State\MonsterState\Idle</Filter>
-    </ClCompile>
-    <ClCompile Include="CMonTraceState.cpp">
-      <Filter>KatanaZero\02.Component\State\MonsterState\trace</Filter>
     </ClCompile>
     <ClCompile Include="CMonster.cpp">
       <Filter>KatanaZero\01.Object\Monster</Filter>
@@ -238,7 +220,7 @@
     <ClCompile Include="CPlayerRollState.cpp">
       <Filter>KatanaZero\02.Component\State\PlayerState\Movement\Roll</Filter>
     </ClCompile>
-    <ClCompile Include="CPlayerController.cpp">
+    <ClCompile Include="CPlayerScript.cpp">
       <Filter>KatanaZero\02.Component\Script</Filter>
     </ClCompile>
     <ClCompile Include="CClientFactory.cpp">

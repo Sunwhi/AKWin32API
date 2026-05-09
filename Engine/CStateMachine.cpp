@@ -12,6 +12,8 @@ CStateMachine::CStateMachine()
 CStateMachine::CStateMachine(const CStateMachine& _origin)
 	: m_pCurState{ _origin.m_pCurState }
 {
+	m_eCompType = COMP_TYPE::FSM;
+
 	// const_iterator로 순회해야 함
 	std::map<wstring, CState*>::const_iterator iter = _origin.m_mapState.begin();
 	for (; iter != _origin.m_mapState.end(); ++iter)
@@ -23,6 +25,12 @@ CStateMachine::CStateMachine(const CStateMachine& _origin)
 		//m_mapState[eState] = pState;					// 2번
 		//m_mapState.emplace(eState, pState);			// 3번
 	}
+
+	// 2. 현재 상태 포인터 연결 (얕은 복사 금지, 내 맵에서 찾아서 연결)
+	if (_origin.m_pCurState != nullptr)
+	{
+		m_pCurState = m_mapState[_origin.m_pCurState->GetStateName()];
+	}
 }
 
 CStateMachine::~CStateMachine()
@@ -32,7 +40,10 @@ CStateMachine::~CStateMachine()
 
 void CStateMachine::update()
 {
-	m_pCurState->update();
+	if (m_pCurState != nullptr)
+	{
+		m_pCurState->update();
+	}
 }
 
 CComponent* CStateMachine::Clone()
@@ -146,5 +157,5 @@ void CStateMachine::LoadComponent(FILE* _pFile)
 		}
 	}
 
-	m_pCurState = nullptr;
+	m_pCurState = nullptr;//GetState(L"player_idle");
 }

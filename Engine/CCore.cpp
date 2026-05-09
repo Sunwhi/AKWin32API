@@ -5,7 +5,7 @@
 #include "CKeyMgr.h"
 #include "CSceneMgr.h"
 #include "CPathMgr.h"
-#include "CMissileMgr.h"
+//#include "CMissileMgr.h"
 #include "CCollisionMgr.h"
 #include "CEventMgr.h"
 #include "CCamera.h"
@@ -73,7 +73,7 @@ HRESULT CCore::Init(HWND _hWnd, POINT _ptResolution)
 	CCamera::GetInstance()->init();
 	CSoundMgr::GetInstance()->init();
 	// Scene에서 필요한 것들 위에서 init해야함.
-	CMissileMgr::GetInstance()->init();
+	//CMissileMgr::GetInstance()->init();
 
 
 	Gdiplus::GdiplusStartupInput gdiplusStartInput;

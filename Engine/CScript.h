@@ -1,5 +1,4 @@
 #pragma once
-#include "pch.h"
 #include "CComponent.h"
 class CScript :
     public CComponent

@@ -5,7 +5,7 @@
 #include "CGravity.h"
 #include "CAnimation.h"
 #include "CRigidBody.h"
-#include "CPlayerController.h"
+#include "CPlayerScript.h"
 
 CPlayerState::CPlayerState(const wstring& _strState)
 	: CState(_strState), m_pAnim{nullptr}, m_pGravity{nullptr}, m_pOwner{nullptr}
@@ -18,9 +18,9 @@ void CPlayerState::Enter()
 	m_pFSM = GetFSM();
 	m_pOwner = m_pFSM->GetOwner();
 	m_pGravity = (CGravity*)m_pOwner->GetComponent(COMP_TYPE::GRAVITY);
-	m_pAnim = (CAnimator*)m_pOwner->GetComponent(COMP_TYPE::RENDER);
+	m_pAnim = (CAnimator*)m_pOwner->GetComponent(COMP_TYPE::ANIMATOR);
 	m_pRb = (CRigidBody*)m_pOwner->GetComponent(COMP_TYPE::RIGIDBODY);
-	m_pPlayerController = (CPlayerController*)m_pOwner->GetScript(SCRIPT_TYPE::PLAYER_CONTROLLER);
+	m_pPlayerController = (CPlayerScript*)m_pOwner->GetScript(SCRIPT_TYPE::PLAYER_SCRIPT);
 }
 
 CPlayerState::~CPlayerState()

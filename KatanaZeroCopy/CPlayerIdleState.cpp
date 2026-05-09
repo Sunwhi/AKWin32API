@@ -3,7 +3,6 @@
 #include "CAnimator.h"
 #include "CStateMachine.h"
 #include "CObject.h"
-#include "CPlayer.h"
 #include "CKeyMgr.h"
 #include "CGravity.h"
 #include "CRigidBody.h"

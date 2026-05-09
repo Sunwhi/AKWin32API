@@ -20,6 +20,9 @@ public:
     virtual void finalupdate() override;
     virtual CComponent* Clone() override;
 
+    virtual void SaveComponent(FILE* _pFile) override;
+    virtual void LoadComponent(FILE* _pFile) override;
+
 public:
     void AddForce(Vec2 _vForce) { m_vForce += _vForce; }
     void AddVelocity(Vec2 _vVel) { m_vVelocity += _vVel; }
@@ -34,8 +37,10 @@ public:
 
     float GetSpeed() { return m_vVelocity.GetLength(); }
     Vec2 GetVelocity() { return m_vVelocity; }
+
 public:
-    CRigidBody(CObject* _pOwner);
+    CRigidBody();
+    CRigidBody(CRigidBody& _origin);
     ~CRigidBody();
 };
 

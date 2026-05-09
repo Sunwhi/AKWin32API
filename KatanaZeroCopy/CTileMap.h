@@ -17,7 +17,7 @@ private:
     CTexture*   m_pOriginTex; // 오려갈 원본 타일맵 텍스처
 
     Vec2        m_vGridCount;
-    int         m_iTileSize;
+    int         m_iTileSize; 
 
     vector<tTile>   m_vecTile[(UINT)TILE_LAYER::END];
 
@@ -67,8 +67,8 @@ public:
     void SetTileSize(int _iTs) { m_iTileSize = _iTs; }
 
 public:
-    virtual void SaveDate(FILE* _pFile);
-    virtual void LoadData(FILE* _pFile);
+    virtual void SaveTMData(const wstring& _strRelativePath);
+    virtual void LoadTMData(const wstring& _strRelativePath);
 
 public:
     CTileMap();

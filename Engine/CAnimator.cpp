@@ -4,25 +4,40 @@
 #include "CAnimation.h"
 
 
-CAnimator::~CAnimator()
+CAnimator::CAnimator()
+	:m_mapAnim{}, m_pCurAnim{}, m_bRepeat{ false }, m_iDir{ 1 }
 {
-	Safe_Delete_Map<wstring, CAnimation*>(m_mapAnim);
-}
-
-CAnimator::CAnimator(CObject* _pOwner)
-	: CComponent(_pOwner, COMP_TYPE::RENDER), m_mapAnim{}, m_pCurAnim{}, m_bRepeat{ false }, m_iDir{1}
-{
+	m_eCompType = COMP_TYPE::ANIMATOR;
 }
 
 CAnimator::CAnimator(const CAnimator& _other)
-	:CComponent(_other.m_pOwner, COMP_TYPE::RENDER), m_iDir{ _other.m_iDir }
+	: m_iDir{ _other.m_iDir }, m_bRepeat{ _other.m_bRepeat }
 {
-	m_mapAnim = _other.m_mapAnim;
+	m_eCompType = COMP_TYPE::ANIMATOR;
 
-	CAnimation* pAnim = new CAnimation(*_other.m_pCurAnim);
-	m_pCurAnim = pAnim;
+	// m_mapAnim 깊은복사
+	auto iter = _other.m_mapAnim.begin();
+	for (iter; iter != _other.m_mapAnim.end(); iter++)
+	{
+		wstring strKey = iter->first;
+		CAnimation* pCloneAnim = new CAnimation(*iter->second);
+		// 중요!!!
+		pCloneAnim->SetAnimator(this);
 
-	m_bRepeat = _other.m_bRepeat;
+		m_mapAnim[strKey] = pCloneAnim;
+	}
+
+	// new로 새로 만들면 안됨!!!!! 위에 map에 추가한 그 animation 연결!!!!!!!!
+	if (_other.m_pCurAnim != nullptr)
+	{
+		wstring strKey = _other.m_pCurAnim->GetName();
+		m_pCurAnim = m_mapAnim[strKey];
+	}
+}
+
+CAnimator::~CAnimator()
+{
+	Safe_Delete_Map<wstring, CAnimation*>(m_mapAnim);
 }
 
 void CAnimator::finalupdate()
@@ -96,4 +111,61 @@ void CAnimator::LoadAnimation(const wstring& _strRelativePath, COLORREF _tTransp
 CComponent* CAnimator::Clone()
 {
 	return new CAnimator(*this);
+}
+
+void CAnimator::SaveComponent(FILE* _pFile)
+{
+	// Map 저장
+	size_t iMapSize = m_mapAnim.size();
+	fwrite(&iMapSize, sizeof(size_t), 1, _pFile);
+
+	auto iter = m_mapAnim.begin();
+	for (iter; iter != m_mapAnim.end(); iter++)
+	{
+		wstring strKey = iter->first;
+		size_t iKeyLen = strKey.length();
+		fwrite(&iKeyLen, sizeof(size_t), 1, _pFile);
+
+		fwrite(strKey.c_str(), sizeof(wchar_t), iKeyLen, _pFile);
+
+		iter->second->Save(_pFile);
+	}
+
+	fwrite(&m_bRepeat, sizeof(bool), 1, _pFile);
+}
+
+void CAnimator::LoadComponent(FILE* _pFile)
+{
+	auto iter = m_mapAnim.begin();
+	for (iter; iter != m_mapAnim.end(); iter++)
+	{
+		delete iter->second;
+	}
+	m_mapAnim.clear();
+
+
+	// Map 불러오기
+	size_t iMapSize = 0;
+	fread(&iMapSize, sizeof(size_t), 1, _pFile);
+
+	for (size_t i = 0; i < iMapSize; i++)
+	{
+		size_t iKeyLen = 0;
+		fread(&iKeyLen, sizeof(size_t), 1, _pFile);
+
+		wchar_t szBuffer[256];
+		fread(szBuffer, sizeof(wchar_t), iKeyLen, _pFile);
+		szBuffer[iKeyLen] = L'\0';
+		wstring strKey = szBuffer;
+
+		CAnimation* pAnim = new CAnimation();
+		pAnim->SetAnimator(this);
+		pAnim->Load(_pFile);
+
+		m_mapAnim[strKey] = pAnim;
+	}
+
+	fread(&m_bRepeat, sizeof(bool), 1, _pFile);
+	m_iDir = 1;
+	m_pCurAnim = nullptr;
 }

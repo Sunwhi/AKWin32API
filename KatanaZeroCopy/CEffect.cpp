@@ -15,7 +15,7 @@ CEffect::CEffect(const wstring& _strAnimation, Vec2 _vPos, Vec2 _vScale, int _iD
 	CAnimation* pAnim = nullptr;
 	CAnimation* pAnim2 = nullptr;
 
-	m_pAnimator = new CAnimator(this);
+	m_pAnimator = new CAnimator();
 	m_pAnimator->SetDir(_iDir);
 
 	CTexture* pTexJumpcloud = CResMgr::GetInstance()->LoadTexture(L"player_jumpcloud_anim", L"texture\\character\\player\\player_jumpcloud.png", RGB(255, 255, 255));

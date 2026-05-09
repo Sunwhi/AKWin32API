@@ -476,22 +476,25 @@ void CScene_Tool::SaveFileExOpen()
 	ofn.lStructSize = sizeof(OPENFILENAME);
 	ofn.hwndOwner = CCore::GetInstance()->GetMainHwnd();
 	ofn.lpstrFile = szName;
-	ofn.nMaxFile = sizeof(szName);
-	ofn.lpstrFilter = L"ALL\0*.*\Scene\0*.scene\0";
+	ofn.nMaxFile = 256;//sizeof(szName);
+	ofn.lpstrFilter = L"All Files\0*.*\0Tile Files\0*.tile\0\0";
 	ofn.nFilterIndex = 0;
 	ofn.lpstrFileTitle = nullptr;
 	ofn.nMaxFileTitle = 0;
 
 	wstring strTileFolder = CPathMgr::GetInstance()->GetContentPath();
-	strTileFolder += L"scene";
+	strTileFolder += L"tilemap";
 
 	ofn.lpstrInitialDir = strTileFolder.c_str();
-	ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST;
+	ofn.Flags = OFN_OVERWRITEPROMPT;
+
 
 	// Modal
 	if (GetSaveFileName(&ofn))
 	{
-		SaveSceneData(szName);
+		wstring strRelativePath = CPathMgr::GetInstance()->GetRelativePath(szName);
+		m_pTileMap->SaveTMData(strRelativePath);
+		//SaveSceneData(szName);
 	}
 }
 
@@ -499,10 +502,10 @@ void CScene_Tool::SaveFileExOpen()
 void CScene_Tool::LoadScene()
 {
 	// 이미 타일맵이 존재하면 삭제시키고 새로운 타일맵 할당
-	//if (m_pTileMap != nullptr)
-	//{
-	//	EvDeleteObject(m_pTileMap);
-	//}
+	if (m_pTileMap != nullptr)
+	{
+		EvDeleteObject(m_pTileMap);
+	}
 
 	LoadFileExOpen();
 }
@@ -516,25 +519,28 @@ void CScene_Tool::LoadFileExOpen()
 	ofn.lStructSize = sizeof(OPENFILENAME);
 	ofn.hwndOwner = CCore::GetInstance()->GetMainHwnd();
 	ofn.lpstrFile = szName;
-	ofn.nMaxFile = sizeof(szName);
-	ofn.lpstrFilter = L"ALL\0*.*\Scene\0*.scene\0";
+	ofn.nMaxFile = 256;//sizeof(szName);
+	ofn.lpstrFilter = L"All Files\0*.*\0Tile Files\0*.tile\0\0";
 	ofn.nFilterIndex = 0;
 	ofn.lpstrFileTitle = nullptr;
 	ofn.nMaxFileTitle = 0;
 
 	wstring strTileFolder = CPathMgr::GetInstance()->GetContentPath();
-	strTileFolder += L"scene";
+	strTileFolder += L"tilemap";
 
 	ofn.lpstrInitialDir = strTileFolder.c_str();
-	ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST;
+	ofn.Flags = OFN_OVERWRITEPROMPT;
 
 	// Modal
 	if (GetOpenFileName(&ofn))
 	{
-		//m_pTileMap = new CTileMap;
-		//EvCreateObject(m_pTileMap, GROUP_TYPE::TILEMAP);
+		wstring strRelativePath = CPathMgr::GetInstance()->GetRelativePath(szName);
 
-		LoadSceneData(szName);
+		m_pTileMap = new CTileMap;
+		EvCreateObject(m_pTileMap, GROUP_TYPE::TILEMAP);
+
+		m_pTileMap->LoadTMData(strRelativePath);
+		//LoadSceneData(szName);
 	}
 }
 

@@ -2,13 +2,12 @@
 #include "CScene.h"
 
 class CTileMap;
-class CPlayer;
 class CScene_Stage1 :
     public CScene
 {
 private:
     CTileMap*   m_pTileMap;
-    CPlayer*    m_pPlayer;
+    CObject*    m_pPlayer;
 
 public:
     virtual void update() override;
