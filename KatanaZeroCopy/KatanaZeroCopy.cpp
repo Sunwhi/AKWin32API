@@ -38,7 +38,11 @@ BOOL                InitInstance(HINSTANCE, int);
 LRESULT CALLBACK    WndProc(HWND, UINT, WPARAM, LPARAM);
 INT_PTR CALLBACK    About(HWND, UINT, WPARAM, LPARAM);
 
+
+
 void CreatePlayerPrefab();
+void LoadGameResources();
+
 ////////////
 // Main 함수
 ////////////
@@ -93,7 +97,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, // 실행된 프로세스의 시
 
     
     // Prefab 파일 저장
-    CreatePlayerPrefab();
+    //CreatePlayerPrefab();
+    LoadGameResources();
 
 
     // Scene 등록 및 시작
@@ -310,84 +315,112 @@ INT_PTR CALLBACK About(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
 void CreatePlayerPrefab()
 {
     CObject* pPlayerObj = new CObject();
-    //pPlayerObj->SetPos(Vec2(50.f, 0.f));
-    //pPlayerObj->SetScale(Vec2(30.f, 30.f));
-    //
-    //pPlayerObj->DontDestroyOnLoad();
-    //pPlayerObj->SetName(L"Player");
-    //
-    //pPlayerObj->AddComponent(new CPlayerScript());
-    //
-    //CCollider* pColl = new CCollider();
-    //pColl->SetOffsetPos(Vec2(0.f, 0.f));
-    //pColl->SetScale(Vec2(35.f, 40.f));
-    //pPlayerObj->AddComponent(pColl);
-    //
-    //
-    //CAnimator* pAnimator = new CAnimator();
-    //
-    ////pAnimator->LoadAnimation(L"animation_data\\player_idle.anim", RGB(255, 255, 255));
-    ////pAnimator->LoadAnimation(L"animation\\player_walk.anim", RGB(144, 176, 216));
-    ////pAnimator->LoadAnimation(L"animation\\player_jump.anim", RGB(144, 176, 216));
-    //
-    //CTexture* pTexIdle = CResMgr::GetInstance()->LoadTexture(L"player_idle_anim", L"texture\\character\\player\\player_idle.png", RGB(255, 255, 255));
-    //CTexture* pTexIdleToRun = CResMgr::GetInstance()->LoadTexture(L"player_idle_to_run_anim", L"texture\\character\\player\\player_idle_to_run.png", RGB(255, 255, 255));
-    //CTexture* pTexRun = CResMgr::GetInstance()->LoadTexture(L"player_run_anim", L"texture\\character\\player\\player_run.png", RGB(255, 255, 255));
-    //CTexture* pTexJump = CResMgr::GetInstance()->LoadTexture(L"player_jump_anim", L"texture\\character\\player\\player_jump.png", RGB(255, 255, 255));
-    //CTexture* pTexFall = CResMgr::GetInstance()->LoadTexture(L"player_fall_anim", L"texture\\character\\player\\player_fall.png", RGB(255, 255, 255));
-    //CTexture* pTexRoll = CResMgr::GetInstance()->LoadTexture(L"player_roll_anim", L"texture\\character\\player\\player_roll.png", RGB(255, 255, 255));
-    //CTexture* pTexRunToIdle = CResMgr::GetInstance()->LoadTexture(L"player_run_to_idle_anim", L"texture\\character\\player\\player_run_to_idle.png", RGB(255, 255, 255));
-    //CTexture* pTexJumpToLand = CResMgr::GetInstance()->LoadTexture(L"player_jump_to_land_anim", L"texture\\character\\player\\player_jump_to_land.png", RGB(255, 255, 255));
-    //
-    //
-    //pAnimator->CreateAnimation(L"player_idle", pTexIdle, Vec2(0.f, 0.f), Vec2(36.f, 35.f), Vec2(36.f, 0.f), Vec2(0.f, 0.f), 0.1f, 11);
-    //pAnimator->CreateAnimation(L"player_idle_to_run", pTexIdleToRun, Vec2(0.f, 0.f), Vec2(44.f, 32.f), Vec2(44.f, 0.f), Vec2(0.f, 0.f), 0.04f, 4);
-    //pAnimator->CreateAnimation(L"player_run", pTexRun, Vec2(0.f, 0.f), Vec2(44.f, 32.f), Vec2(44.f, 0.f), Vec2(0.f, 0.f), 0.1f, 10);
-    //pAnimator->CreateAnimation(L"player_jump", pTexJump, Vec2(0.f, 0.f), Vec2(32.f, 42.f), Vec2(32.f, 0.f), Vec2(0.f, 0.f), 0.1f, 4);
-    //pAnimator->CreateAnimation(L"player_fall", pTexFall, Vec2(0.f, 0.f), Vec2(42.f, 48.f), Vec2(42.f, 0.f), Vec2(0.f, 0.f), 0.1f, 4);
-    //pAnimator->CreateAnimation(L"player_roll", pTexRoll, Vec2(0.f, 0.f), Vec2(48.f, 33.f), Vec2(48.f, 0.f), Vec2(0.f, 0.f), 0.05f, 7);
-    //pAnimator->CreateAnimation(L"player_run_to_idle", pTexRunToIdle, Vec2(0.f, 0.f), Vec2(52.f, 36.f), Vec2(52.f, 0.f), Vec2(0.f, 0.f), 0.08f, 5);
-    //pAnimator->CreateAnimation(L"player_jump_to_land", pTexJumpToLand, Vec2(0.f, 0.f), Vec2(34.f, 35.f), Vec2(34.f, 0.f), Vec2(0.f, 0.f), 0.02f, 5);
-    //
-    //
-    ////pAnimator->FindAnimation(L"player_idle")->Save(L"animation_data\\player_idle.anim");
-    ////pAnimator->FindAnimation(L"player_walk")->Save(L"animation\\player_walk.anim");
-    ////pAnimator->FindAnimation(L"player_jump")->Save(L"animation\\player_jump.anim");
-    //
-    //pPlayerObj->AddComponent(pAnimator);
-    //
-    //
-    //CRigidBody* pRb = new CRigidBody();
-    ////pRb->SetFricCoeff(0.f);
-    //pPlayerObj->AddComponent(pRb);
-    //
-    //
-    //CGravity* pGrav = new CGravity();
-    //pGrav->SetGravityMag(1500.f);
-    //pPlayerObj->AddComponent(pGrav);
-    //
-    //
-    //CStateMachine* pFSM = new CStateMachine();
-    //pFSM->AddState(new CPlayerIdleState);
-    //pFSM->AddState(new CPlayerRunState);
-    //pFSM->AddState(new CPlayerJumpState);
-    //pFSM->AddState(new CPlayerLandState);
-    //pFSM->AddState(new CRunToIdleState);
-    //pFSM->AddState(new CIdleToRunState);
-    //pFSM->AddState(new CPlayerRollState);
-    //pPlayerObj->AddComponent(pFSM);
-    //pFSM->SetCurState(L"player_idle");
+    pPlayerObj->SetPos(Vec2(50.f, 1100.f));
+    pPlayerObj->SetScale(Vec2(30.f, 30.f));
+    
+    pPlayerObj->DontDestroyOnLoad();
+    pPlayerObj->SetName(L"Player");
+    
+    pPlayerObj->AddComponent(new CPlayerScript());
+    
+    CCollider* pColl = new CCollider();
+    pColl->SetOffsetPos(Vec2(0.f, 0.f));
+    pColl->SetScale(Vec2(35.f, 40.f));
+    pPlayerObj->AddComponent(pColl);
+    
+    
+    CAnimator* pAnimator = new CAnimator();
+    
+    //pAnimator->LoadAnimation(L"animation_data\\player_idle.anim", RGB(255, 255, 255));
+    //pAnimator->LoadAnimation(L"animation_data\\player_idle_to_run.anim", RGB(255, 255, 255));
+    //pAnimator->LoadAnimation(L"animation_data\\player_jump.anim", RGB(255, 255, 255));
+    //pAnimator->LoadAnimation(L"animation_data\\player_fall.anim", RGB(255, 255, 255));
+    //pAnimator->LoadAnimation(L"animation_data\\player_roll.anim", RGB(255, 255, 255));
+    //pAnimator->LoadAnimation(L"animation_data\\player_run_to_idle.anim", RGB(255, 255, 255));
+    //pAnimator->LoadAnimation(L"animation_data\\player_jump_to_land.anim", RGB(255, 255, 255));
+    //pAnimator->LoadAnimation(L"animation_data\\player_run.anim", RGB(255, 255, 255));
+
+    
+    CTexture* pTexIdle = CResMgr::GetInstance()->LoadTexture(L"player_idle_anim", L"texture\\character\\player\\player_idle.png", RGB(255, 255, 255));
+    CTexture* pTexIdleToRun = CResMgr::GetInstance()->LoadTexture(L"player_idle_to_run_anim", L"texture\\character\\player\\player_idle_to_run.png", RGB(255, 255, 255));
+    CTexture* pTexRun = CResMgr::GetInstance()->LoadTexture(L"player_run_anim", L"texture\\character\\player\\player_run.png", RGB(255, 255, 255));
+    CTexture* pTexJump = CResMgr::GetInstance()->LoadTexture(L"player_jump_anim", L"texture\\character\\player\\player_jump.png", RGB(255, 255, 255));
+    CTexture* pTexFall = CResMgr::GetInstance()->LoadTexture(L"player_fall_anim", L"texture\\character\\player\\player_fall.png", RGB(255, 255, 255));
+    CTexture* pTexRoll = CResMgr::GetInstance()->LoadTexture(L"player_roll_anim", L"texture\\character\\player\\player_roll.png", RGB(255, 255, 255));
+    CTexture* pTexRunToIdle = CResMgr::GetInstance()->LoadTexture(L"player_run_to_idle_anim", L"texture\\character\\player\\player_run_to_idle.png", RGB(255, 255, 255));
+    CTexture* pTexJumpToLand = CResMgr::GetInstance()->LoadTexture(L"player_jump_to_land_anim", L"texture\\character\\player\\player_jump_to_land.png", RGB(255, 255, 255));
+    
+    
+    pAnimator->CreateAnimation(L"player_idle", pTexIdle, Vec2(0.f, 0.f), Vec2(36.f, 35.f), Vec2(36.f, 0.f), Vec2(0.f, 0.f), 0.1f, 11);
+    pAnimator->CreateAnimation(L"player_idle_to_run", pTexIdleToRun, Vec2(0.f, 0.f), Vec2(44.f, 32.f), Vec2(44.f, 0.f), Vec2(0.f, 0.f), 0.04f, 4);
+    pAnimator->CreateAnimation(L"player_run", pTexRun, Vec2(0.f, 0.f), Vec2(44.f, 32.f), Vec2(44.f, 0.f), Vec2(0.f, 0.f), 0.1f, 10);
+    pAnimator->CreateAnimation(L"player_jump", pTexJump, Vec2(0.f, 0.f), Vec2(32.f, 42.f), Vec2(32.f, 0.f), Vec2(0.f, 0.f), 0.1f, 4);
+    pAnimator->CreateAnimation(L"player_fall", pTexFall, Vec2(0.f, 0.f), Vec2(42.f, 48.f), Vec2(42.f, 0.f), Vec2(0.f, 0.f), 0.1f, 4);
+    pAnimator->CreateAnimation(L"player_roll", pTexRoll, Vec2(0.f, 0.f), Vec2(48.f, 33.f), Vec2(48.f, 0.f), Vec2(0.f, 0.f), 0.05f, 7);
+    pAnimator->CreateAnimation(L"player_run_to_idle", pTexRunToIdle, Vec2(0.f, 0.f), Vec2(52.f, 36.f), Vec2(52.f, 0.f), Vec2(0.f, 0.f), 0.08f, 5);
+    pAnimator->CreateAnimation(L"player_jump_to_land", pTexJumpToLand, Vec2(0.f, 0.f), Vec2(34.f, 35.f), Vec2(34.f, 0.f), Vec2(0.f, 0.f), 0.02f, 5);
+    
+    
+   //pAnimator->FindAnimation(L"player_idle")->Save(L"animation_data\\player_idle.anim");
+   //pAnimator->FindAnimation(L"player_idle_to_run")->Save(L"animation_data\\player_idle_to_run.anim");
+   //pAnimator->FindAnimation(L"player_run")->Save(L"animation_data\\player_run.anim");
+   //pAnimator->FindAnimation(L"player_jump")->Save(L"animation_data\\player_jump.anim");
+   //pAnimator->FindAnimation(L"player_fall")->Save(L"animation_data\\player_fall.anim");
+   //pAnimator->FindAnimation(L"player_roll")->Save(L"animation_data\\player_roll.anim");
+   //pAnimator->FindAnimation(L"player_run_to_idle")->Save(L"animation_data\\player_run_to_idle.anim");
+   //pAnimator->FindAnimation(L"player_jump_to_land")->Save(L"animation_data\\player_jump_to_land.anim");
+
+    
+    pPlayerObj->AddComponent(pAnimator);
+    
+    
+    CRigidBody* pRb = new CRigidBody();
+    //pRb->SetFricCoeff(0.f);
+    pPlayerObj->AddComponent(pRb);
+    
+    
+    CGravity* pGrav = new CGravity();
+    pGrav->SetGravityMag(1500.f);
+    pPlayerObj->AddComponent(pGrav);
+    
+    
+    CStateMachine* pFSM = new CStateMachine();
+    pFSM->AddState(new CPlayerIdleState);
+    pFSM->AddState(new CPlayerRunState);
+    pFSM->AddState(new CPlayerJumpState);
+    pFSM->AddState(new CPlayerLandState);
+    pFSM->AddState(new CRunToIdleState);
+    pFSM->AddState(new CIdleToRunState);
+    pFSM->AddState(new CPlayerRollState);
+    pPlayerObj->AddComponent(pFSM);
+    pFSM->SetCurState(L"player_idle");
+    
 
 
+    // Prefab에 만들어둔 obj 등록
     CPrefab* pPlayerPrefab = new CPrefab();
     pPlayerPrefab->RegisterOriginObj(pPlayerObj);
-
+    
+    // prefab 저장
     wstring strPath = CPathMgr::GetInstance()->GetContentPath();
     strPath += L"prefab\\player.pref";
 
-    //pPlayerPrefab->Save(strPath);
+    pPlayerPrefab->Save(strPath);
+    
+    delete pPlayerObj;
+    delete pPlayerPrefab;
+}
+
+void LoadGameResources()
+{
+    wstring strPath = CPathMgr::GetInstance()->GetContentPath();
+    strPath += L"prefab\\player.pref";
+
+    // prefab 불러오기
+    CPrefab* pPlayerPrefab = new CPrefab();
 
     pPlayerPrefab->Load(strPath);
-    
+
+    // ResMgr map에 prefab 등록
     CResMgr::GetInstance()->RegisterPrefab(L"player_prefab", pPlayerPrefab);
 }

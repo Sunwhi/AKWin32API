@@ -1,11 +1,20 @@
 
+#include "C:\Users\sunwh\Documents\AKWin32API\Engine\CEngineFactory.cpp"
+
+
 #include "C:\Users\sunwh\Documents\AKWin32API\Engine\CGravity.cpp"
 
 
-#include "C:\Users\sunwh\Documents\AKWin32API\Engine\CGround.cpp"
-
-
 #include "C:\Users\sunwh\Documents\AKWin32API\Engine\CPalleteUI.cpp"
+
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Engine\CPrefab.cpp"
+
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Engine\CPrefabMgr.cpp"
+
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Engine\CScript.cpp"
 
 
 #include "C:\Users\sunwh\Documents\AKWin32API\Engine\CSound.cpp"
@@ -27,7 +36,4 @@
 
 
 #include "C:\Users\sunwh\Documents\AKWin32API\Engine\CCamera.cpp"
-
-
-#include "C:\Users\sunwh\Documents\AKWin32API\Engine\CCollider.cpp"
 

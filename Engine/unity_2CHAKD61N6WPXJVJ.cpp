@@ -1,8 +1,20 @@
 
+#include "C:\Users\sunwh\Documents\AKWin32API\Engine\CRes.cpp"
+
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Engine\CResMgr.cpp"
+
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Engine\CScene.cpp"
+
+
+#include "C:\Users\sunwh\Documents\AKWin32API\Engine\CSceneMgr.cpp"
+
+
 #include "C:\Users\sunwh\Documents\AKWin32API\Engine\CState.cpp"
 
 
-#include "C:\Users\sunwh\Documents\AKWin32API\Engine\CTexComponent.cpp"
+#include "C:\Users\sunwh\Documents\AKWin32API\Engine\CSpriteRenderer.cpp"
 
 
 #include "C:\Users\sunwh\Documents\AKWin32API\Engine\CTexture.cpp"
@@ -21,7 +33,4 @@
 
 
 #include "C:\Users\sunwh\Documents\AKWin32API\Engine\CUIMgr.cpp"
-
-
-#include "C:\Users\sunwh\Documents\AKWin32API\Engine\Dummy_CUIMgr.cpp"
 

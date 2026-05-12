@@ -27,6 +27,12 @@ void CPrefab::Load(wstring _strPath)
 	_wfopen_s(&pFile, _strPath.c_str(), L"rb");
 	assert(pFile);
 
+	if (m_pOriginObj != nullptr)
+	{
+		delete m_pOriginObj;
+	}
+	m_pOriginObj = new CObject();
+
 	m_pOriginObj->LoadData(pFile);
 
 	fclose(pFile);
