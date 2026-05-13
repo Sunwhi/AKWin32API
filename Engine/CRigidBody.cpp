@@ -15,7 +15,7 @@ CRigidBody::CRigidBody()
 CRigidBody::CRigidBody(CRigidBody& _origin)
 	: m_vForce{}, m_vAccel{}, m_vVelocity{}, m_fMass{ _origin.m_fMass }, 
 	m_fFricCoeff {_origin.m_fFricCoeff}, m_fMaxSpeedX{ _origin.m_fMaxSpeedX }, 
-	m_fMaxSpeedY{ m_fMaxSpeedY }
+	m_fMaxSpeedY{ _origin.m_fMaxSpeedY }
 {
 	m_eCompType = COMP_TYPE::RIGIDBODY;
 }

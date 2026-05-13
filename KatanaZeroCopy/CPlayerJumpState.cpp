@@ -92,5 +92,5 @@ void CPlayerJumpState::Enter()
 
 CState* CPlayerJumpState::Clone()
 {
-    return new CPlayerJumpState;
+    return new CPlayerJumpState(*this);
 }

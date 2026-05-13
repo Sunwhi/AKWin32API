@@ -43,5 +43,5 @@ void CPlayerLandState::Enter()
 
 CState* CPlayerLandState::Clone()
 {
-    return nullptr;
+    return new CPlayerLandState(*this);
 }

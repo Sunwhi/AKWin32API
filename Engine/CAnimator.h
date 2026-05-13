@@ -29,6 +29,7 @@ public:
     void SetDir(int _iDir) { m_iDir = _iDir; }
 
     CAnimation* GetCurAnim() { return m_pCurAnim; }
+    void SetCurAnim(CAnimation* _pAnim) { m_pCurAnim = _pAnim; }
 
 public:
     virtual void render(HDC _dc) override;

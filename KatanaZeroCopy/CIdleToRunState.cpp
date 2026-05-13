@@ -44,5 +44,5 @@ void CIdleToRunState::Enter()
 
 CState* CIdleToRunState::Clone()
 {
-    return nullptr;
+    return new CIdleToRunState(*this);
 }

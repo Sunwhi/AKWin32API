@@ -360,7 +360,7 @@ void CreatePlayerPrefab()
     pAnimator->CreateAnimation(L"player_run_to_idle", pTexRunToIdle, Vec2(0.f, 0.f), Vec2(52.f, 36.f), Vec2(52.f, 0.f), Vec2(0.f, 0.f), 0.08f, 5);
     pAnimator->CreateAnimation(L"player_jump_to_land", pTexJumpToLand, Vec2(0.f, 0.f), Vec2(34.f, 35.f), Vec2(34.f, 0.f), Vec2(0.f, 0.f), 0.02f, 5);
     
-    
+
    //pAnimator->FindAnimation(L"player_idle")->Save(L"animation_data\\player_idle.anim");
    //pAnimator->FindAnimation(L"player_idle_to_run")->Save(L"animation_data\\player_idle_to_run.anim");
    //pAnimator->FindAnimation(L"player_run")->Save(L"animation_data\\player_run.anim");
@@ -375,7 +375,6 @@ void CreatePlayerPrefab()
     
     
     CRigidBody* pRb = new CRigidBody();
-    //pRb->SetFricCoeff(0.f);
     pPlayerObj->AddComponent(pRb);
     
     

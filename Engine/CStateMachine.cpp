@@ -10,7 +10,7 @@ CStateMachine::CStateMachine()
 }
 
 CStateMachine::CStateMachine(const CStateMachine& _origin)
-	: m_pCurState{ _origin.m_pCurState }
+	: m_pCurState{ nullptr }
 {
 	m_eCompType = COMP_TYPE::FSM;
 
@@ -19,7 +19,11 @@ CStateMachine::CStateMachine(const CStateMachine& _origin)
 	for (; iter != _origin.m_mapState.end(); ++iter)
 	{
 		wstring eState = iter->first;
+		// 여기서 얕은 복사로 Prefab의 FSM 주소를 가지고 있는 PlayerState들이 복사된다.
 		CState* pState = iter->second->Clone();
+		// 여기서 직접 설정함으로써 Prefab이 아닌 새롭게 instantiate한 Player Obj 속 FSM 주소를 가져야한다.
+		pState->SetFSM(this);
+		
 
 		m_mapState.insert(make_pair(eState, pState));	// 1번
 		//m_mapState[eState] = pState;					// 2번

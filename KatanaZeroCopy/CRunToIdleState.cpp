@@ -71,6 +71,6 @@ void CRunToIdleState::Enter()
 
 CState* CRunToIdleState::Clone()
 {
-    return nullptr;
+    return new CRunToIdleState(*this);
 }
 

@@ -76,5 +76,5 @@ void CPlayerRollState::Enter()
 
 CState* CPlayerRollState::Clone()
 {
-    return nullptr;
+    return new CPlayerRollState(*this);
 }

@@ -132,6 +132,15 @@ void CAnimator::SaveComponent(FILE* _pFile)
 	}
 
 	fwrite(&m_bRepeat, sizeof(bool), 1, _pFile);
+
+	//// CurAnimation key저장
+	//if (m_pCurAnim != nullptr)
+	//{
+	//	wstring strName = m_pCurAnim->GetName();
+	//	size_t iNameLen = strName.length();
+	//	fwrite(&iNameLen, sizeof(size_t), 1, _pFile);
+	//	fwrite(strName.c_str(), sizeof(wchar_t), iNameLen, _pFile);
+	//}
 }
 
 void CAnimator::LoadComponent(FILE* _pFile)
@@ -166,6 +175,17 @@ void CAnimator::LoadComponent(FILE* _pFile)
 	}
 
 	fread(&m_bRepeat, sizeof(bool), 1, _pFile);
+
+
+	//// CurAnimation 불러오기
+	//wchar_t szKey[256];
+	//size_t iKeyLen;
+	//fread(&iKeyLen, sizeof(size_t), 1, _pFile);
+	//fread(szKey, sizeof(wchar_t), iKeyLen, _pFile);
+	//
+	//iter = m_mapAnim.find(szKey);
+	//m_pCurAnim = iter->second;
+
 	m_iDir = 1;
 	m_pCurAnim = nullptr;
 }

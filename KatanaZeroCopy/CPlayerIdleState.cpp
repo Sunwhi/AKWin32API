@@ -29,7 +29,7 @@ void CPlayerIdleState::update()
 		m_pFSM->ChangeState(L"player_jump");
 		return;
 	}
-
+	
 
 	if (KEY_TAP(KEY::A))
 	{
@@ -77,5 +77,5 @@ void CPlayerIdleState::Enter()
 
 CState* CPlayerIdleState::Clone()
 {
-	return new CPlayerIdleState;
+	return new CPlayerIdleState(*this);
 }

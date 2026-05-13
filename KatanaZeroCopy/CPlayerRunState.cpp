@@ -118,5 +118,5 @@ void CPlayerRunState::Enter()
 
 CState* CPlayerRunState::Clone()
 {
-	return new CPlayerRunState();
+	return new CPlayerRunState(*this);
 }

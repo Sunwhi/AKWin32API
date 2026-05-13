@@ -89,8 +89,8 @@ void CScene_Stage1::Enter()
 	//m_pPlayer = new CPlayer(Vec2(0.f,0.f), Vec2(30.f,30.f));
 	AddObject(pPlayer, GROUP_TYPE::PLAYER);
 
-	//CStateMachine* pFSM = (CStateMachine*)pPlayer->GetComponent(COMP_TYPE::FSM);
-	//pFSM->SetCurState(L"player_idle");
+	CStateMachine* pFSM = (CStateMachine*)pPlayer->GetComponent(COMP_TYPE::FSM);
+	pFSM->SetCurState(L"player_idle");
 }
 
 void CScene_Stage1::Exit()
