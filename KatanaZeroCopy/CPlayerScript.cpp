@@ -23,7 +23,6 @@ CPlayerScript::~CPlayerScript()
 
 void CPlayerScript::update()
 {
-	//update_skill();
 	update_KeyPressed();
 	update_tile_collide();
 }
@@ -42,6 +41,15 @@ void CPlayerScript::update_KeyPressed()
 
 void CPlayerScript::update_tile_collide()
 {
+	// 官蹿 面倒贸府
+	floor_tile_collide();
+
+	// 寒 面倒贸府
+	wall_tile_collide();
+}
+
+void CPlayerScript::floor_tile_collide()
+{	
 	CScene* pCurScene = CSceneMgr::GetInstance()->GetCurScene();
 	vector<CObject*> vecTM = pCurScene->GetGroupObject(GROUP_TYPE::TILEMAP);
 	
@@ -88,16 +96,8 @@ void CPlayerScript::update_tile_collide()
 	}
 }
 
-void CPlayerScript::update_skill()
+void CPlayerScript::wall_tile_collide()
 {
-	if (KEY_TAP(KEY::M))
-	{
-		//CSpreadShoot* pSS = (CSpreadShoot*)m_pOwner->GetComponent(COMP_TYPE::SHOOT);
-		//if (pSS != nullptr)
-		//{
-		//	pSS->CreateMissile();
-		//}
-	}
 }
 
 CComponent* CPlayerScript::Clone()

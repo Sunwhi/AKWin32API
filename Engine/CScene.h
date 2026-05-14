@@ -26,8 +26,8 @@ public:
 	virtual void Exit() = 0;	// 해당 씬 나올 때 호출
 
 	// Scene에 포함된 object들을 순회하며 Save,Load한다.
-	//virtual void SaveSceneData(const wstring& _strPath);
-	//virtual void LoadSceneData(const wstring& _strPath);
+	virtual void SaveSceneData(const wstring& _strRelativePath);
+	virtual void LoadSceneData(const wstring& _strRelativePath);
 
 public:
 	void update_objects();

@@ -10,7 +10,7 @@ enum class TILE_LAYER
 
 class CTexture;
 class CTileMap :
-    public CObject
+    public CComponent
 {
 
 private:
@@ -26,8 +26,6 @@ public:
 
 public:
     virtual void render(HDC _dc);
-    virtual CObject* CloneObj();
-
     void render_tile(HDC _dc);
 
 public:
@@ -69,7 +67,10 @@ public:
 public:
     virtual void SaveTMData(const wstring& _strRelativePath);
     virtual void LoadTMData(const wstring& _strRelativePath);
+    virtual void SaveComponent(FILE* _pFile) override;
+    virtual void LoadComponent(FILE* _pFile) override;
 
+    virtual CComponent* Clone() override;
 public:
     CTileMap();
     CTileMap(Vec2 _vGrid, int _iPixelSize, CTexture* _pTex);

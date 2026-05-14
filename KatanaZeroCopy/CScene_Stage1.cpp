@@ -77,7 +77,7 @@ void CScene_Stage1::Enter()
 
 	FILE* pFile = nullptr;
 	m_pTileMap = new CTileMap();
-	m_pTileMap->LoadTMData(L"tilemap\\stage01");
+	m_pTileMap->LoadTMData(L"tilemap\\stage01(2)");
 	m_pTileMap->SetPos(Vec2(0.f, 0.f));
 	AddObject(m_pTileMap, GROUP_TYPE::TILEMAP);
 

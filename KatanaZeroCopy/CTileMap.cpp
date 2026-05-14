@@ -107,9 +107,6 @@ void CTileMap::SaveTMData(const wstring& _strRelativePath)
 	FILE* pFile = nullptr;
 	_wfopen_s(&pFile, strPath.c_str(), L"wb");
 
-	// ObjectGroup
-	GROUP_TYPE eGroup = GetGroup();
-	fwrite(&eGroup, sizeof(GROUP_TYPE), 1, pFile);
 
 	// m_pOriginTex
 	wstring strOrgKey = m_pOriginTex->GetKey();
@@ -190,7 +187,79 @@ void CTileMap::LoadTMData(const wstring& _strRelativePath)
 	fclose(pFile);
 }
 
-CObject* CTileMap::CloneObj()
+void CTileMap::SaveComponent(FILE* _pFile)
+{	
+	// m_pOriginTex
+	wstring strOrgKey = m_pOriginTex->GetKey();
+	wstring strOrgRelativePath = m_pOriginTex->GetRelativePath();
+	size_t iKeyLen = strOrgKey.length();
+	size_t iPathLen = strOrgRelativePath.length();
+
+	const wchar_t* szBuffer = strOrgKey.c_str();
+	fwrite(&iKeyLen, sizeof(size_t), 1, _pFile);
+	fwrite(szBuffer, sizeof(wchar_t), iKeyLen, _pFile);
+
+	szBuffer = strOrgRelativePath.c_str();
+	fwrite(&iPathLen, sizeof(size_t), 1, _pFile);
+	fwrite(szBuffer, sizeof(wchar_t), iPathLen, _pFile);
+
+	// m_vGridCount
+	fwrite(&m_vGridCount, sizeof(float), 2, _pFile);
+
+	// m_iTileSize
+	fwrite(&m_iTileSize, sizeof(int), 1, _pFile);
+
+	// m_vecTile
+	fwrite(m_vecTile[0].data(), sizeof(tTile), m_vecTile[0].size(), _pFile);
+	fwrite(m_vecTile[1].data(), sizeof(tTile), m_vecTile[1].size(), _pFile);
+}
+
+void CTileMap::LoadComponent(FILE* _pFile)
+{
+	// m_pOriginTex
+	size_t iKeyLen = 0;
+	size_t iPathLen = 0;
+
+	// Key 불러오기
+	fread(&iKeyLen, sizeof(size_t), 1, _pFile);
+	wstring strKey;
+	strKey.resize(iKeyLen);
+	fread(&strKey[0], sizeof(wchar_t), iKeyLen, _pFile);
+
+	// RelativePath 불러오기
+	fread(&iPathLen, sizeof(size_t), 1, _pFile);
+	wstring strRelativePath;
+	strRelativePath.resize(iPathLen);
+	fread(&strRelativePath[0], sizeof(wchar_t), iPathLen, _pFile);
+
+
+	// m_pOriginTex
+	CTexture* pTMOriginTex = CResMgr::GetInstance()->LoadTexture(strKey, strRelativePath, RGB(255, 255, 255));
+	SetOriginTex(pTMOriginTex);
+
+	// m_vGridCount
+	Vec2 vGridCount;
+	fread(&vGridCount, sizeof(float), 2, _pFile);
+	SetGridCount(vGridCount);
+
+	// m_iTileSize
+	int iTileSize;
+	fread(&iTileSize, sizeof(int), 1, _pFile);
+	SetTileSize(iTileSize);
+
+	// m_vecTile
+	vector<tTile>* pVecTile = GetTMVecTile();
+	size_t iVecSize = (size_t)vGridCount.x * (size_t)vGridCount.y;
+	pVecTile[0].clear();
+	pVecTile[1].clear();
+	pVecTile[0].resize(iVecSize);	// 사이즈만큼 메모리 공간을 잡아야함.
+	pVecTile[1].resize(iVecSize);	// 사이즈만큼 메모리 공간을 잡아야함.
+
+	fread(pVecTile[0].data(), sizeof(tTile), iVecSize, _pFile);
+	fread(pVecTile[1].data(), sizeof(tTile), iVecSize, _pFile);
+}
+
+CComponent* CTileMap::Clone()
 {
 	return new CTileMap(m_vGridCount, m_iTileSize, m_pOriginTex);
 }
