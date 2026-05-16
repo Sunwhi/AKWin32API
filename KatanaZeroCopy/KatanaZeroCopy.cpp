@@ -251,6 +251,11 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         case IDM_EXIT:
             DestroyWindow(hWnd);
             break;
+        case ID_MENU_OPEN_PREFAB:
+            // TODO : 시간되면 디커플링
+            CScene_Tool* pToolScene = (CScene_Tool*)CSceneMgr::GetInstance()->GetScene(SCENE_TYPE::TOOL);
+            pToolScene->LoadPrefabExOpen();
+            break;
         default:
             return DefWindowProc(hWnd, message, wParam, lParam);
         }

@@ -20,7 +20,7 @@
 
 CScene_Tool::CScene_Tool()
 	: CScene(SCENE_TYPE::TOOL), m_pUI{ nullptr }, m_vGridCount{}, m_pTileset{ nullptr }
-	, m_pTileMap{ nullptr }, m_iTileSize{ 36 },  m_vToolResolution{ Vec2(1920.f,1200.f) }
+	, m_pTileMapObj{ nullptr }, m_pTileMapComp{ nullptr }, m_iTileSize { 36 }, m_vToolResolution{ Vec2(1920.f,1200.f) }
 	, m_eCurLayer{ TILE_LAYER::WALL }, m_pPallete{ nullptr }, m_vPalleteSize{ 500.f,500.f }
 	, m_eBrushSource{ BRUSH_SOURCE::END }, m_eEditType{ EDIT_TYPE::NONE }
 {
@@ -71,7 +71,7 @@ void CScene_Tool::update()
 		update_pallete();
 	}
 
-	if (m_pTileMap != nullptr)
+	if (m_pTileMapObj != nullptr)
 	{
 		// Tilemap 건드리는 update
 		update_tilemap();
@@ -169,17 +169,17 @@ void CScene_Tool::update_tilemap()
 	Vec2 vMousePos = MOUSE_POS;
 	vMousePos = CCamera::GetInstance()->GetRealPos(vMousePos);
 
-	Vec2 vTMGridCount = m_pTileMap->GetGridCount();
-	int iTileSize = m_pTileMap->GetTileSize();
+	Vec2 vTMGridCount = m_pTileMapComp->GetGridCount();
+	int iTileSize = m_pTileMapComp->GetTileSize();
 
 	// UI Palette랑 마우스가 겹치지 않을때.
 	if(!m_pPallete->IsMouseOn())
 	{
 		// 타일 맵 안에 마우스가 있을 때에만 상호작용
-		if (vMousePos.x > m_pTileMap->GetPos().x &&
-			vMousePos.y > m_pTileMap->GetPos().y &&
-			vMousePos.x < m_pTileMap->GetPos().x + m_iTileSize * vTMGridCount.x &&
-			vMousePos.y < m_pTileMap->GetPos().y + m_iTileSize * vTMGridCount.y)
+		if (vMousePos.x > m_pTileMapObj->GetPos().x &&
+			vMousePos.y > m_pTileMapObj->GetPos().y &&
+			vMousePos.x < m_pTileMapObj->GetPos().x + m_iTileSize * vTMGridCount.x &&
+			vMousePos.y < m_pTileMapObj->GetPos().y + m_iTileSize * vTMGridCount.y)
 		{
 			int iXGridIdx = (int)vMousePos.x / iTileSize;
 			int iYGridIdx = (int)vMousePos.y / iTileSize;
@@ -192,22 +192,22 @@ void CScene_Tool::update_tilemap()
 				// spoid 상태에서 좌클릭으로 바로 그릴 수 있게
 				if (m_eEditType == EDIT_TYPE::DRAW || m_eEditType == EDIT_TYPE::SPOID)
 				{
-					m_pTileMap->SetTileInfo(m_eCurLayer, iTMIdx, m_tBrush.iImgIdx, m_tBrush.bSolid);
+					m_pTileMapComp->SetTileInfo(m_eCurLayer, iTMIdx, m_tBrush.iImgIdx, m_tBrush.bSolid);
 				}
 				else if (m_eEditType == EDIT_TYPE::ERASE)
 				{
-					m_pTileMap->SetTileInfo(m_eCurLayer, iTMIdx, -1, false);
+					m_pTileMapComp->SetTileInfo(m_eCurLayer, iTMIdx, -1, false);
 				}
 				else if (m_eEditType == EDIT_TYPE::SOLID)
 				{
-					tTile tile = m_pTileMap->GetTileInfo(m_eCurLayer, iTMIdx);
-					m_pTileMap->SetTileSolid(m_eCurLayer, iTMIdx, true);
+					tTile tile = m_pTileMapComp->GetTileInfo(m_eCurLayer, iTMIdx);
+					m_pTileMapComp->SetTileSolid(m_eCurLayer, iTMIdx, true);
 				}
 			}
 			else if (KEY_TAP(KEY::RBTN))
 			{
 				tTile tile = {};
-				tile = m_pTileMap->GetTileInfo(m_eCurLayer, iTMIdx);
+				tile = m_pTileMapComp->GetTileInfo(m_eCurLayer, iTMIdx);
 				m_tBrush = tile;
 				SetBrush(tile, BRUSH_SOURCE::TILEMAP);
 			}
@@ -223,7 +223,7 @@ void CScene_Tool::render(HDC _dc)
 
 	// tilemap의 격자는 tool scene에서 그린다. -> 다른 씬에서는 안 그려지게
 	// 타일위에 그려지기 위해 TileMap의 render 아래에서 실행.
-	if (m_pTileMap != nullptr)
+	if (m_pTileMapObj != nullptr)
 	{
 		render_tilemap_grid(_dc);
 	}
@@ -250,10 +250,10 @@ void CScene_Tool::render_tilemap_grid(HDC _dc)
 	float fRightBound = vCurLook.x + vResolution.x / 2;
 	float fBottomBound = vCurLook.y + vResolution.y / 2;
 
-	int iXGridCount = (int)m_pTileMap->GetGridCount().x;
-	int iYGridCount = (int)m_pTileMap->GetGridCount().y;
+	int iXGridCount = (int)m_pTileMapComp->GetGridCount().x;
+	int iYGridCount = (int)m_pTileMapComp->GetGridCount().y;
 
-	vector<tTile>* vecTile = m_pTileMap->GetTMVecTile();
+	vector<tTile>* vecTile = m_pTileMapComp->GetTMVecTile();
 	for (int i = 0; i < iYGridCount; i++)
 	{
 		for (int j = 0; j < iXGridCount; j++)
@@ -325,7 +325,7 @@ void CScene_Tool::render_selected_tile(HDC _dc)
 		}
 		else if (m_eBrushSource == BRUSH_SOURCE::TILEMAP)
 		{
-			int iTileSize = m_pTileMap->GetTileSize();
+			int iTileSize = m_pTileMapComp->GetTileSize();
 			int iXGridCount = m_pTileset->GetWidth() / iTileSize;
 			int iYGridCount = m_pTileset->GetHeight() / iTileSize;
 
@@ -410,9 +410,9 @@ void CScene_Tool::LoadTex(const wstring& _strKey, wstring& _strRelativePath)
 
 
 	// 만약 새 TileMap 생성을 이미지 로드보다 먼저 했다면 TileMap의 OriginTex가 nullptr이므로 새롭게 할당시켜줌.
-	if (m_pTileMap != nullptr && m_pTileMap->GetOriginTex() == nullptr)
+	if (m_pTileMapObj != nullptr && m_pTileMapComp->GetOriginTex() == nullptr)
 	{
-		m_pTileMap->SetOriginTex(m_pTileset);
+		m_pTileMapComp->SetOriginTex(m_pTileset);
 	}
 }
 
@@ -529,7 +529,7 @@ void CScene_Tool::LoadFileExOpen()
 	strTileFolder += L"tilemap";
 
 	ofn.lpstrInitialDir = strTileFolder.c_str();
-	ofn.Flags = OFN_OVERWRITEPROMPT;
+	ofn.Flags = OFN_FILEMUSTEXIST;
 
 	// Modal
 	if (GetOpenFileName(&ofn))
@@ -541,6 +541,34 @@ void CScene_Tool::LoadFileExOpen()
 
 		m_pTileMap->LoadTMData(strRelativePath);
 		//LoadSceneData(szName);
+	}
+}
+
+void CScene_Tool::LoadPrefabExOpen()
+{
+	wchar_t szName[256] = {};
+
+	OPENFILENAME ofn = {};
+
+	ofn.lStructSize = sizeof(OPENFILENAME);
+	ofn.hwndOwner = CCore::GetInstance()->GetMainHwnd();
+	ofn.lpstrFile = szName;
+	ofn.nMaxFile = 256;//sizeof(szName);
+	ofn.lpstrFilter = L"All Files\0*.*\0pref Files\0*.pref\0\0";
+	ofn.nFilterIndex = 0;
+	ofn.lpstrFileTitle = nullptr;
+	ofn.nMaxFileTitle = 0;
+
+	wstring strTileFolder = CPathMgr::GetInstance()->GetContentPath();
+	strTileFolder += L"prefab";
+
+	ofn.lpstrInitialDir = strTileFolder.c_str();
+	ofn.Flags = OFN_FILEMUSTEXIST;
+
+	// Modal
+	if (GetOpenFileName(&ofn))
+	{
+
 	}
 }
 
@@ -591,6 +619,9 @@ void ChangeScene(DWORD_PTR, DWORD_PTR)
 	EvChangeScene(SCENE_TYPE::START);
 }
 
+
+
+
 // =======================
 // Title Count Window Proc
 // =======================
@@ -616,23 +647,30 @@ INT_PTR CALLBACK TileCountProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lP
 			CScene_Tool* pToolScene = dynamic_cast<CScene_Tool*>(pCurScene);
 			assert(pToolScene);
 
+			// ===================
 			// Tilemap 생성
-			CTileMap* pNewTM = new CTileMap(Vec2((float)iXCount, (float)iYCount), 36, pToolScene->GetTileSetTex());
-			CTileMap* pCurTM = pToolScene->GetTileMap();
+			// ===================
+			CObject* pTileMapObj = new CObject();
+			// TileSet Texture 없으면?
+			CTileMap* pTileMapComp = new CTileMap(Vec2((float)iXCount, (float)iYCount), 36, pToolScene->GetTileSetTex());
+			pTileMapObj->AddComponent(pTileMapComp);
+
+			CObject* pCurTM = pToolScene->GetTileMapObj();
 
 
 			// 타일맵이 없는 경우에만 새로 addobject
 			if (pCurTM == nullptr)
 			{
-				pToolScene->AddObject(pNewTM, GROUP_TYPE::TILEMAP);
+				pToolScene->AddObject(pTileMapObj, GROUP_TYPE::TILEMAP);
 			}
 			else
 			{
 				EvDeleteObject(pCurTM);
-				pToolScene->AddObject(pNewTM, GROUP_TYPE::TILEMAP);
+				pToolScene->AddObject(pTileMapObj, GROUP_TYPE::TILEMAP);
 			}
 			// 이미 TileMap이 존재한다면 새로 대체하여 setting한다
-			pToolScene->SetTileMap(pNewTM);
+			pToolScene->SetTileMapObj(pTileMapObj);
+			pToolScene->SetTileMapComp(pTileMapComp);
 
 			EndDialog(hDlg, LOWORD(wParam));
 			return (INT_PTR)TRUE;

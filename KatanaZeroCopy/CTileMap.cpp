@@ -12,11 +12,14 @@
 CTileMap::CTileMap()
 	: m_pOriginTex{}, m_vGridCount{}, m_iTileSize{}, m_vecTile{}
 {
+	m_eCompType = COMP_TYPE::TILEMAP;
 }
 
 CTileMap::CTileMap(Vec2 _vGrid, int _iPixelSize, CTexture* _pTex)
 	: m_pOriginTex{ _pTex }, m_vGridCount{ _vGrid }, m_iTileSize{ _iPixelSize }, m_vecTile{}
 {
+	m_eCompType = COMP_TYPE::TILEMAP;
+
 	m_vecTile[0].resize((size_t)m_vGridCount.x * (size_t)m_vGridCount.y);	// 필요한 tile index만큼 미리 할당
 	m_vecTile[1].resize((size_t)m_vGridCount.x * (size_t)m_vGridCount.y);	
 }

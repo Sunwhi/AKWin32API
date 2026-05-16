@@ -20,8 +20,9 @@ enum class BRUSH_SOURCE
 
 class CUI;
 class CTexture;
-class CTileMap;
 class CPalleteUI;
+class CComponent;
+class CTileMap;
 class CScene_Tool :
     public CScene
 {
@@ -44,8 +45,8 @@ private:
     int             m_iTileSize;        // 타일 하나 가로세로 크기 36x36
 
 
-    CTileMap*       m_pTileMap;         // 옮길 타일을 배치할 새로운 타일맵
-                                        // 현재 메뉴바에 타일생성하면 new 할당됨
+    CObject*        m_pTileMapObj;         // 옮길 타일을 배치할 새로운 타일맵, 현재 메뉴바에 타일생성하면 new 할당됨
+    CTileMap*     m_pTileMapComp;        // 컴포넌트 캐싱. tilemap 만들어질 때 받아옴. obj와 관계에서 댕글링 포인터 주의!!!!
 
 public:
     virtual void update() override; 
@@ -65,8 +66,11 @@ public:
 public:
     void SetGridIdx(Vec2 _vGrid) { m_vGridCount = _vGrid; }
 
-    void SetTileMap(CTileMap* _pTM) { m_pTileMap = _pTM; }
-    CTileMap* GetTileMap() { return m_pTileMap; }
+    void SetTileMapObj(CObject* _pTM) { m_pTileMapObj = _pTM; }
+    CObject* GetTileMapObj() { return m_pTileMapObj; }
+
+    // 캐싱 위한 함수(1. 메뉴바에서 Tilemap  생성 / 2. Load할 때)
+    void SetTileMapComp(CComponent* _pComp) { m_pTileMapComp = _pComp; }
 
     CTexture* GetTileSetTex() { return m_pTileset; }
 
@@ -91,6 +95,8 @@ public:
     
     void LoadScene();
     void LoadFileExOpen();
+
+    void LoadPrefabExOpen();
 
 public:
     CScene_Tool();
