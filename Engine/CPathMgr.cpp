@@ -40,3 +40,16 @@ wstring CPathMgr::GetRelativePath(const wchar_t* _filepath)
 
 	return strRelativePath;
 }
+
+wstring CPathMgr::GetFileName(wstring& _strPath)
+{
+	wstring strFileName;
+
+	size_t slashIdx = _strPath.find_last_of(L'\\');
+	size_t dotIdx = _strPath.find_last_of(L'.');
+	size_t filenameLen = dotIdx - slashIdx - 1;
+	
+	strFileName = _strPath.substr(slashIdx + 1, filenameLen);
+
+	return strFileName;
+}

@@ -21,8 +21,8 @@ public:
 public:
     void RegisterOriginObj(CObject* _pObj) { m_pOriginObj = _pObj; }
 
-    void Save(wstring _strPath);
-    void Load(wstring _strPath);
+    void Save(wstring _strRelativePath);
+    void Load(wstring _strRelativePath);
 
     void SetKey(const wstring& _strKey) { CRes::SetKey(_strKey); }
     void SetRelativePath(const wstring& _strPath) { CRes::SetRelativePath(_strPath); }

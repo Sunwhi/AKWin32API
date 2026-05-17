@@ -17,6 +17,7 @@
 #include "CSelectGDI.h"
 #include "CTileMap.h"
 #include "CPalleteUI.h"
+#include "CPrefab.h"
 
 CScene_Tool::CScene_Tool()
 	: CScene(SCENE_TYPE::TOOL), m_pUI{ nullptr }, m_vGridCount{}, m_pTileset{ nullptr }
@@ -432,13 +433,13 @@ void CScene_Tool::EnterUISet()
 	CBtnUI* pBtnUI = new CBtnUI(false);
 	pBtnUI->SetPos(Vec2(20.f, 12.5f));
 	pBtnUI->SetScale(Vec2(70.f, 25.f));
-	pBtnUI->SetClickedCallBack(static_cast<SCENE_MEMFUNC>(&CScene_Tool::SaveScene), static_cast<CScene*>(this));
+	pBtnUI->SetClickedCallBack(static_cast<SCENE_MEMFUNC>(&CScene_Tool::SaveFileExOpen), static_cast<CScene*>(this));
 
 	// 버튼 2 (Load)
 	CBtnUI* pBtnUI2 = new CBtnUI(false);
 	pBtnUI2->SetPos(Vec2(110.f, 12.5f));
 	pBtnUI2->SetScale(Vec2(70.f, 25.f));
-	pBtnUI2->SetClickedCallBack(static_cast<SCENE_MEMFUNC>(&CScene_Tool::LoadScene), static_cast<CScene*>(this));
+	pBtnUI2->SetClickedCallBack(static_cast<SCENE_MEMFUNC>(&CScene_Tool::LoadFileExOpen), static_cast<CScene*>(this));
 
 
 	pPanelUI->AddChildUI(pBtnUI);
@@ -461,11 +462,6 @@ void CScene_Tool::EnterUISet()
 // SAVE & LOAD Scene
 //////////////////////////////////////////////////////////
 
-void CScene_Tool::SaveScene()
-{
-	SaveFileExOpen();
-}
-
 // 파일탐색기 오픈
 void CScene_Tool::SaveFileExOpen()
 {
@@ -477,13 +473,13 @@ void CScene_Tool::SaveFileExOpen()
 	ofn.hwndOwner = CCore::GetInstance()->GetMainHwnd();
 	ofn.lpstrFile = szName;
 	ofn.nMaxFile = 256;//sizeof(szName);
-	ofn.lpstrFilter = L"All Files\0*.*\0Tile Files\0*.tile\0\0";
+	ofn.lpstrFilter = L"All Files\0*.*\0Scene Files\0*.scene\0\0";
 	ofn.nFilterIndex = 0;
 	ofn.lpstrFileTitle = nullptr;
 	ofn.nMaxFileTitle = 0;
 
 	wstring strTileFolder = CPathMgr::GetInstance()->GetContentPath();
-	strTileFolder += L"tilemap";
+	strTileFolder += L"scene";
 
 	ofn.lpstrInitialDir = strTileFolder.c_str();
 	ofn.Flags = OFN_OVERWRITEPROMPT;
@@ -493,22 +489,31 @@ void CScene_Tool::SaveFileExOpen()
 	if (GetSaveFileName(&ofn))
 	{
 		wstring strRelativePath = CPathMgr::GetInstance()->GetRelativePath(szName);
-		m_pTileMap->SaveTMData(strRelativePath);
-		//SaveSceneData(szName);
+
+		SaveSceneData(strRelativePath);
 	}
 }
 
-
-void CScene_Tool::LoadScene()
+void CScene_Tool::SaveScene(wstring _strRelativePath)
 {
-	// 이미 타일맵이 존재하면 삭제시키고 새로운 타일맵 할당
-	if (m_pTileMap != nullptr)
+	FILE* pFile = nullptr;
+	_wfopen_s(&pFile, _strRelativePath.c_str(), L"wb");
+
+	// Scene내 Object들 돌면서 저장
+	vector<CObject*>* arrObj;
+	arrObj = GetObjArray();
+	for (UINT i = 0; i < (UINT)GROUP_TYPE::END; i++)
 	{
-		EvDeleteObject(m_pTileMap);
+		vector<CObject*>& vecObj = arrObj[i];
+		for (size_t j = 0; j < vecObj.size(); j++)
+		{
+			vecObj[j]->SaveData(pFile);
+		}
 	}
 
-	LoadFileExOpen();
+	fclose(pFile);
 }
+
 
 void CScene_Tool::LoadFileExOpen()
 {
@@ -520,13 +525,13 @@ void CScene_Tool::LoadFileExOpen()
 	ofn.hwndOwner = CCore::GetInstance()->GetMainHwnd();
 	ofn.lpstrFile = szName;
 	ofn.nMaxFile = 256;//sizeof(szName);
-	ofn.lpstrFilter = L"All Files\0*.*\0Tile Files\0*.tile\0\0";
+	ofn.lpstrFilter = L"All Files\0*.*\0Scene Files\0*.scene\0\0";
 	ofn.nFilterIndex = 0;
 	ofn.lpstrFileTitle = nullptr;
 	ofn.nMaxFileTitle = 0;
 
 	wstring strTileFolder = CPathMgr::GetInstance()->GetContentPath();
-	strTileFolder += L"tilemap";
+	strTileFolder += L"scene";
 
 	ofn.lpstrInitialDir = strTileFolder.c_str();
 	ofn.Flags = OFN_FILEMUSTEXIST;
@@ -535,14 +540,37 @@ void CScene_Tool::LoadFileExOpen()
 	if (GetOpenFileName(&ofn))
 	{
 		wstring strRelativePath = CPathMgr::GetInstance()->GetRelativePath(szName);
-
-		m_pTileMap = new CTileMap;
-		EvCreateObject(m_pTileMap, GROUP_TYPE::TILEMAP);
-
-		m_pTileMap->LoadTMData(strRelativePath);
-		//LoadSceneData(szName);
+		LoadSceneData(strRelativePath);
 	}
 }
+
+void CScene_Tool::LoadScene(wstring _strRelativePath)
+{
+	//// 이미 타일맵이 존재하면 삭제시키고 새로운 타일맵 할당
+	//if (m_pTileMap != nullptr)
+	//{
+	//	EvDeleteObject(m_pTileMap);
+	//}
+
+	FILE* pFile = nullptr;
+	_wfopen_s(&pFile, _strRelativePath.c_str(), L"rb");
+
+	// Scene내 Object들 돌면서 저장
+	vector<CObject*>* arrObj;
+	arrObj = GetObjArray();
+	for (UINT i = 0; i < (UINT)GROUP_TYPE::END; i++)
+	{
+		vector<CObject*>& vecObj = arrObj[i];
+		for (size_t j = 0; j < vecObj.size(); j++)
+		{
+			vecObj[j]->LoadData(pFile);
+		}
+	}
+
+
+	fclose(pFile);
+}
+
 
 void CScene_Tool::LoadPrefabExOpen()
 {
@@ -568,8 +596,23 @@ void CScene_Tool::LoadPrefabExOpen()
 	// Modal
 	if (GetOpenFileName(&ofn))
 	{
-
+		wstring strRelativePath = CPathMgr::GetInstance()->GetRelativePath(szName);
+		LoadPrefab(strRelativePath);
 	}
+}
+
+void CScene_Tool::LoadPrefab(wstring _strRelativePath)
+{
+	wstring strPrefabKey = CPathMgr::GetInstance()->GetFileName(_strRelativePath);
+
+	CPrefab* prefab = CResMgr::GetInstance()->LoadPrefab(strPrefabKey);
+
+	if (prefab == nullptr) return;
+
+	prefab->Load(_strRelativePath);
+
+	CObject* pPrefabObj = prefab->Instantiate();
+	AddObject(pPrefabObj, pPrefabObj->GetGroup());
 }
 
 
@@ -577,7 +620,7 @@ void CScene_Tool::LoadPrefabExOpen()
 // 현재 tilemap의 크기를 늘린다. 지금 X축만 구현되어있음
 void CScene_Tool::ResizeTileMap(Vec2 _vResize)
 {
-	vector<tTile>* vecTM = m_pTileMap->GetTMVecTile();
+	vector<tTile>* vecTM = m_pTileMapComp->GetTMVecTile();
 
 	// 새로 늘린 tilemap을 담을 새로운 tilemap
 	vector<tTile>  vecNewTM0;
@@ -593,8 +636,8 @@ void CScene_Tool::ResizeTileMap(Vec2 _vResize)
 		// 원본 tilemap크기만큼만 순회하고 복사함.
 		for (size_t iOrgIdx = 0; iOrgIdx < vecTM[0].size(); iOrgIdx++)
 		{
-			int iXDiff = (int)_vResize.x - (int)m_pTileMap->GetGridCount().x;
-			int iCurRow = (int)iOrgIdx / (int)m_pTileMap->GetGridCount().x;	// 0부터 시작
+			int iXDiff = (int)_vResize.x - (int)m_pTileMapComp->GetGridCount().x;
+			int iCurRow = (int)iOrgIdx / (int)m_pTileMapComp->GetGridCount().x;	// 0부터 시작
 			int iNewIdx = (int)iOrgIdx + (iXDiff * (iCurRow));
 
 			if (layer == 0)
@@ -608,7 +651,7 @@ void CScene_Tool::ResizeTileMap(Vec2 _vResize)
 		}
 	}
 
-	m_pTileMap->SetGridCount(_vResize);
+	m_pTileMapComp->SetGridCount(_vResize);
 	vecTM[0] = vecNewTM0;
 	vecTM[1] = vecNewTM1;
 }

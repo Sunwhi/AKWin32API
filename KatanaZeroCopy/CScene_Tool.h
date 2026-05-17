@@ -46,7 +46,7 @@ private:
 
 
     CObject*        m_pTileMapObj;         // 옮길 타일을 배치할 새로운 타일맵, 현재 메뉴바에 타일생성하면 new 할당됨
-    CTileMap*     m_pTileMapComp;        // 컴포넌트 캐싱. tilemap 만들어질 때 받아옴. obj와 관계에서 댕글링 포인터 주의!!!!
+    CTileMap*       m_pTileMapComp;        // 컴포넌트 캐싱. tilemap 만들어질 때 받아옴. obj와 관계에서 댕글링 포인터 주의!!!!
 
 public:
     virtual void update() override; 
@@ -70,7 +70,7 @@ public:
     CObject* GetTileMapObj() { return m_pTileMapObj; }
 
     // 캐싱 위한 함수(1. 메뉴바에서 Tilemap  생성 / 2. Load할 때)
-    void SetTileMapComp(CComponent* _pComp) { m_pTileMapComp = _pComp; }
+    void SetTileMapComp(CTileMap* _pComp) { m_pTileMapComp = _pComp; }
 
     CTexture* GetTileSetTex() { return m_pTileset; }
 
@@ -90,12 +90,13 @@ public:
     void LoadResTileSet();
     void LoadTex(const wstring& _strKey, wstring& _strRelativePath);
 
-    void SaveScene();
+    void SaveScene(wstring _strRelativePath);
     void SaveFileExOpen();
     
-    void LoadScene();
+    void LoadScene(wstring _strRelativePath);
     void LoadFileExOpen();
 
+    void LoadPrefab(wstring _strRelativePath);
     void LoadPrefabExOpen();
 
 public:

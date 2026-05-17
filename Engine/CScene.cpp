@@ -232,13 +232,14 @@ void CScene::SaveSceneData(const wstring& _strRelativePath)
 	// TODO : Tag를 file에 써야함
 	for (UINT i = 0; i < (UINT)GROUP_TYPE::END; i++)
 	{
+		// object 개수 저장
+		size_t iObjSize = m_arrObj[i].size();
+		fwrite(&iObjSize, sizeof(size_t), 1, pFile);
+
 		vector<CObject*>::iterator iter = m_arrObj[i].begin();
 		for (; iter != m_arrObj[i].end(); iter++)
 		{
 			CObject* pObj = *iter;
-
-			GROUP_TYPE eGroup = pObj->GetGroup();
-			fwrite(&eGroup, sizeof(GROUP_TYPE), 1, pFile);
 
 			pObj->SaveData(pFile);
 		}
@@ -255,35 +256,19 @@ void CScene::LoadSceneData(const wstring& _strRelativePath)
 	_wfopen_s(&pFile, strPath.c_str(), L"rb");
 	assert(pFile);
 
-	while (true)
+	for (UINT i = 0; i < (UINT)GROUP_TYPE::END; i++)
 	{
-		GROUP_TYPE eGroup;
-		fread(&eGroup, sizeof(GROUP_TYPE), 1, pFile);
+		size_t iObjSize = 0;
+		fread(&iObjSize, sizeof(size_t), 1, pFile);
 
-		CObject* pObj;
-
-		switch (eGroup)
+		for (size_t j = 0; j < iObjSize; j++)
 		{
-		case GROUP_TYPE::TILEMAP:
-			//pObj = new CTileMap();
-			break;
-		case GROUP_TYPE::GROUND:
-			break;
-		case GROUP_TYPE::MONSTER:
-			break;
-		case GROUP_TYPE::EFFECT:
-			break;
-		case GROUP_TYPE::PLAYER:
-			break;
-		case GROUP_TYPE::SPAWNER:
-			break;
-		case GROUP_TYPE::END:
-			break;
-		default:
-			break;
-		}
+			CObject* pObj = new CObject();
 
-		pObj->LoadData(pFile);
+			pObj->LoadData(pFile);
+
+			AddObject(pObj, (GROUP_TYPE)i);
+		}
 	}
 
 	fclose(pFile);

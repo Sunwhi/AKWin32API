@@ -20,6 +20,10 @@ private:
 
 	wstring		m_strName;
 
+
+	bool		m_bIsPrefab;
+	wstring		m_strPrefabKey;
+
 public:
 	void AddComponent(CComponent* _pComponent);
 

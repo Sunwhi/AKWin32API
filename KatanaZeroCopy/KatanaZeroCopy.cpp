@@ -408,8 +408,9 @@ void CreatePlayerPrefab()
     // prefab 저장
     wstring strPath = CPathMgr::GetInstance()->GetContentPath();
     strPath += L"prefab\\player.pref";
+    wstring strRelativePath = CPathMgr::GetInstance()->GetRelativePath(strPath.c_str());
 
-    pPlayerPrefab->Save(strPath);
+    pPlayerPrefab->Save(strRelativePath);
     
     delete pPlayerObj;
     delete pPlayerPrefab;
@@ -419,12 +420,13 @@ void LoadGameResources()
 {
     wstring strPath = CPathMgr::GetInstance()->GetContentPath();
     strPath += L"prefab\\player.pref";
+    wstring strRelativePath = CPathMgr::GetInstance()->GetRelativePath(strPath.c_str());
 
     // prefab 불러오기
     CPrefab* pPlayerPrefab = new CPrefab();
 
-    pPlayerPrefab->Load(strPath);
+    pPlayerPrefab->Load(strRelativePath);
 
     // ResMgr map에 prefab 등록
-    CResMgr::GetInstance()->RegisterPrefab(L"player_prefab", pPlayerPrefab);
+    CResMgr::GetInstance()->RegisterPrefab(L"player", pPlayerPrefab);
 }

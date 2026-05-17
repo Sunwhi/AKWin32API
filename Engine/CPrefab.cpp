@@ -10,10 +10,10 @@ CPrefab::~CPrefab()
 {
 }
 
-void CPrefab::Save(wstring _strPath)
+void CPrefab::Save(wstring _strRelativePath)
 {
 	FILE* pFile;
-	_wfopen_s(&pFile, _strPath.c_str(), L"wb");
+	_wfopen_s(&pFile, _strRelativePath.c_str(), L"wb");
 	assert(pFile);
 
 	m_pOriginObj->SaveData(pFile);
@@ -21,10 +21,10 @@ void CPrefab::Save(wstring _strPath)
 	fclose(pFile);
 }
 
-void CPrefab::Load(wstring _strPath)
+void CPrefab::Load(wstring _strRelativePath)
 {
 	FILE* pFile;
-	_wfopen_s(&pFile, _strPath.c_str(), L"rb");
+	_wfopen_s(&pFile, _strRelativePath.c_str(), L"rb");
 	assert(pFile);
 
 	if (m_pOriginObj != nullptr)
