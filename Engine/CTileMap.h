@@ -65,9 +65,9 @@ public:
     void SetTileSize(int _iTs) { m_iTileSize = _iTs; }
 
 public:
-    // Tilemap Object 시절 save load 지금 안씀
-    virtual void SaveTMData(const wstring& _strRelativePath);
-    virtual void LoadTMData(const wstring& _strRelativePath);
+    // Tilemap Object 시절 save load / *지금 안씀*
+    //virtual void SaveTMData(const wstring& _strRelativePath);
+    //virtual void LoadTMData(const wstring& _strRelativePath);
 
     // Component로 저장
     virtual void SaveComponent(FILE* _pFile) override;

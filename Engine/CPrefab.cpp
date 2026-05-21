@@ -1,5 +1,6 @@
 #include "CPrefab.h"
 #include "CObject.h"
+#include "CPathMgr.h"
 
 CPrefab::CPrefab()
 	: m_pOriginObj{ nullptr }
@@ -23,8 +24,11 @@ void CPrefab::Save(wstring _strRelativePath)
 
 void CPrefab::Load(wstring _strRelativePath)
 {
+	wstring strPath = CPathMgr::GetInstance()->GetContentPath();
+	strPath += _strRelativePath;
+
 	FILE* pFile;
-	_wfopen_s(&pFile, _strRelativePath.c_str(), L"rb");
+	_wfopen_s(&pFile, strPath.c_str(), L"rb");
 	assert(pFile);
 
 	if (m_pOriginObj != nullptr)

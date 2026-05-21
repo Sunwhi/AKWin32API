@@ -134,6 +134,9 @@
     <Filter Include="Engine\07. Component\Render\Sprite">
       <UniqueIdentifier>{44a247da-c847-49f1-8879-1b26936bccb5}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Engine\07. Component\Tilemap">
+      <UniqueIdentifier>{6ce340f5-25e2-4c05-adb6-e162a6f33f12}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CCore.h">
@@ -261,6 +264,9 @@
     <ClInclude Include="CScript.h">
       <Filter>Engine\07. Component\Script</Filter>
     </ClInclude>
+    <ClInclude Include="CTileMap.h">
+      <Filter>Engine\07. Component\Tilemap</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CCore.cpp">
@@ -374,6 +380,9 @@
     </ClCompile>
     <ClCompile Include="CScript.cpp">
       <Filter>Engine\07. Component\Script</Filter>
+    </ClCompile>
+    <ClCompile Include="CTileMap.cpp">
+      <Filter>Engine\07. Component\Tilemap</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

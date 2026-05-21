@@ -71,26 +71,24 @@ void CScene_Stage1::Enter()
 	CCamera::GetInstance()->SetCurLookAt(vInitLook);
 
 
-	// TileMap 추가
-	wstring strPath = CPathMgr::GetInstance()->GetContentPath();
-	//strPath += L"tilemap\\stage01";
+	LoadSceneData(L"scene\\stage1");
 
-	FILE* pFile = nullptr;
-	m_pTileMap = new CTileMap();
-	m_pTileMap->LoadTMData(L"tilemap\\stage01(2)");
-	m_pTileMap->SetPos(Vec2(0.f, 0.f));
-	AddObject(m_pTileMap, GROUP_TYPE::TILEMAP);
+	// TileMap 추가
+	//FILE* pFile = nullptr;
+	//m_pTileMap = new CTileMap();
+	//m_pTileMap->LoadTMData(L"tilemap\\stage01(2)");
+	//m_pTileMap->SetPos(Vec2(0.f, 0.f));
+	//AddObject(m_pTileMap, GROUP_TYPE::TILEMAP);
 
 
 	// Player 추가
-	CPrefab* pPlayerPrefab = CResMgr::GetInstance()->LoadPrefab(L"player_prefab");
+	//CPrefab* pPlayerPrefab = CResMgr::GetInstance()->LoadPrefab(L"player_prefab");
+	//CObject* pPlayer = pPlayerPrefab->Instantiate();
+	////m_pPlayer = new CPlayer(Vec2(0.f,0.f), Vec2(30.f,30.f));
+	//AddObject(pPlayer, GROUP_TYPE::PLAYER);
 
-	CObject* pPlayer = pPlayerPrefab->Instantiate();
-	//m_pPlayer = new CPlayer(Vec2(0.f,0.f), Vec2(30.f,30.f));
-	AddObject(pPlayer, GROUP_TYPE::PLAYER);
-
-	CStateMachine* pFSM = (CStateMachine*)pPlayer->GetComponent(COMP_TYPE::FSM);
-	pFSM->SetCurState(L"player_idle");
+	//CStateMachine* pFSM = (CStateMachine*)pPlayer->GetComponent(COMP_TYPE::FSM);
+	//pFSM->SetCurState(L"player_idle");
 }
 
 void CScene_Stage1::Exit()

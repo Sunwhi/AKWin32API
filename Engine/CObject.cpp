@@ -131,23 +131,24 @@ void CObject::SaveData(FILE* _pFile)
 	///////////////////////
 	// Object 저장
 	///////////////////////
-	fwrite(&m_vPos, sizeof(Vec2), 1, _pFile);
-
-
-	// Prefab으로부터 만들어진 object라면 위치정보만 새로 저장
+	
 	bool bIsPrefab = (m_strPrefabKey != L"");
 	fwrite(&bIsPrefab, sizeof(bool), 1, _pFile);
 
+	// Prefab으로부터 만들어진 object라면 위치정보만 새로 저장하고 return한다.
+	// pos말고는 전부 Prefab과 똑같기 때문.
 	if (bIsPrefab)
 	{
 		size_t iKeyLen = m_strPrefabKey.length();
 		fwrite(&iKeyLen, sizeof(size_t), 1, _pFile);
 		fwrite(m_strPrefabKey.data(), sizeof(wchar_t), iKeyLen, _pFile);
 
+		fwrite(&m_vPos, sizeof(Vec2), 1, _pFile);
+
 		return;
 	}
 
-
+	fwrite(&m_vPos, sizeof(Vec2), 1, _pFile);
 	fwrite(&m_vScale, sizeof(Vec2), 1, _pFile);
 	fwrite(&m_bPersistent, sizeof(bool), 1, _pFile);
 	fwrite(&m_eGroup, sizeof(GROUP_TYPE), 1, _pFile);
@@ -198,27 +199,6 @@ void CObject::LoadData(FILE* _pFile)
 	/////////////////
 
 	fread(&m_vPos, sizeof(Vec2), 1, _pFile);
-
-
-	bool bIsPrefab = false;
-	fread(&bIsPrefab, sizeof(bool), 1, _pFile);
-
-	if (bIsPrefab)
-	{
-		size_t iKeyLen = 0;
-		fread(&iKeyLen, sizeof(size_t), 1, _pFile);
-
-		wchar_t szBuffer[256];
-		fread(szBuffer, sizeof(wchar_t), iKeyLen, _pFile);
-		szBuffer[iKeyLen] = L'\0';
-		m_strPrefabKey = szBuffer;
-
-		CPrefab* pPrefab = CResMgr::GetInstance()->LoadPrefab(m_strPrefabKey);
-		pPrefab
-	}
-
-
-
 	fread(&m_vScale, sizeof(Vec2), 1, _pFile);
 	fread(&m_bPersistent, sizeof(bool), 1, _pFile);
 	fread(&m_eGroup, sizeof(GROUP_TYPE), 1, _pFile);

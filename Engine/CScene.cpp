@@ -8,6 +8,7 @@
 #include "CPathMgr.h"
 #include "CCore.h"
 #include "CUI.h"
+#include "CPrefab.h"
 
 CScene::CScene(SCENE_TYPE _eType)
 	: m_eSceneType{ _eType }
@@ -263,9 +264,41 @@ void CScene::LoadSceneData(const wstring& _strRelativePath)
 
 		for (size_t j = 0; j < iObjSize; j++)
 		{
-			CObject* pObj = new CObject();
+			CObject* pObj = nullptr;
 
-			pObj->LoadData(pFile);
+			bool bIsPrefab = false;
+			fread(&bIsPrefab, sizeof(bool), 1, pFile);
+
+			// Prefab으로부터 만들어진 Object이면 Instantiate한다.
+			// Tool Scene에서 Pos만 따로 저장했으므로 Pos만 불러와서 저장
+			if (bIsPrefab)
+			{
+				size_t iKeyLen = 0;
+				fread(&iKeyLen, sizeof(size_t), 1, pFile);
+
+				wchar_t szBuffer[256];
+				wstring strPrefabKey;
+				fread(szBuffer, sizeof(wchar_t), iKeyLen, pFile);
+				szBuffer[iKeyLen] = L'\0';
+				strPrefabKey = szBuffer;
+
+				Vec2 vPos;
+				fread(&vPos, sizeof(Vec2), 1, pFile);
+
+				CPrefab* pPrefab = CResMgr::GetInstance()->LoadPrefab(strPrefabKey);
+				pObj = pPrefab->Instantiate();
+
+				// 복제된 Object도 prefab으로부터 왔음을 표시
+				pObj->SetPrefabKey(strPrefabKey);
+
+				pObj->SetPos(vPos);
+			}
+			else
+			{
+				pObj = new CObject();
+
+				pObj->LoadData(pFile);
+			}
 
 			AddObject(pObj, (GROUP_TYPE)i);
 		}

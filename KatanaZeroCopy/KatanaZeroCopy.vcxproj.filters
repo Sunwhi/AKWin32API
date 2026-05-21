@@ -36,9 +36,6 @@
     <Filter Include="KatanaZero\03.Scene\Scene_Tool">
       <UniqueIdentifier>{908ed764-2d01-46ad-870d-ed1cdfe0b609}</UniqueIdentifier>
     </Filter>
-    <Filter Include="KatanaZero\01.Object\Tilemap">
-      <UniqueIdentifier>{8b412f0c-f097-4b15-8d7e-e5a9aa4b1d9c}</UniqueIdentifier>
-    </Filter>
     <Filter Include="KatanaZero\03.Scene\Stage1">
       <UniqueIdentifier>{da4b340b-f2c3-4e18-a9b0-d18701dd2334}</UniqueIdentifier>
     </Filter>
@@ -122,9 +119,6 @@
     <ClInclude Include="CScene_Tool.h">
       <Filter>KatanaZero\03.Scene\Scene_Tool</Filter>
     </ClInclude>
-    <ClInclude Include="CTileMap.h">
-      <Filter>KatanaZero\01.Object\Tilemap</Filter>
-    </ClInclude>
     <ClInclude Include="CScene_Stage1.h">
       <Filter>KatanaZero\03.Scene\Stage1</Filter>
     </ClInclude>
@@ -180,9 +174,6 @@
     </ClCompile>
     <ClCompile Include="CScene_Tool.cpp">
       <Filter>KatanaZero\03.Scene\Scene_Tool</Filter>
-    </ClCompile>
-    <ClCompile Include="CTileMap.cpp">
-      <Filter>KatanaZero\01.Object\Tilemap</Filter>
     </ClCompile>
     <ClCompile Include="CScene_Stage1.cpp">
       <Filter>KatanaZero\03.Scene\Stage1</Filter>

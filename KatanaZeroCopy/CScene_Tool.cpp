@@ -494,7 +494,7 @@ void CScene_Tool::SaveFileExOpen()
 	}
 }
 
-void CScene_Tool::SaveScene(wstring _strRelativePath)
+/*void CScene_Tool::SaveScene(wstring _strRelativePath)
 {
 	FILE* pFile = nullptr;
 	_wfopen_s(&pFile, _strRelativePath.c_str(), L"wb");
@@ -512,7 +512,7 @@ void CScene_Tool::SaveScene(wstring _strRelativePath)
 	}
 
 	fclose(pFile);
-}
+}*/
 
 
 void CScene_Tool::LoadFileExOpen()
@@ -544,7 +544,7 @@ void CScene_Tool::LoadFileExOpen()
 	}
 }
 
-void CScene_Tool::LoadScene(wstring _strRelativePath)
+/*void CScene_Tool::LoadScene(wstring _strRelativePath)
 {
 	//// 이미 타일맵이 존재하면 삭제시키고 새로운 타일맵 할당
 	//if (m_pTileMap != nullptr)
@@ -569,7 +569,7 @@ void CScene_Tool::LoadScene(wstring _strRelativePath)
 
 
 	fclose(pFile);
-}
+}*/
 
 
 void CScene_Tool::LoadPrefabExOpen()

@@ -103,7 +103,7 @@ void CTileMap::render_tile(HDC _dc)
 // Save, Load Data
 //////////////////////////////////////////////////////
 
-void CTileMap::SaveTMData(const wstring& _strRelativePath)
+/*void CTileMap::SaveTMData(const wstring& _strRelativePath)
 {
 	wstring strPath = CPathMgr::GetInstance()->GetContentPath();
 	strPath += _strRelativePath;
@@ -188,7 +188,7 @@ void CTileMap::LoadTMData(const wstring& _strRelativePath)
 	fread(pVecTile[1].data(), sizeof(tTile), iVecSize, pFile);
 
 	fclose(pFile);
-}
+}*/
 
 void CTileMap::SaveComponent(FILE* _pFile)
 {	

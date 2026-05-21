@@ -6,6 +6,7 @@
 #include "CScript.h"
 #include "CSpriteRenderer.h"
 #include "CAnimator.h"
+#include "CTileMap.h"
 
 SCRIPT_FACTORY_FUNC CEngineFactory::g_pCreateScript;
 STATE_FACTORY_FUNC	CEngineFactory::g_pCreateState;
@@ -18,7 +19,7 @@ CEngineFactory::~CEngineFactory()
 {
 }
 
-// Object에 달린 component들 Load할 때 사용
+// Object에 달린 component들 Load할 때 사용	
 CComponent* CEngineFactory::CreateComponent(COMP_TYPE _eType)
 {
 	switch (_eType)
@@ -31,6 +32,8 @@ CComponent* CEngineFactory::CreateComponent(COMP_TYPE _eType)
 		return new CRigidBody();
 	case COMP_TYPE::COLLIDER:
 		return new CCollider();
+	case COMP_TYPE::TILEMAP:
+		return new CTileMap();
 	case COMP_TYPE::ANIMATOR:
 		return new CAnimator();
 	case COMP_TYPE::SPRITE_RENDERER:

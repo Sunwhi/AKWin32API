@@ -108,9 +108,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance, // 실행된 프로세스의 시
 
     CScene* pToolScene = CSceneMgr::GetInstance()->GetScene(SCENE_TYPE::TOOL);
     CScene* pStage1 = CSceneMgr::GetInstance()->GetScene(SCENE_TYPE::STAGE_01);
-    CSceneMgr::GetInstance()->SetCurScene(pStage1);
+    CSceneMgr::GetInstance()->SetCurScene(pToolScene);
 
-    pStage1->Enter();
+    pToolScene->Enter();
 
 
     // 기본 메시지 루프입니다:
@@ -252,10 +252,12 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             DestroyWindow(hWnd);
             break;
         case ID_MENU_OPEN_PREFAB:
+        {
             // TODO : 시간되면 디커플링
             CScene_Tool* pToolScene = (CScene_Tool*)CSceneMgr::GetInstance()->GetScene(SCENE_TYPE::TOOL);
             pToolScene->LoadPrefabExOpen();
             break;
+        }
         default:
             return DefWindowProc(hWnd, message, wParam, lParam);
         }
@@ -401,6 +403,9 @@ void CreatePlayerPrefab()
     pFSM->SetCurState(L"player_idle");
     
 
+    CPlayerScript* pPlayerScript = new CPlayerScript();
+    pPlayerObj->AddComponent(pPlayerScript);
+
 
     // Prefab에 만들어둔 obj 등록
     CPrefab* pPlayerPrefab = new CPrefab();
@@ -419,14 +424,10 @@ void CreatePlayerPrefab()
 
 void LoadGameResources()
 {
-    wstring strPath = CPathMgr::GetInstance()->GetContentPath();
-    strPath += L"prefab\\player.pref";
-    wstring strRelativePath = CPathMgr::GetInstance()->GetRelativePath(strPath.c_str());
-
     // prefab 불러오기
     CPrefab* pPlayerPrefab = new CPrefab();
 
-    pPlayerPrefab->Load(strRelativePath);
+    pPlayerPrefab->Load(L"prefab\\player.pref");
 
     // ResMgr map에 prefab 등록
     CResMgr::GetInstance()->RegisterPrefab(L"player", pPlayerPrefab);

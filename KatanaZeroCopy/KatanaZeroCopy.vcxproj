@@ -157,7 +157,6 @@
     <ClInclude Include="CScene_Start.h" />
     <ClInclude Include="CScene_Tool.h" />
     <ClInclude Include="CClientFactory.h" />
-    <ClInclude Include="CTileMap.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="KatanaZeroCopy.h" />
     <ClInclude Include="pch.h" />
@@ -181,7 +180,6 @@
     <ClCompile Include="CScene_Start.cpp" />
     <ClCompile Include="CScene_Tool.cpp" />
     <ClCompile Include="CClientFactory.cpp" />
-    <ClCompile Include="CTileMap.cpp" />
     <ClCompile Include="KatanaZeroCopy.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>

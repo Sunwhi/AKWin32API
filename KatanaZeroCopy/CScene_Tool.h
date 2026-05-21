@@ -90,10 +90,10 @@ public:
     void LoadResTileSet();
     void LoadTex(const wstring& _strKey, wstring& _strRelativePath);
 
-    void SaveScene(wstring _strRelativePath);
+    //void SaveScene(wstring _strRelativePath);     // Scene.h의 savescenedata로 대체
     void SaveFileExOpen();
     
-    void LoadScene(wstring _strRelativePath);
+    //void LoadScene(wstring _strRelativePath);
     void LoadFileExOpen();
 
     void LoadPrefab(wstring _strRelativePath);

@@ -194,6 +194,7 @@
     <ClInclude Include="CState.h" />
     <ClInclude Include="CSpriteRenderer.h" />
     <ClInclude Include="CTexture.h" />
+    <ClInclude Include="CTileMap.h" />
     <ClInclude Include="CTimeMgr.h" />
     <ClInclude Include="CUI.h" />
     <ClInclude Include="define.h" />
@@ -239,6 +240,7 @@
     <ClCompile Include="CState.cpp" />
     <ClCompile Include="CSpriteRenderer.cpp" />
     <ClCompile Include="CTexture.cpp" />
+    <ClCompile Include="CTileMap.cpp" />
     <ClCompile Include="CTimeMgr.cpp" />
     <ClCompile Include="CUI.cpp" />
     <ClCompile Include="CEventMgr.cpp" />
