@@ -20,8 +20,7 @@ private:
 
 	wstring		m_strName;
 
-
-	bool		m_bIsPrefab;
+	// 이 Object가 Prefab으로부터 instantiate된건가? Prefab과 일반 Object를 구분하기 위해 필요
 	wstring		m_strPrefabKey;
 
 public:
@@ -85,6 +84,10 @@ public:
 	bool IsPersistent() { return m_bPersistent; }
 
 	void OnSceneEnter();	// 새로운 씬 들어갈때 모든 컴포넌트 OnSceneEnter 호출
+
+
+	void SetPrefabKey(wstring& _strKey) { m_strPrefabKey = _strKey; }
+	wstring& GetPrefabKey() { return m_strPrefabKey; }
 
 private:
 	void SetDead() { m_bIsAlive = false; }

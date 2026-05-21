@@ -603,6 +603,7 @@ void CScene_Tool::LoadPrefabExOpen()
 
 void CScene_Tool::LoadPrefab(wstring _strRelativePath)
 {
+	// 저장할 prefabkey를 파일 이름으로 가져온다.
 	wstring strPrefabKey = CPathMgr::GetInstance()->GetFileName(_strRelativePath);
 
 	CPrefab* prefab = CResMgr::GetInstance()->LoadPrefab(strPrefabKey);
@@ -612,6 +613,10 @@ void CScene_Tool::LoadPrefab(wstring _strRelativePath)
 	prefab->Load(_strRelativePath);
 
 	CObject* pPrefabObj = prefab->Instantiate();
+	
+	// Object에 Prefab으로부터 만들어진걸 알리는 flag 설정
+	pPrefabObj->SetPrefabKey(strPrefabKey);
+
 	AddObject(pPrefabObj, pPrefabObj->GetGroup());
 }
 

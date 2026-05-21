@@ -322,6 +322,7 @@ void CreatePlayerPrefab()
     CObject* pPlayerObj = new CObject();
     pPlayerObj->SetPos(Vec2(50.f, 1100.f));
     pPlayerObj->SetScale(Vec2(30.f, 30.f));
+    pPlayerObj->SetGroup(GROUP_TYPE::PLAYER);
     
     pPlayerObj->DontDestroyOnLoad();
     pPlayerObj->SetName(L"Player");

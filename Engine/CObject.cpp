@@ -5,25 +5,28 @@
 #include "CComponent.h"
 #include "CUI.h"
 #include "CEngineFactory.h"
+#include "CResMgr.h"
+#include "CPrefab.h"
 
 CObject::CObject()
 	: m_vPos{}, m_vScale{}, m_arrComp{},
 	  m_bIsAlive{ true }, m_bPersistent{ false }, m_eGroup {},
-	  m_strName{}
+	m_strName{}, m_strPrefabKey{}
 {
 }
 
 CObject::CObject(Vec2 _vPos, Vec2 _vScale)
 	: m_vPos{ _vPos }, m_vScale{ _vScale }, 
 	m_arrComp{}, m_bIsAlive{ true }, m_bPersistent{ false }, m_eGroup{},
-	  m_strName{}
+	  m_strName{}, m_strPrefabKey{}
 {
 }
 
 CObject::CObject(const CObject& _origin)
 	: m_vPos{ _origin.m_vPos }, m_vScale{ _origin.m_vScale },
 	m_bIsAlive{ true }, m_bPersistent{ _origin.m_bPersistent },
-	m_eGroup{ _origin.m_eGroup }, m_strName{ _origin.m_strName }
+	m_eGroup{ _origin.m_eGroup }, m_strName{ _origin.m_strName },
+	m_strPrefabKey{ _origin.m_strPrefabKey }
 {
 	for (size_t i = 0; i < (UINT)COMP_TYPE::END; i++)
 	{
@@ -128,8 +131,23 @@ void CObject::SaveData(FILE* _pFile)
 	///////////////////////
 	// Object 저장
 	///////////////////////
-
 	fwrite(&m_vPos, sizeof(Vec2), 1, _pFile);
+
+
+	// Prefab으로부터 만들어진 object라면 위치정보만 새로 저장
+	bool bIsPrefab = (m_strPrefabKey != L"");
+	fwrite(&bIsPrefab, sizeof(bool), 1, _pFile);
+
+	if (bIsPrefab)
+	{
+		size_t iKeyLen = m_strPrefabKey.length();
+		fwrite(&iKeyLen, sizeof(size_t), 1, _pFile);
+		fwrite(m_strPrefabKey.data(), sizeof(wchar_t), iKeyLen, _pFile);
+
+		return;
+	}
+
+
 	fwrite(&m_vScale, sizeof(Vec2), 1, _pFile);
 	fwrite(&m_bPersistent, sizeof(bool), 1, _pFile);
 	fwrite(&m_eGroup, sizeof(GROUP_TYPE), 1, _pFile);
@@ -180,6 +198,27 @@ void CObject::LoadData(FILE* _pFile)
 	/////////////////
 
 	fread(&m_vPos, sizeof(Vec2), 1, _pFile);
+
+
+	bool bIsPrefab = false;
+	fread(&bIsPrefab, sizeof(bool), 1, _pFile);
+
+	if (bIsPrefab)
+	{
+		size_t iKeyLen = 0;
+		fread(&iKeyLen, sizeof(size_t), 1, _pFile);
+
+		wchar_t szBuffer[256];
+		fread(szBuffer, sizeof(wchar_t), iKeyLen, _pFile);
+		szBuffer[iKeyLen] = L'\0';
+		m_strPrefabKey = szBuffer;
+
+		CPrefab* pPrefab = CResMgr::GetInstance()->LoadPrefab(m_strPrefabKey);
+		pPrefab
+	}
+
+
+
 	fread(&m_vScale, sizeof(Vec2), 1, _pFile);
 	fread(&m_bPersistent, sizeof(bool), 1, _pFile);
 	fread(&m_eGroup, sizeof(GROUP_TYPE), 1, _pFile);
@@ -237,6 +276,7 @@ CObject* CObject::CloneObj()
 	pNewObj->m_bPersistent = m_bPersistent;
 	pNewObj->m_eGroup = m_eGroup;
 	pNewObj->m_strName = m_strName;
+	pNewObj->m_strPrefabKey = m_strPrefabKey;
 	
 	for (UINT i = 0; i < (UINT)COMP_TYPE::END; i++)
 	{
