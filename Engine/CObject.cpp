@@ -132,21 +132,6 @@ void CObject::SaveData(FILE* _pFile)
 	// Object 저장
 	///////////////////////
 	
-	bool bIsPrefab = (m_strPrefabKey != L"");
-	fwrite(&bIsPrefab, sizeof(bool), 1, _pFile);
-
-	// Prefab으로부터 만들어진 object라면 위치정보만 새로 저장하고 return한다.
-	// pos말고는 전부 Prefab과 똑같기 때문.
-	if (bIsPrefab)
-	{
-		size_t iKeyLen = m_strPrefabKey.length();
-		fwrite(&iKeyLen, sizeof(size_t), 1, _pFile);
-		fwrite(m_strPrefabKey.data(), sizeof(wchar_t), iKeyLen, _pFile);
-
-		fwrite(&m_vPos, sizeof(Vec2), 1, _pFile);
-
-		return;
-	}
 
 	fwrite(&m_vPos, sizeof(Vec2), 1, _pFile);
 	fwrite(&m_vScale, sizeof(Vec2), 1, _pFile);
@@ -197,6 +182,9 @@ void CObject::LoadData(FILE* _pFile)
 	/////////////////
 	// Object 로드
 	/////////////////
+
+	// Prefab 여부는 Scene에서 확인. Prefab이면 LoadData에 안들어오고 Scene에서 Instantiate하고 끝
+	// 그런데, katanazerocopy main에서 player.pref 불러올 때는 Scene을 안 거친다! 그래서 이때 bIsPrefab을 로드 할 방법이 필요함 -> IsPrefab은 scene에 save load 처리함
 
 	fread(&m_vPos, sizeof(Vec2), 1, _pFile);
 	fread(&m_vScale, sizeof(Vec2), 1, _pFile);

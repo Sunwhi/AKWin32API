@@ -219,9 +219,9 @@ void CScene::render_ui(HDC _dc)
 	}
 }
 
-//////////////////////////////////
-// Object의 data를 save,load
-//////////////////////////////////
+//////////////////////////////////////////////
+// Scene에 포함된 Object들의 data를 save,load
+//////////////////////////////////////////////
 void CScene::SaveSceneData(const wstring& _strRelativePath)
 {
 	wstring strPath = CPathMgr::GetInstance()->GetContentPath();
@@ -241,6 +241,24 @@ void CScene::SaveSceneData(const wstring& _strRelativePath)
 		for (; iter != m_arrObj[i].end(); iter++)
 		{
 			CObject* pObj = *iter;
+
+			wstring strPrefabKey = pObj->GetPrefabKey();
+			bool bIsPrefab = (strPrefabKey != L"");
+			fwrite(&bIsPrefab, sizeof(bool), 1, pFile);
+
+			// Prefab으로부터 만들어진 object라면 위치정보만 새로 저장하고 return한다.
+			// pos말고는 전부 Prefab과 똑같기 때문.
+			if (bIsPrefab)
+			{
+				size_t iKeyLen = strPrefabKey.length();
+				fwrite(&iKeyLen, sizeof(size_t), 1, pFile);
+				fwrite(strPrefabKey.data(), sizeof(wchar_t), iKeyLen, pFile);
+
+				Vec2 vPos = pObj->GetPos();
+				fwrite(&vPos, sizeof(Vec2), 1, pFile);
+
+				continue;
+			}
 
 			pObj->SaveData(pFile);
 		}
@@ -269,7 +287,7 @@ void CScene::LoadSceneData(const wstring& _strRelativePath)
 			bool bIsPrefab = false;
 			fread(&bIsPrefab, sizeof(bool), 1, pFile);
 
-			// Prefab으로부터 만들어진 Object이면 Instantiate한다.
+			// Prefab으로부터 만들어진 Object면 Instantiate한다.
 			// Tool Scene에서 Pos만 따로 저장했으므로 Pos만 불러와서 저장
 			if (bIsPrefab)
 			{
@@ -293,6 +311,7 @@ void CScene::LoadSceneData(const wstring& _strRelativePath)
 
 				pObj->SetPos(vPos);
 			}
+			// Prefab이 아닐 때만 LoadData 호출해서 채워넣음.
 			else
 			{
 				pObj = new CObject();

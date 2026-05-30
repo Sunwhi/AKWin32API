@@ -13,8 +13,11 @@ CPrefab::~CPrefab()
 
 void CPrefab::Save(wstring _strRelativePath)
 {
+	wstring strFilePath = CPathMgr::GetInstance()->GetContentPath();
+	strFilePath += _strRelativePath;
+
 	FILE* pFile;
-	_wfopen_s(&pFile, _strRelativePath.c_str(), L"wb");
+	_wfopen_s(&pFile, strFilePath.c_str(), L"wb");
 	assert(pFile);
 
 	m_pOriginObj->SaveData(pFile);

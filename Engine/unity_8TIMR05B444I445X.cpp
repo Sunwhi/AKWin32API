@@ -28,12 +28,3 @@
 
 #include "C:\Users\sunwh\Documents\AKWin32API\Engine\CAnimation.cpp"
 
-
-#include "C:\Users\sunwh\Documents\AKWin32API\Engine\CAnimator.cpp"
-
-
-#include "C:\Users\sunwh\Documents\AKWin32API\Engine\CBtnUI.cpp"
-
-
-#include "C:\Users\sunwh\Documents\AKWin32API\Engine\CCamera.cpp"
-
